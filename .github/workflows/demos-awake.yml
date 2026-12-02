@@ -1,0 +1,51 @@
+name: Demos awake
+
+# Opens every live Streamlit demo linked from this site in a real browser, waking any that
+# Streamlit Community Cloud put to sleep (it does so after 12 hours without a visit), and fails if
+# one shows an error.
+#
+# GitHub's own schedule fires only a few times a day for these repositories, so the main trigger
+# is external: a free cron-job.org job calls this workflow's workflow_dispatch API every 6 hours
+# with a fine-grained token limited to Actions on this repository. The schedule below is a backup.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 */3 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demos-awake
+  cancel-in-progress: false
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - https://diegotddd-olist-analytics.streamlit.app
+          - https://diegotddd-economic-data-platform.streamlit.app
+          - https://nyc-taxi-lakehouse.streamlit.app
+          - https://nyc-tip-mlops.streamlit.app
+          - https://realtime-fraud-detection-ml.streamlit.app
+          - https://realtime-fraud-streaming.streamlit.app
+          - https://sec-filings-rag-demo.streamlit.app
+          - https://diego-supply-chain-risk.streamlit.app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Install a browser
+        run: |
+          pip install playwright==1.65.3
+          playwright install --with-deps chromium
+      - name: Open the app (waking it if asleep) and check it renders
+        env:
+          APP_URL: ${{ matrix.app }}
+          EVENT_NAME: workflow_dispatch   # a demo still asleep after every wake attempt is a failure
+        run: python .github/scripts/check_app.py
