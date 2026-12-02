@@ -4,9 +4,11 @@ name: Demos awake
 # Streamlit Community Cloud put to sleep (it does so after 12 hours without a visit), and fails if
 # one shows an error.
 #
-# GitHub's own schedule fires only a few times a day for these repositories, so the main trigger
-# is external: a free cron-job.org job calls this workflow's workflow_dispatch API every 6 hours
-# with a fine-grained token limited to Actions on this repository. The schedule below is a backup.
+# GitHub's own schedule fires only a few times a day for these repositories, so the workflow keeps
+# itself going: after waking the demos, the "next" job waits 5.5 hours and starts the workflow again
+# (the repository token may start workflow_dispatch runs). No token, account or outside service is
+# needed. The schedule below only restarts the loop if a run is ever lost; the concurrency group
+# keeps at most one run going and one waiting, so the loop cannot multiply.
 on:
   workflow_dispatch:
   schedule:
@@ -14,6 +16,7 @@ on:
 
 permissions:
   contents: read
+  actions: write   # only for the "next" job to start the following run
 
 concurrency:
   group: demos-awake
@@ -49,3 +52,16 @@ jobs:
           APP_URL: ${{ matrix.app }}
           EVENT_NAME: workflow_dispatch   # a demo still asleep after every wake attempt is a failure
         run: python .github/scripts/check_app.py
+
+  next:
+    needs: wake
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - name: Wait 5.5 hours (Streamlit sleeps after 12 without a visit)
+        run: sleep 19800
+      - name: Start the next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run demos-awake.yml --repo "${{ github.repository }}" --ref main
