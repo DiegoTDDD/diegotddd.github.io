@@ -33,7 +33,7 @@ PT = {
     "sec-mcp-agent": {
         "name": "Agente MCP sobre a SEC",
         "line": "Servidores MCP sobre relatórios da SEC e um modelo de fraude, e um agente cujas citações são conferidas na fonte.",
-        "headline": ("17 de 22", "perguntas de avaliação aprovadas na oitava rodada medida (7 na primeira); o código confere se cada resposta diz só o que as ferramentas devolveram"),
+        "headline": ("14–18 de 22", "perguntas de avaliação aprovadas em cada uma das últimas quatro rodadas semanais (7 na primeira); o código confere se cada resposta diz só o que as ferramentas devolveram"),
         "problem": "Respostas sobre relatórios financeiros só têm valor se cada afirmação puder ser rastreada até a fonte, "
         "e modelos pequenos inventam fontes que parecem reais. Além disso, ferramentas costumam ficar presas a um único "
         "agente, e nada mais consegue usá-las.",
@@ -42,12 +42,12 @@ PT = {
         "ser devolvida. Os mesmos servidores funcionam no Claude Desktop.",
         "how": [
             "Uma citação só passa se o trecho citado estiver no documento recuperado, e todo número da resposta precisa aparecer num trecho citado ou no score de fraude, sem veredito contrário ao do modelo.",
-            "Oito rodadas de avaliação num runner de CPU, com cada falha rastreada e corrigida no agente ou nas ferramentas; a avaliação roda de novo toda semana.",
+            "Dez rodadas de avaliação num runner de CPU, com cada falha rastreada e corrigida no agente ou nas ferramentas; a avaliação roda de novo toda semana.",
             "A ferramenta de fraude reaproveita o modelo XGBoost do projeto de fraude em tempo real, num commit fixado.",
         ],
         "results": [
-            ("17 de 22", "perguntas de avaliação aprovadas na oitava rodada (7 na primeira; 18 na sétima, diferença que é variação entre rodadas)"),
-            ("21 de 22", "respostas cujos números e veredito de fraude batem com o que as ferramentas devolveram; a sinalizada cita o trecho errado para um número verdadeiro"),
+            ("14–18 de 22", "perguntas aprovadas nas rodadas 7 a 10 (7 na primeira); rodadas idênticas diferem em até 4 perguntas"),
+            ("20 de 22", "respostas da última rodada cujos números e veredito de fraude batem com o que as ferramentas devolveram; nenhuma contraria o veredito de fraude"),
             ("71", "testes, incluindo os servidores acessados pelo cliente MCP"),
         ],
         "limits": "Um modelo de 3B ainda erra algumas perguntas de várias etapas; o conjunto de avaliação é pequeno; a checagem da resposta é léxica, então um número certo ainda pode ficar ao lado do assunto errado.",
@@ -71,7 +71,7 @@ PT = {
             "Uma avaliação com SQL de referência roda toda semana com Ollama num runner de CPU gratuito e publica os resultados.",
         ],
         "results": [
-            ("72%", "de acerto na execução em 25 perguntas com qwen2.5-coder 7B na quarta rodada medida (68% na terceira; o ganho é um empate de arredondamento)"),
+            ("72%", "de acerto na execução em 25 perguntas com qwen2.5-coder 7B na última rodada semanal, a sexta (de 68% a 80% entre as rodadas 3 e 6, a variação de rodadas idênticas)"),
             ("100%", "dos memos com todos os números encontrados no resultado, ao lado da própria linha quando o memo a nomeia"),
             ("100%", "de SQL válido depois das novas tentativas com a mensagem de erro (88% na primeira)"),
         ],
