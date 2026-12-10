@@ -63,7 +63,6 @@ def code_url(p: dict) -> str | None:
 
 
 ANCHOR = {AI: "ai", DATA: "data", TEAM: "team"}
-WITH_CI = [p for p in PROJECTS if META[p["slug"]][1]]
 
 
 def contact_buttons(u: dict, primary: bool = False) -> str:
@@ -255,7 +254,7 @@ def home(lang: str) -> str:
     <dl class="stats">
       <div><dt>{len(PROJECTS)}</dt><dd>{u["stat_projects"]}</dd></div>
       <div><dt>{n_team}</dt><dd>{u["stat_team"]}</dd></div>
-      <div><dt>{len(WITH_CI)}</dt><dd>{u["stat_ci"]}</dd></div>
+      <div><dt>{sum(bool(p.get("demo")) for p in PROJECTS)}</dt><dd>{u["stat_demos"]}</dd></div>
       <div><dt>5</dt><dd>{u["stat_books"]}</dd></div>
     </dl>
   </div>

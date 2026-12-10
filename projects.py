@@ -266,7 +266,7 @@ PROJECTS = [
         "group": DATA,
         "name": "Real-time fraud detection",
         "line": "An XGBoost model scoring a live Kafka stream, with per-card state that survives restarts, exactly-once predictions and a model monitor.",
-        "headline": ("0", "missing or duplicate predictions after the scoring job is killed mid-stream and restarted, checked in CI"),
+        "headline": ("96.6%", "precision and recall on the test period; killed mid-stream and restarted in CI, it still writes all 4,597 predictions exactly once"),
         "problem": "A monitor that only counts transactions tells a fraud team what already happened. Each "
         "transaction needs a score the moment it arrives, and the team must know which kinds of fraud it misses.",
         "solution": "An XGBoost classifier trained offline scores every transaction inside Spark Structured "
@@ -294,7 +294,7 @@ PROJECTS = [
         "group": DATA,
         "name": "Real-time fraud streaming",
         "line": "A streaming pipeline on Delta Lake that survives a crash without losing or repeating a record, with a schema registry and health checks.",
-        "headline": ("0", "records lost or duplicated after the job is killed mid-stream and restarted, checked in CI"),
+        "headline": ("~2 min", "from the end of a minute to its row in Gold; a crash and restart in CI loses or repeats no record"),
         "problem": "Card fraud happens in seconds, and its signal is in patterns over time. A nightly batch "
         "report sees it a day late.",
         "solution": "Transactions flow from Redpanda through Spark Structured Streaming into Delta Lake tables "
@@ -406,7 +406,7 @@ PROJECTS = [
         "group": DATA,
         "name": "Olist cloud warehouse",
         "line": "A BigQuery warehouse fed by a daily change feed, with incremental dbt models, freshness alerts, Terraform and keyless CI.",
-        "headline": ("0", "rows of difference between the daily incremental build and a full rebuild, checked on every pull request"),
+        "headline": ("80%+", "fewer bytes read by a one-month query on the partitioned fact table; every pull request proves the daily incremental build equals a full rebuild"),
         "problem": "A warehouse is trusted only if its tables keep their shape, every change is tested before it "
         "reaches analysts, nobody holds a long-lived cloud key, and someone knows what each query costs.",
         "solution": "The Olist marketplace data in BigQuery (Sao Paulo region), arriving the way production data "

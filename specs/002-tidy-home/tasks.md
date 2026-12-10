@@ -4,3 +4,4 @@
 - [x] T2 Project cards grid
 - [x] T3 Desktop and phone screenshots; link check
 - [x] T4 Pages deploy
+- [x] T5 Three headlines without zero; live-demo stat replaces the CI stat

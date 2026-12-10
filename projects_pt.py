@@ -221,7 +221,7 @@ PT = {
     "realtime-fraud-detection-ml": {
         "name": "Detecção de fraude em tempo real",
         "line": "Um modelo XGBoost pontuando um fluxo Kafka ao vivo, com estado por cartão que sobrevive a restarts, predições gravadas uma única vez e um monitor do modelo.",
-        "headline": ("0", "predições faltando ou duplicadas depois de derrubar o job de scoring no meio do fluxo e religar, conferido no CI"),
+        "headline": ("96,6%", "de precisão e recall no período de teste; derrubado no meio do fluxo e religado no CI, ainda grava as 4.597 predições exatamente uma vez"),
         "problem": "Um monitor que só conta transações diz ao time de fraude o que já aconteceu. Cada transação precisa "
         "de uma nota no momento em que chega, e o time precisa saber que tipos de fraude o modelo deixa passar.",
         "solution": "Um classificador XGBoost treinado offline pontua cada transação dentro do Spark Structured "
@@ -244,7 +244,7 @@ PT = {
     "realtime-fraud-streaming": {
         "name": "Streaming de fraude em tempo real",
         "line": "Um pipeline de streaming em Delta Lake que aguenta uma queda sem perder nem repetir registro, com schema registry e checagem de saúde.",
-        "headline": ("0", "registros perdidos ou duplicados depois de derrubar o job no meio do fluxo e religar, conferido no CI"),
+        "headline": ("~2 min", "do fim de um minuto até a linha dele na camada Gold; uma queda e um reinício no CI não perdem nem repetem nenhum registro"),
         "problem": "Fraude em cartão acontece em segundos, e o sinal está nos padrões ao longo do tempo. Um relatório "
         "em lote noturno enxerga isso com um dia de atraso.",
         "solution": "As transações fluem do Redpanda pelo Spark Structured Streaming até tabelas Delta Lake e um painel "
@@ -336,7 +336,7 @@ PT = {
     "olist-cloud-warehouse": {
         "name": "Data warehouse na nuvem (Olist)",
         "line": "Um data warehouse no BigQuery alimentado por dados que chegam todo dia, com modelos dbt incrementais, alertas de atraso, Terraform e CI sem chaves.",
-        "headline": ("0", "linhas de diferença entre o build incremental diário e um build do zero, conferido em todo pull request"),
+        "headline": ("80%+", "menos dados lidos por uma consulta de um mês na tabela fato particionada; todo pull request prova que o build incremental diário é igual a um build do zero"),
         "problem": "Um data warehouse só merece confiança se as tabelas mantêm o formato, se toda mudança é testada "
         "antes de chegar ao analista, se ninguém guarda uma chave de nuvem que não expira e se alguém sabe quanto "
         "cada consulta custa.",

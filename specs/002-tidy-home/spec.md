@@ -15,3 +15,9 @@
 
 ## Acceptance
 - Home page about 6,000 px on a laptop; link check passes; filters still hide and show cards.
+
+## Update (owner's review)
+- R4 No project leads with "0": the three that did (fraud detection, fraud streaming, cloud
+  warehouse) lead with a positive measure, and the zero-loss proof moves into the caption.
+- R5 The hero stat "17 with tests and checks in CI" read as a gap (19 projects; the 2 team
+  projects have no public code) and states the basics; it becomes "9 live demos you can open".
