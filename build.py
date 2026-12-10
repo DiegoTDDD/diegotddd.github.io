@@ -180,13 +180,11 @@ def row(p: dict, lang: str) -> str:
     value, label = lp["headline"]
     tags = " ".join(META[p["slug"]][0])
     return f"""<article class="row" data-tags="{tags}">
+  <h3><a href="projects/{p["slug"]}.html">{e(lp["name"])}</a></h3>
+  <p class="line">{e(lp["line"])}</p>
   <p class="measure"><span class="value">{e(value)}</span><span class="label">{e(label)}</span></p>
-  <div class="what">
-    <h3><a href="projects/{p["slug"]}.html">{e(lp["name"])}</a></h3>
-    <p>{e(lp["line"])}</p>
-    <p class="stack">{e(", ".join(p["stack"]))}</p>
-    {links(lp, u, f"projects/{p['slug']}.html")}
-  </div>
+  <p class="stack">{e(", ".join(p["stack"]))}</p>
+  {links(lp, u, f"projects/{p['slug']}.html")}
 </article>"""
 
 
@@ -215,8 +213,10 @@ def home(lang: str) -> str:
     featured = []
     for slug in FEATURED:
         fp = local(by_slug[slug], lang)
-        value, _ = fp["headline"]
-        featured.append(f'<li><a class="feat" href="projects/{slug}.html"><span class="value">{e(value)}</span>'
+        value, caption = u["featured_value"][slug]
+        featured.append(f'<li><a class="feat" href="projects/{slug}.html">'
+                        f'<span class="feat-measure"><span class="value">{e(value)}</span>'
+                        f'<span class="feat-caption">{e(caption)}</span></span>'
                         f'<span class="feat-name">{e(fp["name"])}</span>'
                         f'<span class="feat-proof">{e(u["featured_proof"][slug])}</span></a></li>')  # fmt: skip
     chips = [f'<button type="button" class="chip" data-filter="all" aria-pressed="true">{u["all"]}</button>']
@@ -229,7 +229,7 @@ def home(lang: str) -> str:
                                  (AI, "ai", u["group_ai"])):  # fmt: skip
         rows = "\n".join(row(p, lang) for p in PROJECTS if p["group"] == group)
         groups.append(f'<section class="group" id="{anchor}" aria-labelledby="{anchor}-h">\n'
-                      f'<h3 class="group-h" id="{anchor}-h">{title}</h3>\n{rows}\n</section>')  # fmt: skip
+                      f'<h3 class="group-h" id="{anchor}-h">{title}</h3>\n<div class="cards">{rows}</div>\n</section>')  # fmt: skip
     education = "\n".join(
         f'<li><p class="xp-role">{e(x["course"][lang])}</p><p class="xp-org">{e(x["school"])}</p>'
         f'<p class="xp-when">{e(x["when"][lang])}</p></li>'

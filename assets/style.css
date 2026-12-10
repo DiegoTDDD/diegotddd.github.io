@@ -81,27 +81,33 @@ img, video { max-width: 100%; display: block; }
 .media img { background: var(--panel); }
 figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.6rem; line-height: 1.45; }
 
-/* Project ledger: the measured number leads each row */
-.group { padding-block: 1rem 3.5rem; }
+/* Project cards: name and what it is first, then its measured result */
 .group h2, .about h2 {
   font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em;
   margin: 0 0 0.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--ink);
 }
-.row {
-  display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 2.5rem;
-  padding-block: 1.75rem; border-bottom: 1px solid var(--rule);
+.cards {
+  display: grid; gap: 1rem; margin-top: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
 }
-.measure { margin: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.row {
+  display: flex; flex-direction: column; gap: 0.55rem;
+  padding: 1.25rem 1.25rem 1.1rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel);
+}
+.row h3 { margin: 0; font-size: 1.15rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+.row h3 a { color: var(--ink); text-decoration: none; }
+.row h3 a:hover { color: var(--link); text-decoration: underline; }
+.row .line { margin: 0; font-size: 0.98rem; line-height: 1.5; }
+.measure { margin: 0.25rem 0 0; display: flex; flex-direction: column; gap: 0.25rem;
+  padding-top: 0.75rem; border-top: 1px solid var(--rule); }
 .measure .value {
-  font-weight: 800; font-size: 2.6rem; line-height: 1; letter-spacing: -0.03em;
+  font-weight: 800; font-size: 1.9rem; line-height: 1; letter-spacing: -0.03em;
   color: var(--measure); font-variant-numeric: tabular-nums lining-nums;
 }
-.measure .label { font-size: 0.9rem; line-height: 1.4; color: var(--muted); max-width: 16rem; }
-.what h3 { margin: 0 0 0.35rem; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; }
-.what h3 a { color: var(--ink); text-decoration: none; }
-.what h3 a:hover { color: var(--link); text-decoration: underline; }
-.what p { margin: 0 0 0.5rem; max-width: var(--narrow); }
-.stack { font-size: 0.875rem; color: var(--muted); }
+.measure .label { font-size: 0.875rem; line-height: 1.4; color: var(--muted); }
+.row .stack { margin: 0; }
+.row .links { margin-top: auto; padding-top: 0.35rem; }
+.stack { font-size: 0.85rem; color: var(--muted); }
 .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.95rem; font-weight: 500; margin: 0.5rem 0 0; }
 
 .about { padding-block: 1rem 4rem; }
@@ -142,13 +148,10 @@ figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.6rem; line-h
 
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; padding-block: 1.5rem 3rem; }
-  .row { grid-template-columns: 1fr; gap: 0.9rem; }
-  .measure .label { max-width: none; }
 }
 @media (max-width: 480px) {
   .top, main, .foot { padding-inline: 1rem; }
   .top { flex-direction: column; gap: 0.5rem; }
-  .measure .value { font-size: 2.2rem; }
   .measure-lg .value { font-size: 2.6rem; }
   .edu { grid-template-columns: 1fr; gap: 0 0; }
   .edu dd { margin-bottom: 0.6rem; }
@@ -397,16 +400,18 @@ details[open] .track span { background: var(--measure); }
 }
 .feats { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
 .feat {
-  display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.15rem 1.25rem; align-items: baseline;
+  display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.2rem 1.25rem; align-items: start;
   padding: 1.1rem 1.25rem; border: 1px solid var(--rule); border-left: 4px solid var(--measure); border-radius: 6px;
   background: var(--panel); color: var(--ink); text-decoration: none;
 }
 .feat:hover { border-color: var(--ink); border-left-color: var(--measure); text-decoration: none; }
 .feat:hover .feat-name { color: var(--link); text-decoration: underline; }
+.feat-measure { grid-row: span 2; display: flex; flex-direction: column; gap: 0.3rem; }
 .feat .value {
-  grid-row: span 2; font-family: var(--display); font-weight: 800; font-size: 2rem; line-height: 1;
+  font-family: var(--display); font-weight: 800; font-size: 2rem; line-height: 1;
   letter-spacing: -0.03em; color: var(--measure); font-variant-numeric: tabular-nums lining-nums;
 }
+.feat-caption { font-family: var(--display); font-size: 0.78rem; line-height: 1.35; color: var(--muted); }
 .feat-name { font-family: var(--display); font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
 .feat-proof { font-size: 0.92rem; line-height: 1.45; color: var(--muted); }
 .no-code { color: var(--muted); font-weight: 400; }
@@ -414,7 +419,8 @@ details[open] .track span { background: var(--measure); }
 .contact-lines a { display: inline-block; padding: 0.3rem 0; overflow-wrap: anywhere; }
 @media (max-width: 480px) {
   .feat { grid-template-columns: 1fr; padding: 1rem; }
-  .feat .value { grid-row: auto; font-size: 1.8rem; }
+  .feat-measure { grid-row: auto; margin-bottom: 0.45rem; }
+  .feat .value { font-size: 1.8rem; }
 }
 .my-part { max-width: 44rem; margin: -0.5rem 0 1.25rem; padding: 0.75rem 1rem; border-left: 3px solid var(--measure);
   background: var(--panel); border-radius: 0 6px 6px 0; }

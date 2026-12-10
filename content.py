@@ -137,9 +137,14 @@ UI = {
         "group_data": "Engenharia de dados e machine learning", "group_team": "Projetos em equipe, em uso real",
         "featured": "Em destaque", "email": "E-mail", "whatsapp": "WhatsApp",
         "featured_proof": {
-            "olist-cloud-warehouse": "Warehouse em BigQuery com Terraform, deploy sem chaves e contratos dbt.",
-            "freight-intelligence": "Pipeline de 97,6 milhões de linhas e uma falha de memória em produção resolvida.",
-            "fraud-investigation-agents": "Agentes medidos contra uma linha de base: o crítico leva o acerto de 47% a 77%.",
+            "olist-cloud-warehouse": "BigQuery com Terraform, CI sem chaves e carga diária incremental, conferida contra a reconstrução completa.",
+            "freight-intelligence": "Pipeline de frete dos EUA e do Brasil, com previsão, otimização e uma falha de memória em produção resolvida.",
+            "fraud-investigation-agents": "Uma equipe de agentes cujos relatórios um crítico confere contra as evidências.",
+        },
+        "featured_value": {
+            "olist-cloud-warehouse": ("80%+", "menos dados lidos por consulta de um mês"),
+            "freight-intelligence": ("97,6 mi", "linhas no pipeline"),
+            "fraud-investigation-agents": ("83%", "dos padrões de fraude acertados (40% com uma só chamada ao modelo)"),
         }, "none": "Nenhum projeto nessa área.", "skills": "Habilidades", "education": "Formação", "languages": "Idiomas",
         "about": "Sobre",
         "contact": "Contato", "contact_text": "Procuro vagas remotas em engenharia de dados, análise de dados e BI. "
@@ -167,9 +172,14 @@ UI = {
         "group_data": "Data engineering and machine learning", "group_team": "Team projects in real use",
         "featured": "Featured", "email": "Email", "whatsapp": "WhatsApp",
         "featured_proof": {
-            "olist-cloud-warehouse": "A BigQuery warehouse with Terraform, keyless deploys and dbt contracts.",
-            "freight-intelligence": "A 97.6-million-row pipeline and a production memory failure, traced and fixed.",
-            "fraud-investigation-agents": "Agents measured against a baseline: the critic lifts accuracy from 47% to 77%.",
+            "olist-cloud-warehouse": "BigQuery with Terraform, keyless CI and a daily incremental load, checked against a full rebuild.",
+            "freight-intelligence": "A US and Brazil freight pipeline with forecasting, optimization and a production memory failure traced and fixed.",
+            "fraud-investigation-agents": "A team of agents whose reports a critic checks against the evidence.",
+        },
+        "featured_value": {
+            "olist-cloud-warehouse": ("80%+", "fewer bytes read by a one-month query"),
+            "freight-intelligence": ("97.6M", "rows through the pipeline"),
+            "fraud-investigation-agents": ("83%", "of fraud patterns named right (40% for a single model call)"),
         }, "none": "No projects in this area.", "skills": "Skills", "education": "Education", "languages": "Languages",
         "about": "About",
         "contact": "Contact", "contact_text": "I'm looking for remote roles in data engineering, data analysis and BI. "
