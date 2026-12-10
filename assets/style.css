@@ -118,7 +118,22 @@ figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.6rem; line-h
 .edu dd { margin: 0; color: var(--muted); }
 
 /* Case study pages */
-.case { max-width: 46rem; padding-block: 1rem 4rem; }
+.case { max-width: 74rem; padding-block: 1rem 4rem; }
+.case > h1, .case > .lede, .case > .my-part { max-width: 46rem; }
+.case-grid { display: grid; gap: 2rem; margin-top: 1.5rem; }
+.case-side h2 { font-size: 1rem; font-weight: 700; margin: 1.75rem 0 0.25rem; }
+.case-side .measure-lg { margin: 0; border-top: 0; padding-top: 0; }
+.side-stack { margin: 0 0 1rem; color: var(--muted); font-size: 0.95rem; }
+.case-side .ci { display: inline-block; margin-top: 0.75rem; }
+.case-main .view { margin-top: 0; }
+@media (min-width: 1000px) {
+  .case-grid { grid-template-columns: minmax(0, 1fr) 21rem; gap: 3.5rem; align-items: start; }
+  .case-main { grid-column: 1; grid-row: 1; }
+  .case-side { grid-column: 2; grid-row: 1; position: sticky; top: 1.5rem;
+    padding: 1.25rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+  .case-side .results td.value { font-size: 1.1rem; padding-right: 1rem; white-space: normal; }
+  .case-side .results td { font-size: 0.92rem; }
+}
 .back { font-size: 0.9rem; margin: 0 0 1.5rem; }
 .back a { display: inline-block; padding: 0.3rem 0; }
 .case h1 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 0.75rem; }
@@ -152,6 +167,7 @@ figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.6rem; line-h
 @media (max-width: 480px) {
   .top, main, .foot { padding-inline: 1rem; }
   .top { flex-direction: column; gap: 0.5rem; }
+
   .measure-lg .value { font-size: 2.6rem; }
   .edu { grid-template-columns: 1fr; gap: 0 0; }
   .edu dd { margin-bottom: 0.6rem; }
@@ -424,3 +440,9 @@ details[open] .track span { background: var(--measure); }
 }
 .my-part { max-width: 44rem; margin: -0.5rem 0 1.25rem; padding: 0.75rem 1rem; border-left: 3px solid var(--measure);
   background: var(--panel); border-radius: 0 6px 6px 0; }
+
+/* Phones: the five header links and the theme button on one line */
+@media (max-width: 480px) {
+  .top nav { flex-wrap: nowrap; gap: 0.75rem; font-size: 0.88rem; }
+  .theme { flex: none; }
+}

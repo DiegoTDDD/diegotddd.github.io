@@ -65,9 +65,9 @@ def code_url(p: dict) -> str | None:
 ANCHOR = {AI: "ai", DATA: "data", TEAM: "team"}
 
 
-def contact_buttons(u: dict, primary: bool = False) -> str:
-    """Email and WhatsApp (filled in the contact section, quiet next to "See projects"), then GitHub."""
-    cls = "button" if primary else "button button-quiet"
+def contact_buttons(u: dict) -> str:
+    """Email, WhatsApp and GitHub, quiet next to "See projects"."""
+    cls = "button button-quiet"
     return (f'<a class="{cls}" href="mailto:{EMAIL}">{u["email"]}</a>'
             f'<a class="{cls}" href="{WHATSAPP}" rel="noopener">{u["whatsapp"]}</a>'
             f'<a class="button button-quiet" href="{GITHUB_PROFILE}">{u["github"]}</a>')  # fmt: skip
@@ -294,8 +294,7 @@ def home(lang: str) -> str:
 <section class="block" id="contact" aria-labelledby="contact-h">
     <h2 id="contact-h">{u["contact"]}</h2>
     <p class="prose-sm">{u["contact_text"]}</p>
-    <p class="cta">{contact_buttons(u, primary=True)}</p>
-    <p class="contact-lines"><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{WHATSAPP}" rel="noopener">{PHONE[lang]}</a></p>
+    <p class="contact-lines"><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{WHATSAPP}" rel="noopener">WhatsApp {PHONE[lang]}</a><a href="{GITHUB_PROFILE}">github.com/DiegoTDDD</a></p>
 </section>"""
     title = f"{PERSON['name']}: {u['title_suffix']}"
     return page(lang, title, u["description"], "", body, 0, "", json_ld(lang))
@@ -313,7 +312,9 @@ def project_page(p: dict, i: int, lang: str) -> str:
         media = (f'<figure class="media"><img src="{assets}assets/media/{lp["image"]}.webp" '
                  f'alt="{e(lp["image_alt"])}" loading="lazy"></figure>')  # fmt: skip
     value, label = lp["headline"]
-    results = "\n".join(f'<tr><td class="value">{e(v)}</td><td>{e(lbl)}</td></tr>' for v, lbl in lp["results"])
+    # The headline is shown above the table; a row with the same number would repeat it.
+    results = "\n".join(f'<tr><td class="value">{e(v)}</td><td>{e(lbl)}</td></tr>'
+                         for v, lbl in lp["results"] if v != value)  # fmt: skip
     how = "\n".join(f"<li>{e(h)}</li>" for h in lp["how"])
     prev_p, next_p = local(PROJECTS[i - 1], lang), local(PROJECTS[(i + 1) % len(PROJECTS)], lang)
     limits = f"<h2>{u['limits']}</h2>\n<p>{e(lp['limits'])}</p>" if lp.get("limits") else ""
@@ -331,10 +332,19 @@ def project_page(p: dict, i: int, lang: str) -> str:
   <h1>{e(lp["name"])}</h1>
   <p class="lede">{e(lp["line"])}</p>
   {f'<p class="my-part"><strong>{u["my_part"]}</strong> {e(lp["my_part"])}</p>' if lp.get("my_part") else ""}
-  {links(lp, u, None)}
-  {badge}
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">{e(value)}</span><span class="label">{e(label)}</span></p>
+    <h2>{u["results"]}</h2>
+    <table class="results"><caption>{u["results_caption_team" if p["group"] == TEAM else "results_caption"]}</caption>
+    <tbody>{results}</tbody></table>
+    <h2>{u["stack"]}</h2>
+    <p class="side-stack">{e(", ".join(p["stack"]))}</p>
+    {links(lp, u, None)}
+    {badge}
+  </aside>
+  <div class="case-main">
   {view}
-  <p class="measure measure-lg"><span class="value">{e(value)}</span><span class="label">{e(label)}</span></p>
   {media}
   {business_panel(p["slug"], lang)}
   <div class="prose">
@@ -344,12 +354,9 @@ def project_page(p: dict, i: int, lang: str) -> str:
     <p>{e(lp["solution"])}</p>
     <h2>{u["how"]}</h2>
     <ul>{how}</ul>
-    <h2>{u["results"]}</h2>
-    <table class="results"><caption>{u["results_caption_team" if p["group"] == TEAM else "results_caption"]}</caption>
-    <tbody>{results}</tbody></table>
     {limits}
-    <h2>{u["stack"]}</h2>
-    <p>{e(", ".join(p["stack"]))}</p>
+  </div>
+  </div>
   </div>
   <nav class="pager" aria-label="{u["projects"]}">
     <a href="{prev_p["slug"]}.html"><span>{u["prev"]}</span>{e(prev_p["name"])}</a>
@@ -373,12 +380,13 @@ def book_title(b: dict, lang: str) -> str:
     return e(b["title"])
 
 
-def cover(b: dict, lang: str, assets: str, href: str, size: str = "") -> str:
+def cover(b: dict, lang: str, assets: str, href: str, size: str = "", flag: bool = True) -> str:
     ub = UI_BOOKS[lang]
+    tag = (f'<span class="flag" lang="{b["lang"]}" title="{ub["written_in"][b["lang"]]}">{b["lang"].upper()}</span>'
+           if flag else "")  # fmt: skip
     return (f'<a class="cover {size}" href="{href}">'
             f'<img src="{assets}assets/media/books/{b["slug"]}.webp" width="440" height="660" loading="lazy" '
-            f'alt="{e(b["title"])}">'
-            f'<span class="flag" lang="{b["lang"]}" title="{ub["written_in"][b["lang"]]}">{b["lang"].upper()}</span></a>')  # fmt: skip
+            f'alt="{e(b["title"])}">{tag}</a>')  # fmt: skip
 
 
 def shelf(lang: str, assets: str, link: str, size: str = "") -> str:
@@ -401,19 +409,17 @@ def shelf(lang: str, assets: str, link: str, size: str = "") -> str:
 
 def book_entry(b: dict, lang: str, assets: str, extra: str = "") -> str:
     ub = UI_BOOKS[lang]
-    series = f'<p class="book-series">{ub["book_n"]} {b["series"]} {ub["of_trilogy"]}</p>' if b.get("series") else ""
     chapters = ""
     if b["chapters"]:
         items = "".join(f"<li>{e(c)}</li>" for c in b["chapters"])
         chapters = (f'<details class="toc"><summary>{ub["chapters"]} ({len(b["chapters"])})</summary>'
                     f'<ol lang="{b["lang"]}">{items}</ol></details>')  # fmt: skip
     return f"""<article class="book" id="{b["slug"]}">
-  <div class="book-cover">{cover(b, lang, assets, f"#{b['slug']}", "cover-lg")}</div>
+  <div class="book-cover">{cover(b, lang, assets, f"#{b['slug']}", "cover-lg", flag=False)}</div>
   <div class="book-body">
     <p class="book-tags"><span class="lang-tag" lang="{b["lang"]}">{b["lang"].upper()}</span>{ub["written_in"][b["lang"]]}</p>
     <h2>{book_title(b, lang)}</h2>
     <p class="book-sub" lang="{b["lang"]}">{e(b["subtitle"])}</p>
-    {series}
     <p>{e(b["thesis"][lang])}</p>
     <blockquote lang="{b["lang"]}"><p>{e(b["quote"])}</p></blockquote>
     <p class="book-meta">{num(b["pages"], lang)} {ub["pages"]}</p>
@@ -489,7 +495,6 @@ def books_page(lang: str) -> str:
     body = f"""<article class="books-page">
   <h1>{ub["title"]}</h1>
   <p class="lede">{ub["lead"]}</p>
-  {shelf(lang, assets, "")}
   <section class="trilogy" aria-label="{ub["trilogy"]}">
   {trilogy}
   </section>

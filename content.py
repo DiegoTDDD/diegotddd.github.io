@@ -110,7 +110,7 @@ SKILLS = [
     {"group": {"pt": "Engenharia de dados", "en": "Data engineering"},
      "items": ["Spark Structured Streaming", "Kafka / Redpanda", "Delta Lake", "Dagster"]},
     {"group": {"pt": "Cloud e infraestrutura", "en": "Cloud and infrastructure"},
-     "items": ["Google Cloud", "BigQuery", "Terraform", "IAM e Workload Identity Federation", "Docker", "GitHub Actions"]},
+     "items": ["Google Cloud", "BigQuery", "Terraform", "IAM", "Workload Identity Federation", "Docker", "GitHub Actions"]},
     {"group": {"pt": "Machine learning e estatística", "en": "Machine learning and statistics"},
      "items": ["XGBoost", "scikit-learn", "SHAP", "statsmodels", "lifelines", "Prophet", "PuLP", "MLflow", "Evidently"]},
     {"group": {"pt": "LLMs e agentes", "en": "LLMs and agents"},
