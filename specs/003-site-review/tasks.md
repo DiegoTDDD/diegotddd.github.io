@@ -6,4 +6,4 @@
 - [x] T4 Contact without duplicate buttons
 - [x] T5 Skills typo; phone header
 - [x] T6 Screenshots and link check
-- [ ] T7 Deployed
+- [x] T7 Deployed (Pages and Vercel)
