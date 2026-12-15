@@ -48,7 +48,7 @@ PROJECTS = [
         "group": AI,
         "name": "SEC MCP agent",
         "line": "MCP servers over SEC filings and a fraud model, and an agent whose citations are checked against the source.",
-        "headline": ("14–18 of 22", "evaluation questions passed in each of the last four weekly runs (7 in the first); code checks each answer says only what the tools returned"),
+        "headline": ("14–18 of 22", "evaluation questions passed in each of the last four weekly runs (7 in the first)"),
         "problem": "Answers about filings are only useful if every claim can be traced to the source, and small "
         "models invent sources that look real. Tools are also usually wired into one agent, so nothing else "
         "can use them.",
@@ -266,7 +266,7 @@ PROJECTS = [
         "group": DATA,
         "name": "Real-time fraud detection",
         "line": "An XGBoost model scoring a live Kafka stream, with per-card state that survives restarts, exactly-once predictions and a model monitor.",
-        "headline": ("96.6%", "precision and recall on the test period; killed mid-stream and restarted in CI, it still writes all 4,597 predictions exactly once"),
+        "headline": ("96.6%", "precision and recall on the test period, with every prediction written exactly once even after a crash"),
         "problem": "A monitor that only counts transactions tells a fraud team what already happened. Each "
         "transaction needs a score the moment it arrives, and the team must know which kinds of fraud it misses.",
         "solution": "An XGBoost classifier trained offline scores every transaction inside Spark Structured "
@@ -350,7 +350,7 @@ PROJECTS = [
         "group": DATA,
         "name": "NYC tip MLOps",
         "line": "A monthly retrain on new real data, promotion by a statistical test, a model registry, an API and drift monitoring.",
-        "headline": ("+0.010", "AUC for the model trained on August 2026 over the old champion on the same September trips; promoted because the 95% interval is above zero"),
+        "headline": ("+0.010", "AUC gained by the August 2026 model over the old champion; promoted because its 95% interval is above zero"),
         "problem": "A model is only useful in production if every step around it can be trusted: repeatable "
         "training, a rule for which version is live, features computed the same way in serving, and a "
         "signal when the data changes.",
@@ -406,7 +406,7 @@ PROJECTS = [
         "group": DATA,
         "name": "Olist cloud warehouse",
         "line": "A BigQuery warehouse fed by a daily change feed, with incremental dbt models, freshness alerts, Terraform and keyless CI.",
-        "headline": ("80%+", "fewer bytes read by a one-month query on the partitioned fact table; every pull request proves the daily incremental build equals a full rebuild"),
+        "headline": ("80%+", "fewer bytes read by a one-month query on the partitioned fact table"),
         "problem": "A warehouse is trusted only if its tables keep their shape, every change is tested before it "
         "reaches analysts, nobody holds a long-lived cloud key, and someone knows what each query costs.",
         "solution": "The Olist marketplace data in BigQuery (Sao Paulo region), arriving the way production data "

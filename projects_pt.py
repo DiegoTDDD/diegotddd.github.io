@@ -33,7 +33,7 @@ PT = {
     "sec-mcp-agent": {
         "name": "Agente MCP sobre a SEC",
         "line": "Servidores MCP sobre relatórios da SEC e um modelo de fraude, e um agente cujas citações são conferidas na fonte.",
-        "headline": ("14–18 de 22", "perguntas de avaliação aprovadas em cada uma das últimas quatro rodadas semanais (7 na primeira); o código confere se cada resposta diz só o que as ferramentas devolveram"),
+        "headline": ("14–18 de 22", "perguntas de avaliação aprovadas em cada uma das últimas quatro rodadas semanais (7 na primeira)"),
         "problem": "Respostas sobre relatórios financeiros só têm valor se cada afirmação puder ser rastreada até a fonte, "
         "e modelos pequenos inventam fontes que parecem reais. Além disso, ferramentas costumam ficar presas a um único "
         "agente, e nada mais consegue usá-las.",
@@ -221,7 +221,7 @@ PT = {
     "realtime-fraud-detection-ml": {
         "name": "Detecção de fraude em tempo real",
         "line": "Um modelo XGBoost pontuando um fluxo Kafka ao vivo, com estado por cartão que sobrevive a restarts, predições gravadas uma única vez e um monitor do modelo.",
-        "headline": ("96,6%", "de precisão e recall no período de teste; derrubado no meio do fluxo e religado no CI, ainda grava as 4.597 predições exatamente uma vez"),
+        "headline": ("96,6%", "de precisão e recall no período de teste, com cada predição gravada uma única vez mesmo depois de uma queda"),
         "problem": "Um monitor que só conta transações diz ao time de fraude o que já aconteceu. Cada transação precisa "
         "de uma nota no momento em que chega, e o time precisa saber que tipos de fraude o modelo deixa passar.",
         "solution": "Um classificador XGBoost treinado offline pontua cada transação dentro do Spark Structured "
@@ -290,7 +290,7 @@ PT = {
     "nyc-tip-mlops": {
         "name": "MLOps de gorjetas em NY",
         "line": "Retreino mensal com dados reais novos, promoção por teste estatístico, registro de modelos, uma API e monitoramento de drift.",
-        "headline": ("+0,010", "de AUC do modelo treinado em agosto de 2026 sobre o antigo campeão, nas mesmas corridas de setembro; promovido porque o intervalo de 95% fica acima de zero"),
+        "headline": ("+0,010", "de AUC a mais do modelo de agosto de 2026 sobre o antigo campeão; promovido porque o intervalo de 95% fica acima de zero"),
         "problem": "Um modelo só tem valor em produção se cada etapa em volta dele for confiável: treino repetível, uma "
         "regra para qual versão está no ar, features calculadas do mesmo jeito no serving e um sinal quando os dados mudam.",
         "solution": "Um sistema de MLOps em volta de um classificador que prevê, no fim da corrida e antes do pagamento, se uma corrida de táxi em "
@@ -336,7 +336,7 @@ PT = {
     "olist-cloud-warehouse": {
         "name": "Data warehouse na nuvem (Olist)",
         "line": "Um data warehouse no BigQuery alimentado por dados que chegam todo dia, com modelos dbt incrementais, alertas de atraso, Terraform e CI sem chaves.",
-        "headline": ("80%+", "menos dados lidos por uma consulta de um mês na tabela fato particionada; todo pull request prova que o build incremental diário é igual a um build do zero"),
+        "headline": ("80%+", "menos dados lidos por uma consulta de um mês na tabela fato particionada"),
         "problem": "Um data warehouse só merece confiança se as tabelas mantêm o formato, se toda mudança é testada "
         "antes de chegar ao analista, se ninguém guarda uma chave de nuvem que não expira e se alguém sabe quanto "
         "cada consulta custa.",
