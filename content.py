@@ -2,6 +2,8 @@
 interface text, in Portuguese (default) and English. Also the filter categories and the CI
 workflow of each project, used for the live status badges."""
 
+from typing import Any
+
 AVATAR = "https://avatars.githubusercontent.com/u/183739024?v=4&s=320"
 GITHUB_PROFILE = "https://github.com/DiegoTDDD"
 EMAIL = "diegoleonardo380@gmail.com"
@@ -12,7 +14,7 @@ PHONE = {"pt": "(17) 98185-7271", "en": "+55 17 98185-7271"}
 FEATURED = ["olist-cloud-warehouse", "freight-intelligence", "fraud-investigation-agents"]
 
 # Filter categories for the project list.
-CATEGORIES = {
+CATEGORIES: dict[str, Any] = {
     "llm": {"pt": "LLMs e agentes", "en": "LLMs and agents"},
     "ml": {"pt": "Machine learning", "en": "Machine learning"},
     "mlops": {"pt": "MLOps", "en": "MLOps"},
@@ -23,7 +25,7 @@ CATEGORIES = {
 }
 
 # slug -> (categories, main CI workflow file, or None for team projects without public CI)
-META = {
+META: dict[str, Any] = {
     "fraud-investigation-agents": (["llm"], "tests.yml"),
     "sec-mcp-agent": (["llm"], "tests.yml"),
     "olist-ai-analyst": (["llm", "analytics"], "tests.yml"),
@@ -45,7 +47,7 @@ META = {
     "iefa-sales-stock": (["team", "data"], None),
 }
 
-PERSON = {
+PERSON: dict[str, Any] = {
     "name": "Diego Alves",
     "role": {"pt": "Engenheiro de Dados", "en": "Data Engineer"},
     "location": {"pt": "Novo Horizonte, SP, Brasil", "en": "Novo Horizonte, SP, Brazil"},
@@ -79,7 +81,7 @@ PERSON = {
     },
 }
 
-EDUCATION = [
+EDUCATION: list[dict[str, Any]] = [
     {
         "course": {"pt": "Pós-graduação em Ciência de Dados e Big Data Analytics",
                    "en": "Postgraduate, Data Science and Big Data Analytics"},
@@ -104,7 +106,7 @@ EDUCATION = [
 ]
 
 # Every tool listed here is used in at least one project on the site.
-SKILLS = [
+SKILLS: list[Any] = [
     {"group": {"pt": "Linguagens e dados", "en": "Languages and data"},
      "items": ["Python", "SQL", "PySpark", "dbt", "DuckDB", "Polars", "PostgreSQL", "pandas"]},
     {"group": {"pt": "Engenharia de dados", "en": "Data engineering"},
@@ -120,12 +122,12 @@ SKILLS = [
      "items": ["FastAPI", "Streamlit", "Power BI"]},
 ]
 
-LANGUAGES = {
+LANGUAGES: dict[str, Any] = {
     "pt": ["Português (nativo)", "Inglês (C2)", "Espanhol (C1)"],
     "en": ["Portuguese (native)", "English (C2)", "Spanish (C1)"],
 }
 
-UI = {
+UI: dict[str, Any] = {
     "pt": {
         "lang": "pt-BR", "skip": "Pular para o conteúdo", "nav_projects": "Projetos",
         "nav_skills": "Habilidades", "nav_contact": "Contato", "theme": "Alternar tema claro e escuro",

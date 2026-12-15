@@ -5,7 +5,6 @@
 Portuguese is the default language (/), English lives under /en/. The social preview
 page (og.html) is turned into a PNG by scripts/render_assets.py in the Pages workflow. Standard library only.
 """
-
 from __future__ import annotations
 
 import json
@@ -13,13 +12,25 @@ import shutil
 import sys
 from html import escape
 from pathlib import Path
+from typing import Any
 
-from content import (
-    AVATAR, CATEGORIES, EDUCATION, EMAIL, FEATURED, GITHUB_PROFILE, LANGUAGES, META, PERSON, PHONE, SKILLS, UI,
-    WHATSAPP,
-)  # fmt: skip
 from books import BOOKS, CANONE, CANONE_END, DECISION, METHOD, TITLE_EN, TOOLS, UI_BOOKS
 from business import BUSINESS, LABELS
+from content import (
+    AVATAR,
+    CATEGORIES,
+    EDUCATION,
+    EMAIL,
+    FEATURED,
+    GITHUB_PROFILE,
+    LANGUAGES,
+    META,
+    PERSON,
+    PHONE,
+    SKILLS,
+    UI,
+    WHATSAPP,
+)  # fmt: skip
 from projects import AI, DATA, GH, PROJECTS, TEAM
 from projects_pt import PT
 
@@ -515,12 +526,12 @@ def business_panel(slug: str, lang: str) -> str:
 
 # Numbers behind the calculators, all from the projects' own result files.
 FRAUD_TEST = {"precision": 0.9660, "recall": 0.9660, "frauds": 2147, "rows": 30000}
-FT_COST = {"vm_month": 147.17, "capacity": 4217940, "apis": [
+FT_COST: dict[str, Any] = {"vm_month": 147.17, "capacity": 4217940, "apis": [
     ("Claude Haiku 5.5, few-shot", 91.11), ("Claude Haiku 5.5, zero-shot", 44.76),
     ("GPT-5.4 mini, few-shot", 705.98), ("GPT-5.4 mini, zero-shot", 343.88)]}
 SUPPLY = {"top": 0.944, "base": 0.548, "share": 0.10}
 
-CALC_TEXT = {
+CALC_TEXT: dict[str, Any] = {
     "fraud": {
         "pt": {"title": "Quanto o modelo pega no seu volume", "inputs": [
             ("tx", "Transações por mês", 1000000, 1000), ("rate", "Taxa de fraude (%)", 0.5, 0.1),
@@ -609,7 +620,9 @@ def not_found(lang: str) -> str:
     for attr in ('href="assets/', 'src="assets/', 'href="index.html', 'href="books.html', 'href="en/'):
         html = html.replace(attr, attr.replace('"', f'"{SITE}/', 1))
     # Not a page to index: no canonical or language alternates, and robots told so.
-    html = "\n".join(l for l in html.split("\n") if 'rel="canonical"' not in l and 'rel="alternate"' not in l)
+    html = "\n".join(
+        line for line in html.split("\n") if 'rel="canonical"' not in line and 'rel="alternate"' not in line
+    )
     return html.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"', 1)
 
 

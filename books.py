@@ -2,9 +2,11 @@
 Three are in English (the Data-Driven Decisions trilogy) and two in Portuguese; the language
 of each book is shown wherever the book appears. Code snippets are copied from the books."""
 
+from typing import Any
+
 # Each book: slug (cover file and anchor), language it is written in, pages, title, subtitle,
 # thesis per site language, chapters (in the book's own language) and a short line from it.
-BOOKS = [
+BOOKS: list[dict[str, Any]] = [
     {
         "slug": "sql", "lang": "en", "pages": 101, "series": 1,
         "title": "SQL for Decisions", "subtitle": "Data-Driven Decisions, Book One",
@@ -100,7 +102,7 @@ BOOKS = [
 
 # The Cânone's parts, with the page each starts on (from its table of contents) and their chapters.
 CANONE_END = 1042
-CANONE = [
+CANONE: list[Any] = [
     {"part": "I", "name": "O Alicerce", "en": "The foundation", "start": 11, "chapters": [
         (1, "A filosofia e o mindset do cientista de dados", 11), (2, "Python essencial e manipulação de arquivos", 60),
         (3, "Matemática fundamental para deep learning", 127), (4, "Excel e sua prática avançada", 191)]},
@@ -128,7 +130,7 @@ CANONE = [
 ]
 
 # One decision, worked through all three books of the trilogy.
-DECISION = {
+DECISION: dict[str, Any] = {
     "pt": {
         "title": "Uma decisão, três ferramentas",
         "intro": "Os três livros resolvem o mesmo caso, cada um com sua ferramenta. Uma linha de produtos fatura "
@@ -147,7 +149,7 @@ DECISION = {
     },
 }
 
-TOOLS = [
+TOOLS: list[Any] = [
     {
         "key": "sql", "name": "SQL", "book": "SQL for Decisions", "where": {"pt": "capítulo 9", "en": "chapter 9"},
         "code": """WITH line_sales AS (
@@ -188,7 +190,7 @@ print(f"p = {p_val:.3f}")""",
 ]
 
 # The method the trilogy teaches, and the project on this site where each step shows most.
-METHOD = [
+METHOD: list[Any] = [
     {"pt": "Nomear a decisão", "en": "Name the decision", "slug": "finetune-and-serve",
      "how": {"pt": "Treinar um modelo próprio ou pagar uma API? A pergunta vem antes do código, e a resposta é um volume "
              "mensal a partir do qual a conta muda.",
@@ -210,7 +212,7 @@ METHOD = [
              "en": "Every change is tested against recorded calls, and a regression is stopped before it ships."}},
 ]
 
-UI_BOOKS = {
+UI_BOOKS: dict[str, Any] = {
     "pt": {
         "nav": "Livros", "title": "Livros", "page_title": "Livros",
         "lead": "Escrevi cinco livros: uma trilogia em inglês sobre decisões com dados e dois "
@@ -245,7 +247,7 @@ UI_BOOKS = {
 }
 
 # English translations of the Portuguese titles, so English readers know what each book is.
-TITLE_EN = {
+TITLE_EN: dict[str, Any] = {
     "negocios": "Notes on Business",
     "canone": "The Canon of Modern Data Science",
 }

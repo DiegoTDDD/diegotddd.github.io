@@ -4,7 +4,9 @@ Same facts and numbers as projects.py, in Brazilian Portuguese with decimal comm
 fails if a project is missing here or if the number of results differs from the English entry.
 """
 
-PT = {
+from typing import Any
+
+PT: dict[str, dict[str, Any]] = {
     "fraud-investigation-agents": {
         "name": "Agentes de investigação de fraude",
         "line": "Uma equipe de agentes que investiga alertas de fraude em cartão e tem os relatórios conferidos contra as evidências.",

@@ -2,7 +2,9 @@
 costs, how it creates value, and its risks. Every claim comes from the project's README; no
 revenue or savings figure is invented. Projects with a calculator name it in "calc"."""
 
-BUSINESS = {
+from typing import Any
+
+BUSINESS: dict[str, Any] = {
     "fraud-investigation-agents": {
         "pt": {
             "decision": "Para cada alerta de fraude: bloquear o cartão ou liberar a compra, e por qual motivo.",
@@ -312,7 +314,7 @@ BUSINESS = {
     },
 }
 
-LABELS = {
+LABELS: dict[str, Any] = {
     "pt": {"view": "Visão", "manager": "Gestor", "tech": "Técnica", "decision": "Decisão que apoia",
            "users": "Quem usa", "error": "Quanto custa errar", "value": "Como gera valor", "risk": "Riscos e limites",
            "calc": "Calcule para o seu cenário"},

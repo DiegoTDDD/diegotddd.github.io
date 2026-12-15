@@ -4,16 +4,18 @@ Every number here is a measured result stated in that README; the check in CI fa
 project has no result or no link to its code.
 """
 
+from typing import Any
+
 GH = "https://github.com/DiegoTDDD/"
 
 AI, DATA, TEAM = "ai", "data", "team"
-GROUPS = {
+GROUPS: dict[str, Any] = {
     AI: "AI engineering",
     DATA: "Data engineering and machine learning",
     TEAM: "Team projects in real use",
 }
 
-PROJECTS = [
+PROJECTS: list[dict[str, Any]] = [
     {
         "slug": "fraud-investigation-agents",
         "group": AI,

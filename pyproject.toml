@@ -1,0 +1,17 @@
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+extend-exclude = ["_site", ".github"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+# The content files hold long prose strings and build.py long HTML templates, by design.
+per-file-ignores = { "content.py" = ["E501"], "projects.py" = ["E501"], "projects_pt.py" = ["E501"], "books.py" = ["E501"], "business.py" = ["E501"], "build.py" = ["E501"] }
+
+[tool.mypy]
+python_version = "3.13"
+files = ["build.py", "books.py", "business.py", "content.py", "projects.py", "projects_pt.py", "scripts"]
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
