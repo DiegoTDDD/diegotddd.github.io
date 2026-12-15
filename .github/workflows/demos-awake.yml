@@ -65,6 +65,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run demos-awake.yml --repo "${{ github.repository }}" --ref main
+      # GitHub disables a public repo's scheduled workflows after 60 days without
+      # repository activity. Re-enabling the workflow from inside it resets that
+      # count, so the loop keeps going even if nobody commits here again.
+      - name: Keep the workflow enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/demos-awake.yml/enable"
 
   # A hosted runner can be lost in the middle of the long wait (it happened on
   # 2026-12-14: the job died after 2h45m with no log), which would end the loop.
