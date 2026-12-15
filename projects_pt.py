@@ -33,7 +33,7 @@ PT = {
     "sec-mcp-agent": {
         "name": "Agente MCP sobre a SEC",
         "line": "Servidores MCP sobre relatórios da SEC e um modelo de fraude, e um agente cujas citações são conferidas na fonte.",
-        "headline": ("14–18 de 22", "perguntas de avaliação aprovadas em cada uma das últimas quatro rodadas semanais (7 na primeira)"),
+        "headline": ("14–20 de 22", "perguntas de avaliação aprovadas em cada uma das últimas quatro rodadas semanais (7 na primeira)"),
         "problem": "Respostas sobre relatórios financeiros só têm valor se cada afirmação puder ser rastreada até a fonte, "
         "e modelos pequenos inventam fontes que parecem reais. Além disso, ferramentas costumam ficar presas a um único "
         "agente, e nada mais consegue usá-las.",
@@ -42,12 +42,12 @@ PT = {
         "ser devolvida. Os mesmos servidores funcionam no Claude Desktop.",
         "how": [
             "Uma citação só passa se o trecho citado estiver no documento recuperado, e todo número da resposta precisa aparecer num trecho citado ou no score de fraude, sem veredito contrário ao do modelo.",
-            "Dez rodadas de avaliação num runner de CPU, com cada falha rastreada e corrigida no agente ou nas ferramentas; a avaliação roda de novo toda semana.",
+            "Onze rodadas de avaliação num runner de CPU, com cada falha rastreada e corrigida no agente ou nas ferramentas; a avaliação roda de novo toda semana.",
             "A ferramenta de fraude reaproveita o modelo XGBoost do projeto de fraude em tempo real, num commit fixado.",
         ],
         "results": [
-            ("14–18 de 22", "perguntas aprovadas nas rodadas 7 a 10 (7 na primeira); rodadas idênticas diferem em até 4 perguntas"),
-            ("20 de 22", "respostas da última rodada cujos números e veredito de fraude batem com o que as ferramentas devolveram; nenhuma contraria o veredito de fraude"),
+            ("14–20 de 22", "perguntas aprovadas nas rodadas 8 a 11 (7 na primeira); rodadas sem mudança no código diferem em até 4 perguntas"),
+            ("21 de 22", "respostas da última rodada cujos números e veredito de fraude batem com o que as ferramentas devolveram; nenhuma contraria o veredito de fraude"),
             ("71", "testes, incluindo os servidores acessados pelo cliente MCP"),
         ],
         "limits": "Um modelo de 3B ainda erra algumas perguntas de várias etapas; o conjunto de avaliação é pequeno; a checagem da resposta é léxica, então um número certo ainda pode ficar ao lado do assunto errado.",

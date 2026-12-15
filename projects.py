@@ -48,7 +48,7 @@ PROJECTS = [
         "group": AI,
         "name": "SEC MCP agent",
         "line": "MCP servers over SEC filings and a fraud model, and an agent whose citations are checked against the source.",
-        "headline": ("14–18 of 22", "evaluation questions passed in each of the last four weekly runs (7 in the first)"),
+        "headline": ("14–20 of 22", "evaluation questions passed in each of the last four weekly runs (7 in the first)"),
         "problem": "Answers about filings are only useful if every claim can be traced to the source, and small "
         "models invent sources that look real. Tools are also usually wired into one agent, so nothing else "
         "can use them.",
@@ -57,12 +57,12 @@ PROJECTS = [
         "claims to quote before the answer is returned. The same servers plug into Claude Desktop.",
         "how": [
             "A citation passes only if its quote is found in the retrieved passage, and every number in the answer must appear in a cited passage or the fraud score, with no verdict stated against the model's.",
-            "Ten evaluation runs on a CPU runner, each failure traced and fixed in the agent or the tools; the evaluation reruns every week.",
+            "Eleven evaluation runs on a CPU runner, each failure traced and fixed in the agent or the tools; the evaluation reruns every week.",
             "The fraud tool reuses the XGBoost model from the real-time fraud project at a pinned commit.",
         ],
         "results": [
-            ("14–18 of 22", "evaluation questions passed in runs 7 to 10 (7 in the first); identical runs differ by up to 4 questions"),
-            ("20 of 22", "answers in the latest run whose numbers and fraud verdict match what the tools returned; none contradicts the fraud verdict"),
+            ("14–20 of 22", "evaluation questions passed in runs 8 to 11 (7 in the first); runs with no code change differ by up to 4 questions"),
+            ("21 of 22", "answers in the latest run whose numbers and fraud verdict match what the tools returned; none contradicts the fraud verdict"),
             ("71", "tests, including the servers through the MCP client"),
         ],
         "limits": "A 3B model still misses some multi-step questions; the evaluation set is small; the answer check is lexical, so a right number can still sit next to the wrong subject.",
