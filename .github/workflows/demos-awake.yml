@@ -65,3 +65,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run demos-awake.yml --repo "${{ github.repository }}" --ref main
+
+  # A hosted runner can be lost in the middle of the long wait (it happened on
+  # 2026-12-14: the job died after 2h45m with no log), which would end the loop.
+  # This job runs on a fresh runner and starts the next run right away instead.
+  rescue:
+    needs: next
+    if: always() && needs.next.result != 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Start the next run now
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run demos-awake.yml --repo "${{ github.repository }}" --ref main
