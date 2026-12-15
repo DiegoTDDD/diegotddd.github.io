@@ -268,7 +268,7 @@ PROJECTS: list[dict[str, Any]] = [
         "group": DATA,
         "name": "Real-time fraud detection",
         "line": "An XGBoost model scoring a live Kafka stream, with per-card state that survives restarts, exactly-once predictions and a model monitor.",
-        "headline": ("96.6%", "precision and recall on the test period, with every prediction written exactly once even after a crash"),
+        "headline": ("76%", "of frauds caught at 89% precision on real card transactions, in a test period the model never saw"),
         "problem": "A monitor that only counts transactions tells a fraud team what already happened. Each "
         "transaction needs a score the moment it arrives, and the team must know which kinds of fraud it misses.",
         "solution": "An XGBoost classifier trained offline scores every transaction inside Spark Structured "
@@ -278,14 +278,15 @@ PROJECTS: list[dict[str, Any]] = [
             "The threshold is chosen on a validation period; every reported number comes from a later test period no choice has seen.",
             "A Spark test restarts the query and gets the same velocity features as training; CI kills the job with SIGKILL and finds one prediction per Kafka message.",
             "The monitor alerts only when the 95% interval lies below a floor, and flags drift by PSI.",
+            "The same recipe runs on 284,807 real card transactions (ULB, 492 frauds) with a logistic baseline and bootstrap intervals; CI reruns it weekly.",
             "The model is reused by the SEC MCP agent and the fraud investigation agents.",
         ],
         "results": [
-            ("96.6% / 96.6%", "precision and recall on the test period (PR-AUC 0.992)"),
+            ("0.78", "PR-AUC on real transactions (0.69 to 0.86), against 0.75 for a logistic baseline; 0.99 on the synthetic stream"),
             ("4,597 / 4,597", "Kafka messages and predictions after a SIGKILL restart in CI"),
             ("64.2%", "recall on impossible travel, the documented weak spot"),
         ],
-        "limits": "Trained on synthetic transactions; impossible travel is partly indistinguishable from real travel.",
+        "limits": "The streaming model trains on synthetic transactions; the real set has no card identifier, so the per-card features are tested only on synthetic data. The XGBoost and baseline intervals overlap.",
         "stack": ["XGBoost", "Spark Structured Streaming", "Delta Lake", "Kafka", "Streamlit"],
         "demo": "https://realtime-fraud-detection-ml.streamlit.app",
         "image": "realtime-fraud-detection-ml",

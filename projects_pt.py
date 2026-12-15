@@ -223,7 +223,7 @@ PT: dict[str, dict[str, Any]] = {
     "realtime-fraud-detection-ml": {
         "name": "Detecção de fraude em tempo real",
         "line": "Um modelo XGBoost pontuando um fluxo Kafka ao vivo, com estado por cartão que sobrevive a restarts, predições gravadas uma única vez e um monitor do modelo.",
-        "headline": ("96,6%", "de precisão e recall no período de teste, com cada predição gravada uma única vez mesmo depois de uma queda"),
+        "headline": ("76%", "das fraudes encontradas com 89% de precisão em transações reais de cartão, num período de teste que o modelo nunca viu"),
         "problem": "Um monitor que só conta transações diz ao time de fraude o que já aconteceu. Cada transação precisa "
         "de uma nota no momento em que chega, e o time precisa saber que tipos de fraude o modelo deixa passar.",
         "solution": "Um classificador XGBoost treinado offline pontua cada transação dentro do Spark Structured "
@@ -233,14 +233,15 @@ PT: dict[str, dict[str, Any]] = {
             "O limiar é escolhido num período de validação; todo número publicado vem de um período de teste posterior, que nenhuma escolha viu.",
             "Um teste com Spark religa a consulta e obtém as mesmas features de velocidade do treino; o CI derruba o job com SIGKILL e encontra uma predição por mensagem do Kafka.",
             "O monitor só alerta quando o intervalo de 95% fica abaixo do piso, e aponta drift por PSI.",
+            "A mesma receita roda em 284.807 transações reais de cartão (ULB, 492 fraudes), com uma regressão logística de base e intervalos por bootstrap; o CI refaz tudo toda semana.",
             "O modelo é reaproveitado pelo agente MCP da SEC e pelos agentes de investigação de fraude.",
         ],
         "results": [
-            ("96,6% / 96,6%", "de precisão e recall no período de teste (PR-AUC de 0,992)"),
+            ("0,78", "de PR-AUC em transações reais (0,69 a 0,86), contra 0,75 da regressão logística; 0,99 no fluxo sintético"),
             ("4.597 / 4.597", "mensagens no Kafka e predições depois de um restart com SIGKILL no CI"),
             ("64,2%", "de recall em viagem impossível, o ponto fraco documentado"),
         ],
-        "limits": "Treinado em transações sintéticas; viagem impossível é em parte indistinguível de uma viagem real.",
+        "limits": "O modelo do streaming treina em transações sintéticas; o conjunto real não identifica o cartão, então as features por cartão só são testadas no sintético. Os intervalos do XGBoost e da base se sobrepõem.",
         "image_alt": "Painel de pontuação ao vivo",
     },
     "realtime-fraud-streaming": {
