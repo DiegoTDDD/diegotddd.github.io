@@ -392,7 +392,7 @@ PT: dict[str, dict[str, Any]] = {
         ],
         "limits": "Correlação a partir de dados observacionais; pedidos atrasados podem diferir em outros aspectos.",
         "image_alt": "Página do Power BI: nota média por dias de atraso, com a decisão que ela apoia",
-        "extra_links": [("Arquivo do Power BI (.pbix)", "https://github.com/DiegoTDDD/olist-analytics/raw/main/powerbi/OlistEntregas.pbix")],
+        "extra_links": [("Arquivo do Power BI (.pbix)", "https://github.com/DiegoTDDD/olist-analytics/raw/main/powerbi/OlistDeliveries.pbix")],
     },
     "economic-data-platform": {
         "name": "Plataforma de dados econômicos",

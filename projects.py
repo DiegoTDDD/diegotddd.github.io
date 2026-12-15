@@ -462,7 +462,7 @@ PROJECTS: list[dict[str, Any]] = [
         "limits": "Correlation from observational data; late orders may differ in other ways.",
         "stack": ["dbt", "DuckDB", "Power BI", "DAX", "Streamlit"],
         "demo": "https://diegotddd-olist-analytics.streamlit.app",
-        "extra_links": [("Power BI file (.pbix)", "https://github.com/DiegoTDDD/olist-analytics/raw/main/powerbi/OlistEntregas.pbix")],
+        "extra_links": [("Power BI file (.pbix)", "https://github.com/DiegoTDDD/olist-analytics/raw/main/powerbi/OlistDeliveries.pbix")],
         "image": "olist-analytics",
         "image_alt": "Power BI page: average review by days late, with the decision it supports",
     },
