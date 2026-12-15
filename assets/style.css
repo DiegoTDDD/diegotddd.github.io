@@ -377,15 +377,16 @@ details[open] .track span { background: var(--measure); }
 /* Impact calculators */
 .calc { margin-top: 2rem; padding: 1.5rem; border-radius: 6px; background: var(--panel); }
 .calc h3 { font-size: 1.1rem; margin: 0 0 1rem; }
-.calc-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; }
+.calc-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1rem; align-items: end; }
 .calc label { display: flex; flex-direction: column; gap: 0.35rem; font-family: var(--display); font-size: 0.85rem; color: var(--muted); }
 .calc input {
   font: 600 1rem var(--display); color: var(--ink); background: var(--paper); border: 1px solid var(--rule);
   border-radius: 4px; padding: 0.5rem 0.6rem; width: 100%; font-variant-numeric: tabular-nums;
 }
 .calc input:focus-visible { border-color: var(--link); }
-.calc-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; margin: 1.5rem 0 0; }
-.calc-out div { border-top: 2px solid var(--ink); padding-top: 0.5rem; }
+.calc-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1rem; margin: 1.5rem 0 0; }
+.calc-out div { border-top: 2px solid var(--ink); padding-top: 0.5rem; display: flex; flex-direction: column; }
+.calc-out dt { flex: 1; }
 .calc-out dt { font-family: var(--display); font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
 .calc-out dd { margin: 0.3rem 0 0; font-family: var(--display); font-weight: 800; font-size: 1.45rem; color: var(--measure); font-variant-numeric: tabular-nums; }
 .calc-table { width: 100%; border-collapse: collapse; margin-top: 1.25rem; font-family: var(--display); }

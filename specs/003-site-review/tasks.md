@@ -7,3 +7,4 @@
 - [x] T5 Skills typo; phone header
 - [x] T6 Screenshots and link check
 - [x] T7 Deployed (Pages and Vercel)
+- [x] T8 Calculator: four inputs and four results on one line each, values aligned
