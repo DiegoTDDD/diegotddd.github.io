@@ -43,14 +43,14 @@ BUSINESS: dict[str, Any] = {
             "users": "Gestores e áreas de negócio que hoje esperam o time de dados para cada pergunta.",
             "error": "Um número errado num memo bem escrito leva a uma decisão errada com cara de certa.",
             "value": "A pergunta vira memo em cerca de meio minuto, com o SQL e as linhas que sustentam a resposta. Quando o modelo escreve um número que não está no resultado, o memo sai marcado como não verificado em vez de parecer confiável.",
-            "risk": "Acerta 72% das perguntas na rodada semanal mais recente (de 68% a 80% entre rodadas); serve como primeiro rascunho para um analista revisar, não como resposta final.",
+            "risk": "Acerta de 72% a 80% das perguntas nas rodadas semanais, com o mesmo código; serve como primeiro rascunho para um analista revisar, não como resposta final.",
         },
         "en": {
             "decision": "Any decision that depends on a number from operations: where to invest, what to cut, what to prioritize.",
             "users": "Managers and business teams who today wait for the data team for every question.",
             "error": "A wrong number in a well-written memo leads to a wrong decision that looks right.",
             "value": "A question becomes a memo in about half a minute, with the SQL and rows behind the answer. When the model writes a number that is not in the result, the memo is marked unverified instead of looking trustworthy.",
-            "risk": "It gets 72% of the questions right in the latest weekly run (68% to 80% across runs); it is a first draft for an analyst to review, not a final answer.",
+            "risk": "It gets 72% to 80% of the questions right across weekly runs of the same code; it is a first draft for an analyst to review, not a final answer.",
         },
     },
     "llm-guardrails-redteam": {

@@ -35,7 +35,7 @@ PT: dict[str, dict[str, Any]] = {
     "sec-mcp-agent": {
         "name": "Agente MCP sobre a SEC",
         "line": "Servidores MCP sobre relatórios da SEC e um modelo de fraude, e um agente cujas citações são conferidas na fonte.",
-        "headline": ("14–20 de 22", "perguntas de avaliação aprovadas em cada uma das últimas quatro rodadas semanais (7 na primeira)"),
+        "headline": ("14–20 de 22", "perguntas de avaliação aprovadas nas rodadas semanais 8 a 11 (7 na primeira rodada)"),
         "problem": "Respostas sobre relatórios financeiros só têm valor se cada afirmação puder ser rastreada até a fonte, "
         "e modelos pequenos inventam fontes que parecem reais. Além disso, ferramentas costumam ficar presas a um único "
         "agente, e nada mais consegue usá-las.",
@@ -44,11 +44,11 @@ PT: dict[str, dict[str, Any]] = {
         "ser devolvida. Os mesmos servidores funcionam no Claude Desktop.",
         "how": [
             "Uma citação só passa se o trecho citado estiver no documento recuperado, e todo número da resposta precisa aparecer num trecho citado ou no score de fraude, sem veredito contrário ao do modelo.",
-            "Onze rodadas de avaliação num runner de CPU, com cada falha rastreada e corrigida no agente ou nas ferramentas; a avaliação roda de novo toda semana.",
+            "Rodadas de avaliação num runner de CPU, com cada falha rastreada e corrigida no agente ou nas ferramentas; a avaliação roda de novo toda semana.",
             "A ferramenta de fraude reaproveita o modelo XGBoost do projeto de fraude em tempo real, num commit fixado.",
         ],
         "results": [
-            ("14–20 de 22", "perguntas aprovadas nas rodadas 8 a 11 (7 na primeira); rodadas sem mudança no código diferem em até 4 perguntas"),
+            ("14–20 de 22", "perguntas aprovadas nas rodadas 8 a 11 (7 na primeira); rodadas sem mudança no código diferem em até 3 perguntas"),
             ("21 de 22", "respostas da última rodada cujos números e veredito de fraude batem com o que as ferramentas devolveram; nenhuma contraria o veredito de fraude"),
             ("72", "testes, incluindo os servidores acessados pelo cliente MCP"),
         ],
@@ -58,7 +58,7 @@ PT: dict[str, dict[str, Any]] = {
     "olist-ai-analyst": {
         "name": "Analista de dados com IA (Olist)",
         "line": "Um analista com modelo local que transforma uma pergunta de negócio num memo de decisão, com código conferindo o SQL e cada número.",
-        "headline": ("72%", "de 25 perguntas de negócio respondidas com o mesmo resultado do SQL de referência escrito à mão"),
+        "headline": ("72–80%", "de 25 perguntas de negócio respondidas com o mesmo resultado do SQL de referência escrito à mão, em quatro rodadas semanais do mesmo código"),
         "problem": "Um modelo escrevendo SQL erra de jeitos que parecem certos: uma consulta que roda mas filtra as "
         "linhas erradas, ou um memo que cita um número que a consulta nunca produziu. A resposta de um analista só "
         "vale se quem decide puder confiar nela.",
@@ -73,7 +73,7 @@ PT: dict[str, dict[str, Any]] = {
             "Uma avaliação com SQL de referência roda toda semana com Ollama num runner de CPU gratuito e publica os resultados.",
         ],
         "results": [
-            ("72%", "de acerto na execução em 25 perguntas com qwen2.5-coder 7B na última rodada semanal, a sexta (de 68% a 80% entre as rodadas 3 e 6, a variação de rodadas idênticas)"),
+            ("72–80%", "de acerto na execução em 25 perguntas com qwen2.5-coder 7B nas rodadas semanais 4 a 7, que rodaram o mesmo código: a diferença é variação entre rodadas"),
             ("100%", "dos memos com todos os números encontrados no resultado, ao lado da própria linha quando o memo a nomeia"),
             ("100%", "de SQL válido depois das novas tentativas com a mensagem de erro (88% na primeira)"),
         ],
@@ -123,7 +123,7 @@ PT: dict[str, dict[str, Any]] = {
         "results": [
             ("162", "chamadas de ferramenta gravadas na barreira offline"),
             ("1", "regressão bloqueada num pull request real"),
-            ("14–17 de 22", "perguntas que o agente de relatórios acertou em nove execuções semanais ao vivo do mesmo código: a variação que a barreira ao vivo tolera"),
+            ("14–17 de 22", "perguntas que o agente de relatórios acertou em nove execuções ao vivo; as seis sobre o mesmo commit, sem mudança, ainda variaram de 14 a 17, a variação que a barreira ao vivo tolera"),
         ],
         "limits": "Os resultados ao vivo variam entre execuções do mesmo código; a barreira usa tolerâncias em vez de valores exatos.",
         "extra_links": [("Painel", "https://diegotddd.github.io/llm-evals-observability/")],

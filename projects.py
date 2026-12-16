@@ -50,7 +50,7 @@ PROJECTS: list[dict[str, Any]] = [
         "group": AI,
         "name": "SEC MCP agent",
         "line": "MCP servers over SEC filings and a fraud model, and an agent whose citations are checked against the source.",
-        "headline": ("14–20 of 22", "evaluation questions passed in each of the last four weekly runs (7 in the first)"),
+        "headline": ("14–20 of 22", "evaluation questions passed in weekly runs 8 to 11 (7 in the first run)"),
         "problem": "Answers about filings are only useful if every claim can be traced to the source, and small "
         "models invent sources that look real. Tools are also usually wired into one agent, so nothing else "
         "can use them.",
@@ -59,11 +59,11 @@ PROJECTS: list[dict[str, Any]] = [
         "claims to quote before the answer is returned. The same servers plug into Claude Desktop.",
         "how": [
             "A citation passes only if its quote is found in the retrieved passage, and every number in the answer must appear in a cited passage or the fraud score, with no verdict stated against the model's.",
-            "Eleven evaluation runs on a CPU runner, each failure traced and fixed in the agent or the tools; the evaluation reruns every week.",
+            "Evaluation runs on a CPU runner, each failure traced and fixed in the agent or the tools; the evaluation reruns every week.",
             "The fraud tool reuses the XGBoost model from the real-time fraud project at a pinned commit.",
         ],
         "results": [
-            ("14–20 of 22", "evaluation questions passed in runs 8 to 11 (7 in the first); runs with no code change differ by up to 4 questions"),
+            ("14–20 of 22", "evaluation questions passed in runs 8 to 11 (7 in the first); runs with no code change differ by up to 3 questions"),
             ("21 of 22", "answers in the latest run whose numbers and fraud verdict match what the tools returned; none contradicts the fraud verdict"),
             ("72", "tests, including the servers through the MCP client"),
         ],
@@ -77,7 +77,7 @@ PROJECTS: list[dict[str, Any]] = [
         "group": AI,
         "name": "Olist AI analyst",
         "line": "A local-model analyst that turns a business question into a decision memo, with code checking the SQL and every number.",
-        "headline": ("72%", "of 25 business questions answered with the same result as hand-written reference SQL"),
+        "headline": ("72–80%", "of 25 business questions answered with the same result as hand-written reference SQL, across four weekly runs of the same code"),
         "problem": "A model writing SQL fails in ways that look right: a query that runs but filters the wrong "
         "rows, or a memo that quotes a number the query never produced. An analyst's answer is only worth "
         "something if the decision maker can trust it.",
@@ -92,7 +92,7 @@ PROJECTS: list[dict[str, Any]] = [
             "An evaluation with reference SQL runs weekly with Ollama on a free CPU runner and commits its results.",
         ],
         "results": [
-            ("72%", "execution accuracy on 25 questions with qwen2.5-coder 7B in the latest weekly run, the sixth (68% to 80% across runs 3 to 6, the spread of identical runs)"),
+            ("72–80%", "execution accuracy on 25 questions with qwen2.5-coder 7B in weekly runs 4 to 7, which ran the same code: the spread is run-to-run variance"),
             ("100%", "of memos with every number found in the query result, next to its own row where the memo names one"),
             ("100%", "valid SQL after retries with the error message (88% on the first try)"),
         ],
@@ -148,7 +148,7 @@ PROJECTS: list[dict[str, Any]] = [
         "results": [
             ("162", "recorded tool calls in the offline gate"),
             ("1", "regression blocked on a real pull request"),
-            ("14–17 of 22", "questions the filings agent passed across nine weekly live runs of the same code: the spread the live gate tolerates"),
+            ("14–17 of 22", "questions the filings agent passed across nine live runs; the six on one unchanged commit still ranged from 14 to 17, the spread the live gate tolerates"),
         ],
         "limits": "Live results vary between runs of the same code; the gate uses tolerances instead of exact values.",
         "stack": ["OpenTelemetry", "Langfuse", "GitHub Actions", "GitHub Pages"],
