@@ -11,6 +11,11 @@ name: Demos awake
 # keeps at most one run going and one waiting, so the loop cannot multiply.
 on:
   workflow_dispatch:
+    inputs:
+      simulate_next_failure:
+        description: "Test only: make the next job fail at once, so the rescue job must start the following run"
+        type: boolean
+        default: false
   schedule:
     - cron: "41 */3 * * *"
 
@@ -59,6 +64,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 345
     steps:
+      - name: Simulated failure (test of the rescue job)
+        if: ${{ inputs.simulate_next_failure }}
+        run: exit 1
       - name: Wait 5.5 hours (Streamlit sleeps after 12 without a visit)
         run: sleep 19800
       - name: Start the next run
