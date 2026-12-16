@@ -50,7 +50,7 @@ PT: dict[str, dict[str, Any]] = {
         "results": [
             ("14–20 de 22", "perguntas aprovadas nas rodadas 8 a 11 (7 na primeira); rodadas sem mudança no código diferem em até 4 perguntas"),
             ("21 de 22", "respostas da última rodada cujos números e veredito de fraude batem com o que as ferramentas devolveram; nenhuma contraria o veredito de fraude"),
-            ("71", "testes, incluindo os servidores acessados pelo cliente MCP"),
+            ("72", "testes, incluindo os servidores acessados pelo cliente MCP"),
         ],
         "limits": "Um modelo de 3B ainda erra algumas perguntas de várias etapas; o conjunto de avaliação é pequeno; a checagem da resposta é léxica, então um número certo ainda pode ficar ao lado do assunto errado.",
         "video_caption": "Duas respostas gravadas na sexta rodada de avaliação: as chamadas de ferramenta, a resposta e as citações verificadas.",
@@ -123,7 +123,7 @@ PT: dict[str, dict[str, Any]] = {
         "results": [
             ("162", "chamadas de ferramenta gravadas na barreira offline"),
             ("1", "regressão bloqueada num pull request real"),
-            ("0,705", "taxa de acerto ao vivo do agente de relatórios (± 0,15 entre execuções)"),
+            ("14–17 de 22", "perguntas que o agente de relatórios acertou em nove execuções semanais ao vivo do mesmo código: a variação que a barreira ao vivo tolera"),
         ],
         "limits": "Os resultados ao vivo variam entre execuções do mesmo código; a barreira usa tolerâncias em vez de valores exatos.",
         "extra_links": [("Painel", "https://diegotddd.github.io/llm-evals-observability/")],
@@ -170,7 +170,7 @@ PT: dict[str, dict[str, Any]] = {
         ],
         "results": [
             ("32,0", "de perplexidade de validação (837 na linha de base unigrama)"),
-            ("5–9×", "mais rápido na geração com KV cache em 224 tokens novos (de 4,97× a 9,19× nas rodadas do benchmark, conforme a CPU do runner), conferido token a token"),
+            ("4,7–9,2×", "mais rápido na geração com KV cache em 224 tokens novos (de 4,70× a 9,19× em cinco rodadas do benchmark, conforme a CPU do runner), conferido token a token"),
             ("13M", "de caracteres de texto de 10-K no conjunto de treino"),
         ],
         "limits": "Um modelo pequeno treinado numa CPU: aprende o estilo dos relatórios, não fatos.",
@@ -238,7 +238,7 @@ PT: dict[str, dict[str, Any]] = {
         ],
         "results": [
             ("0,78", "de PR-AUC em transações reais (0,69 a 0,86), contra 0,75 da regressão logística; 0,99 no fluxo sintético"),
-            ("4.597 / 4.597", "mensagens no Kafka e predições depois de um restart com SIGKILL no CI"),
+            ("0", "predições faltando ou repetidas depois de um restart com SIGKILL: o CI casa cada mensagem do Kafka com uma predição em toda execução do pipeline"),
             ("64,2%", "de recall em viagem impossível, o ponto fraco documentado"),
         ],
         "limits": "O modelo do streaming treina em transações sintéticas; o conjunto real não identifica o cartão, então as features por cartão só são testadas no sintético. Os intervalos do XGBoost e da base se sobrepõem.",
@@ -256,14 +256,14 @@ PT: dict[str, dict[str, Any]] = {
         "ou reprova o fluxo e pode avisar por webhook.",
         "how": [
             "Gravação em Delta com checkpoints: o CI derruba o job com SIGKILL, religa e encontra cada offset do Kafka na Bronze exatamente uma vez.",
-            "Compactação e limpeza rodam com o fluxo gravando (66 arquivos viraram 16, com as mesmas linhas, no CI).",
+            "Compactação e limpeza rodam com o fluxo gravando; o CI confere que todas as linhas continuam lá depois.",
             "O registry recusa um schema incompatível no CI; uma mensagem enviada sem ele cai na quarentena.",
             "O progresso de cada consulta fica registrado; a checagem de saúde falha em até dois minutos depois que o job para.",
         ],
         "results": [
             ("0", "offsets duplicados ou faltando depois de uma queda e religada"),
             ("~2 min", "do fim de um minuto até a linha dele na Gold"),
-            ("47", "testes, incluindo Spark com Delta numa sessão local"),
+            ("60", "testes, incluindo Spark com Delta numa sessão local"),
         ],
         "limits": "Um broker e disco local; os alertas vão para um webhook, não para um serviço de plantão. O painel público mostra uma amostra gravada.",
         "image_alt": "Visão geral do painel de streaming",
@@ -307,7 +307,7 @@ PT: dict[str, dict[str, Any]] = {
         "results": [
             ("0,625 vs 0,615", "de AUC do novo e do antigo campeão em 500.000 corridas de setembro de 2026"),
             ("4% → 13%", "de drift na fatia de tipo de pagamento desconhecido, detectado de 2024 para 2025"),
-            ("42", "testes, mais o retreino mensal com dados reais no CI"),
+            ("46", "testes, mais o retreino mensal com dados reais no CI"),
         ],
         "limits": "Gorjeta é difícil de prever a partir dos dados da corrida; o valor do projeto está na engenharia em volta do modelo.",
         "image_alt": "Painel de operação com o modelo no ar",
@@ -339,7 +339,7 @@ PT: dict[str, dict[str, Any]] = {
     "olist-cloud-warehouse": {
         "name": "Data warehouse na nuvem (Olist)",
         "line": "Um data warehouse no BigQuery alimentado por dados que chegam todo dia, com modelos dbt incrementais, alertas de atraso, Terraform e CI sem chaves.",
-        "headline": ("80%+", "menos dados lidos por uma consulta de um mês na tabela fato particionada"),
+        "headline": ("83%", "menos dados lidos por uma consulta de um mês na tabela fato particionada do que numa cópia sem partição"),
         "problem": "Um data warehouse só merece confiança se as tabelas mantêm o formato, se toda mudança é testada "
         "antes de chegar ao analista, se ninguém guarda uma chave de nuvem que não expira e se alguém sabe quanto "
         "cada consulta custa.",
@@ -358,7 +358,7 @@ PT: dict[str, dict[str, Any]] = {
         ],
         "results": [
             ("1 dia", "de dados novos por dia real, carregado sem duplicar e recuperando dias perdidos"),
-            ("80%+", "menos bytes lidos numa pergunta de um mês na tabela fato particionada, medido a cada deploy"),
+            ("92%", "menos bytes para a mesma pergunta sobre o histórico inteiro; os dois medidos a cada deploy"),
             ("0", "chaves de conta de serviço: o CI usa tokens de uma hora vindos da identidade OIDC do GitHub"),
         ],
         "limits": "O fluxo diário reproduz eventos reais, não um sistema ao vivo, e os dados têm cerca de 100 mil "
@@ -414,7 +414,7 @@ PT: dict[str, dict[str, Any]] = {
             ("3", "tentativas por etapa, com espera em limites de requisição e timeouts"),
             ("1", "transação por atualização: a Gold nunca fica vazia"),
         ],
-        "limits": "O painel público lê um retrato da Gold que o CI atualiza todo mês.",
+        "limits": "O painel público lê um retrato da Gold que o CI atualiza toda segunda-feira.",
         "image_alt": "Indicadores macroeconômicos no painel",
     },
     "hospcall": {

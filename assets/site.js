@@ -124,10 +124,19 @@
 
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Browsers defer autoplay in background tabs, so start again whenever the page becomes visible.
+  // A video the visitor paused stays paused: a pause while the page is visible is theirs, while a
+  // pause the browser makes when the tab is hidden happens with the page already hidden.
+  var videos = document.querySelectorAll("video[data-autoplay]");
+  videos.forEach(function (v) {
+    v.addEventListener("pause", function () {
+      if (document.visibilityState === "visible" && !v.ended) v.dataset.userPaused = "1";
+    });
+    v.addEventListener("play", function () { delete v.dataset.userPaused; });
+  });
   function playAll() {
     if (reduce || document.visibilityState !== "visible") return;
-    document.querySelectorAll("video[data-autoplay]").forEach(function (v) {
-      if (!v.paused) return;
+    videos.forEach(function (v) {
+      if (!v.paused || v.dataset.userPaused) return;
       var p = v.play();
       if (p && p.catch) p.catch(function () {});
     });

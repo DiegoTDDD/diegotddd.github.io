@@ -442,9 +442,9 @@ details[open] .track span { background: var(--measure); }
 .my-part { max-width: 44rem; margin: -0.5rem 0 1.25rem; padding: 0.75rem 1rem; border-left: 3px solid var(--measure);
   background: var(--panel); border-radius: 0 6px 6px 0; }
 
-/* Phones: the five header links and the theme button on one line */
+/* Phones: the header links and the theme button wrap onto a second line rather than overflow */
 @media (max-width: 480px) {
-  .top nav { flex-wrap: nowrap; gap: 0.75rem; font-size: 0.88rem; }
+  .top nav { flex-wrap: wrap; gap: 0.35rem 0.75rem; font-size: 0.88rem; }
   .theme { flex: none; }
   .cta { display: grid; grid-template-columns: 1fr 1fr; }
   .cta .button { text-align: center; justify-content: center; }

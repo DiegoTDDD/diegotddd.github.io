@@ -144,7 +144,7 @@ UI: dict[str, Any] = {
             "fraud-investigation-agents": "Uma equipe de agentes cujos relatórios um crítico confere contra as evidências.",
         },
         "featured_value": {
-            "olist-cloud-warehouse": ("80%+", "menos dados lidos por consulta de um mês"),
+            "olist-cloud-warehouse": ("83%", "menos dados lidos por uma consulta de um mês"),
             "freight-intelligence": ("97,6 mi", "linhas no pipeline"),
             "fraud-investigation-agents": ("83%", "dos padrões de fraude acertados (40% com uma só chamada ao modelo)"),
         }, "none": "Nenhum projeto nessa área.", "skills": "Habilidades", "education": "Formação", "languages": "Idiomas",
@@ -179,7 +179,7 @@ UI: dict[str, Any] = {
             "fraud-investigation-agents": "A team of agents whose reports a critic checks against the evidence.",
         },
         "featured_value": {
-            "olist-cloud-warehouse": ("80%+", "fewer bytes read by a one-month query"),
+            "olist-cloud-warehouse": ("83%", "fewer bytes read by a one-month query"),
             "freight-intelligence": ("97.6M", "rows through the pipeline"),
             "fraud-investigation-agents": ("83%", "of fraud patterns named right (40% for a single model call)"),
         }, "none": "No projects in this area.", "skills": "Skills", "education": "Education", "languages": "Languages",

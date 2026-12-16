@@ -92,7 +92,7 @@ def local(p: dict, lang: str) -> dict:
 
 
 def page(lang: str, title: str, description: str, path: str, body: str, depth: int,
-         alternate: str, extra_head: str = "") -> str:  # fmt: skip
+         alternate: str, extra_head: str = "", redirect: bool = True) -> str:  # fmt: skip
     u = UI[lang]
     up = "../" * depth
     other = "en" if lang == "pt" else "pt"
@@ -125,7 +125,7 @@ def page(lang: str, title: str, description: str, path: str, body: str, depth: i
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="{up}{"../" if lang == "en" else ""}assets/style.css">
 {THEME_BOOT}
-{lang_boot(lang, up + "en/" + alternate)}
+{lang_boot(lang, up + "en/" + alternate) if redirect else ""}
 {extra_head}
 </head>
 <body>
@@ -211,7 +211,7 @@ def json_ld(lang: str) -> str:
         "address": {"@type": "PostalAddress", "addressLocality": "Novo Horizonte", "addressRegion": "SP",
                     "addressCountry": "BR"},
         "knowsLanguage": ["pt-BR", "en", "es"],
-        "alumniOf": sorted({ed["school"] for ed in EDUCATION}),
+        "alumniOf": [{"@type": "EducationalOrganization", "name": n} for n in sorted({ed["school"] for ed in EDUCATION})],
     }  # fmt: skip
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
 
@@ -266,7 +266,7 @@ def home(lang: str) -> str:
       <div><dt>{len(PROJECTS)}</dt><dd>{u["stat_projects"]}</dd></div>
       <div><dt>{n_team}</dt><dd>{u["stat_team"]}</dd></div>
       <div><dt>{sum(bool(p.get("demo")) for p in PROJECTS)}</dt><dd>{u["stat_demos"]}</dd></div>
-      <div><dt>5</dt><dd>{u["stat_books"]}</dd></div>
+      <div><dt>{len(BOOKS)}</dt><dd>{u["stat_books"]}</dd></div>
     </dl>
   </div>
   <section class="featured" aria-labelledby="featured-h">
@@ -524,8 +524,9 @@ def business_panel(slug: str, lang: str) -> str:
     return f'<section class="biz" aria-label="{lab["manager"]}"><dl class="biz-list">{rows}</dl>{calc}</section>'
 
 
-# Numbers behind the calculators, all from the projects' own result files.
-FRAUD_TEST = {"precision": 0.9660, "recall": 0.9660, "frauds": 2147, "rows": 30000}
+# Numbers behind the calculators, all from the projects' own result files. Fraud: the test period of
+# the real-card benchmark (realtime-fraud-detection-ml, training/real_benchmark.json).
+FRAUD_TEST = {"precision": 0.8906, "recall": 0.76, "frauds": 75, "rows": 56962}
 FT_COST: dict[str, Any] = {"vm_month": 147.17, "capacity": 4217940, "apis": [
     ("Claude Haiku 5.5, few-shot", 91.11), ("Claude Haiku 5.5, zero-shot", 44.76),
     ("GPT-5.4 mini, few-shot", 705.98), ("GPT-5.4 mini, zero-shot", 343.88)]}
@@ -539,16 +540,16 @@ CALC_TEXT: dict[str, Any] = {
             "outputs": [("caught", "Fraudes pegas por mês"), ("saved", "Valor protegido por mês (R$)"),
                         ("false", "Alertas falsos por mês"), ("prec", "Precisão no seu cenário"),
                         ("net", "Saldo: valor protegido menos custo de revisar todos os alertas (R$)")],
-            "note": "Taxa de detecção (96,6%) e de alarme falso medidas no conjunto de teste, em dados sintéticos. Os "
-            "outros números são premissas suas. A precisão muda com a taxa de fraude, e a conta mostra isso."},
+            "note": "Taxa de detecção (76%) e de alarme falso medidas no período de teste de 56.962 transações reais de "
+            "cartão. Os outros números são premissas suas. A precisão muda com a taxa de fraude, e a conta mostra isso."},
         "en": {"title": "What the model catches at your volume", "inputs": [
             ("tx", "Transactions per month", 1000000, 1000), ("rate", "Fraud rate (%)", 0.5, 0.1),
             ("ticket", "Average fraud amount ($)", 120, 5), ("review", "Cost to review one alert ($)", 2, 0.5)],
             "outputs": [("caught", "Frauds caught per month"), ("saved", "Amount protected per month ($)"),
                         ("false", "False alerts per month"), ("prec", "Precision in your scenario"),
                         ("net", "Net: amount protected minus the cost of reviewing every alert ($)")],
-            "note": "Detection rate (96.6%) and false-alarm rate measured on the test set, on synthetic data. The other "
-            "numbers are your assumptions. Precision changes with the fraud rate, and the numbers show it."},
+            "note": "Detection rate (76%) and false-alarm rate measured on the test period of 56,962 real card "
+            "transactions. The other numbers are your assumptions. Precision changes with the fraud rate, and the numbers show it."},
     },
     "finetune": {
         "pt": {"title": "Máquina própria ou API, no seu volume", "inputs": [
@@ -615,8 +616,10 @@ def not_found(lang: str) -> str:
   <p class="links"><a href="{SITE}/{PREFIX[lang]}">{u["notfound_link"]}</a></p>
 </article>"""
     # 404 is served at any depth, so it uses absolute asset URLs.
-    html = page(lang, f"{u['notfound_title']}: {PERSON['name']}", u["description"], "404.html", body, 0, "")
-    html = html.replace("location.replace('en/", f"location.replace('{SITE}/en/")
+    # No language redirect here: it would send a visitor from a broken link to a home page without
+    # telling them the address was wrong.
+    html = page(lang, f"{u['notfound_title']}: {PERSON['name']}", u["description"], "404.html", body, 0, "",
+                redirect=False)  # fmt: skip
     for attr in ('href="assets/', 'src="assets/', 'href="index.html', 'href="books.html', 'href="en/'):
         html = html.replace(attr, attr.replace('"', f'"{SITE}/', 1))
     # Not a page to index: no canonical or language alternates, and robots told so.
@@ -634,7 +637,7 @@ def og_page() -> str:
 <p class="name">{PERSON["name"]}</p>
 <p class="role">{e(PERSON["role"]["pt"])} | {e(PERSON["role"]["en"])}</p>
 <p class="head">{e(PERSON["headline"]["pt"])}</p>
-<p class="nums"><span>97,6M</span> linhas no pipeline <span>92%</span> menos bytes lidos <span>{sum(p["group"] == TEAM for p in PROJECTS)}</span> sistemas em uso real</p>
+<p class="nums"><span>97,6M</span> linhas no pipeline <span>83%</span> menos bytes numa consulta <span>{sum(p["group"] == TEAM for p in PROJECTS)}</span> sistemas em uso real</p>
 <p class="url">diegoalves.vercel.app</p></div></div></body></html>
 """
 

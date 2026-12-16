@@ -65,7 +65,7 @@ PROJECTS: list[dict[str, Any]] = [
         "results": [
             ("14–20 of 22", "evaluation questions passed in runs 8 to 11 (7 in the first); runs with no code change differ by up to 4 questions"),
             ("21 of 22", "answers in the latest run whose numbers and fraud verdict match what the tools returned; none contradicts the fraud verdict"),
-            ("71", "tests, including the servers through the MCP client"),
+            ("72", "tests, including the servers through the MCP client"),
         ],
         "limits": "A 3B model still misses some multi-step questions; the evaluation set is small; the answer check is lexical, so a right number can still sit next to the wrong subject.",
         "stack": ["MCP Python SDK", "Pydantic", "Ollama", "XGBoost"],
@@ -148,7 +148,7 @@ PROJECTS: list[dict[str, Any]] = [
         "results": [
             ("162", "recorded tool calls in the offline gate"),
             ("1", "regression blocked on a real pull request"),
-            ("0.705", "live pass rate of the filings agent (± 0.15 across runs)"),
+            ("14–17 of 22", "questions the filings agent passed across nine weekly live runs of the same code: the spread the live gate tolerates"),
         ],
         "limits": "Live results vary between runs of the same code; the gate uses tolerances instead of exact values.",
         "stack": ["OpenTelemetry", "Langfuse", "GitHub Actions", "GitHub Pages"],
@@ -201,7 +201,7 @@ PROJECTS: list[dict[str, Any]] = [
         ],
         "results": [
             ("32.0", "validation perplexity (837 for a unigram baseline)"),
-            ("5–9×", "faster generation with the KV cache at 224 new tokens (4.97× to 9.19× across benchmark runs, depending on the runner's CPU), checked token for token"),
+            ("4.7–9.2×", "faster generation with the KV cache at 224 new tokens (4.70× to 9.19× across five benchmark runs, depending on the runner's CPU), checked token for token"),
             ("13M", "characters of 10-K text in the training set"),
         ],
         "limits": "A small model trained on one CPU: it learns the style of filings, not facts.",
@@ -283,7 +283,7 @@ PROJECTS: list[dict[str, Any]] = [
         ],
         "results": [
             ("0.78", "PR-AUC on real transactions (0.69 to 0.86), against 0.75 for a logistic baseline; 0.99 on the synthetic stream"),
-            ("4,597 / 4,597", "Kafka messages and predictions after a SIGKILL restart in CI"),
+            ("0", "missing or duplicated predictions after a SIGKILL restart: CI matches every Kafka message to one prediction on every pipeline run"),
             ("64.2%", "recall on impossible travel, the documented weak spot"),
         ],
         "limits": "The streaming model trains on synthetic transactions; the real set has no card identifier, so the per-card features are tested only on synthetic data. The XGBoost and baseline intervals overlap.",
@@ -306,14 +306,14 @@ PROJECTS: list[dict[str, Any]] = [
         "reasons. A health check passes or fails the stream and can alert a webhook.",
         "how": [
             "Delta sinks with checkpoints: CI kills the job with SIGKILL, restarts it, and finds every Kafka offset in Bronze exactly once.",
-            "Compaction and vacuum run while the stream writes (66 files became 16 with the same rows in CI).",
+            "Compaction and vacuum run while the stream writes; CI checks every row is still there afterwards.",
             "The registry rejects an incompatible schema in CI; a message sent without it lands in quarantine.",
             "Progress of every query is logged; the health check fails within two minutes of the job stopping.",
         ],
         "results": [
             ("0", "duplicate or missing offsets after a crash and restart"),
             ("~2 min", "from the end of a minute to its row in Gold"),
-            ("47", "tests, including Spark with Delta on a local session"),
+            ("60", "tests, including Spark with Delta on a local session"),
         ],
         "limits": "One broker and local disk; alerts go to a webhook, not a paging service. The public dashboard serves a recorded sample.",
         "stack": ["Redpanda", "Schema Registry", "Spark Structured Streaming", "Delta Lake", "Streamlit"],
@@ -368,7 +368,7 @@ PROJECTS: list[dict[str, Any]] = [
         "results": [
             ("0.625 vs 0.615", "AUC of the new and old champion on 500,000 September 2026 trips"),
             ("4% → 13%", "drift in the share of unknown payment type, caught from 2024 to 2025"),
-            ("42", "tests, plus the monthly retrain on real data in CI"),
+            ("46", "tests, plus the monthly retrain on real data in CI"),
         ],
         "limits": "Tipping is hard to predict from trip data; the project's value is the engineering around the model.",
         "stack": ["MLflow", "FastAPI", "Evidently", "Docker", "Streamlit"],
@@ -409,7 +409,7 @@ PROJECTS: list[dict[str, Any]] = [
         "group": DATA,
         "name": "Olist cloud warehouse",
         "line": "A BigQuery warehouse fed by a daily change feed, with incremental dbt models, freshness alerts, Terraform and keyless CI.",
-        "headline": ("80%+", "fewer bytes read by a one-month query on the partitioned fact table"),
+        "headline": ("83%", "fewer bytes read by a one-month query on the partitioned fact table than on an unpartitioned copy"),
         "problem": "A warehouse is trusted only if its tables keep their shape, every change is tested before it "
         "reaches analysts, nobody holds a long-lived cloud key, and someone knows what each query costs.",
         "solution": "The Olist marketplace data in BigQuery (Sao Paulo region), arriving the way production data "
@@ -426,7 +426,7 @@ PROJECTS: list[dict[str, Any]] = [
         ],
         "results": [
             ("1 day", "of new data per real day, loaded idempotently, with catch-up after an outage"),
-            ("80%+", "fewer bytes read by a one-month question on the partitioned fact table, measured every deploy"),
+            ("92%", "fewer bytes for the same question over the full history; both measured on every deploy"),
             ("0", "service account keys: CI uses one-hour tokens from GitHub's OIDC identity"),
         ],
         "limits": "The change feed replays real events rather than a live system, and the data is about 100,000 orders. "
@@ -488,7 +488,7 @@ PROJECTS: list[dict[str, Any]] = [
             ("3", "attempts per step, with backoff on rate limits and timeouts"),
             ("1", "transaction per refresh: Gold is never empty"),
         ],
-        "limits": "The public dashboard reads a Gold snapshot that CI refreshes monthly.",
+        "limits": "The public dashboard reads a Gold snapshot that CI refreshes every Monday.",
         "stack": ["PostgreSQL", "Docker", "GitHub Actions", "Streamlit"],
         "demo": "https://diegotddd-economic-data-platform.streamlit.app",
         "repo": "Economic-data-platform",
