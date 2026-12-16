@@ -32,3 +32,14 @@ behaviour bugs:
 - [x] T4 Header nav wraps on phones.
 - [x] T5 Checks: ruff, mypy, build, link check on 44 pages, no horizontal overflow on any page at
       320/360/375/1440 px, pause test in Chromium.
+
+## Second pass (independent review)
+
+- [x] T6 sec-filings-rag: dense hit@5 0.42, hybrid recall@20 0.97, 66 questions = 6 hand-written + 60
+      generated (retrieval measured on the 60).
+- [x] T7 olist-cloud: 83% / 92% and the rating curve are labelled as the pre-replay full-history snapshot.
+- [x] T8 llm-from-scratch corpus 13.3M characters, 11.9M for training. Guardrails layers as in ADR 0002
+      (input, data, tool policy, output, critic, logs). Freight demo wakes in about 30 s.
+- [x] T9 Figures from weekly or monthly jobs are anchored to a named run or decision date, never "latest".
+- [x] T10 Team projects are "used by real teams" (one was a six-month pilot); the projects stat counts
+      only projects with measured results; project cards are h4 under their group's h3.

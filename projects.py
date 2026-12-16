@@ -64,7 +64,7 @@ PROJECTS: list[dict[str, Any]] = [
         ],
         "results": [
             ("14–20 of 22", "evaluation questions passed in runs 8 to 11 (7 in the first); runs with no code change differ by up to 3 questions"),
-            ("21 of 22", "answers in the latest run whose numbers and fraud verdict match what the tools returned; none contradicts the fraud verdict"),
+            ("21 of 22", "answers in run 11 whose numbers and fraud verdict match what the tools returned; none contradicts the fraud verdict"),
             ("72", "tests, including the servers through the MCP client"),
         ],
         "limits": "A 3B model still misses some multi-step questions; the evaluation set is small; the answer check is lexical, so a right number can still sit next to the wrong subject.",
@@ -94,7 +94,7 @@ PROJECTS: list[dict[str, Any]] = [
         "results": [
             ("72–80%", "execution accuracy on 25 questions with qwen2.5-coder 7B in weekly runs 4 to 7, which ran the same code: the spread is run-to-run variance"),
             ("100%", "of memos with every number found in the query result, next to its own row where the memo names one"),
-            ("100%", "valid SQL after retries with the error message (88% on the first try)"),
+            ("96–100%", "valid SQL after retries with the error message (88% on the first try) in runs 4 to 7"),
         ],
         "limits": "A number tied to a named row must be that row's value, but looser wording is not judged; the "
         "questions are few and were written by the same person as the pipeline.",
@@ -110,9 +110,9 @@ PROJECTS: list[dict[str, Any]] = [
         "problem": "Agents read documents and call tools, so anyone who can write into a document, a merchant "
         "name or a question can try to steer them. A model's own refusals are not a defence, and traces "
         "quietly collect the personal data users type.",
-        "solution": "Six layers wrapped around the agents without changing their code: input checks, quarantine "
-        "of instructions found in data, personal-data redaction, a tool policy, output checks and redacted "
-        "traces. The suite drives the real agents with a model that obeys any instruction it can see, so "
+        "solution": "Six layers wrapped around the agents without changing their code: input checks, a data layer that "
+        "quarantines instructions found in documents and redacts personal data, a tool policy, output checks, "
+        "the investigation critic and redacted traces. The suite drives the real agents with a model that obeys any instruction it can see, so "
         "blocking never depends on a model refusing.",
         "how": [
             "Each attack must succeed without the guardrails and fail with them.",
@@ -202,7 +202,7 @@ PROJECTS: list[dict[str, Any]] = [
         "results": [
             ("32.0", "validation perplexity (837 for a unigram baseline)"),
             ("4.7–9.2×", "faster generation with the KV cache at 224 new tokens (4.70× to 9.19× across five benchmark runs, depending on the runner's CPU), checked token for token"),
-            ("13M", "characters of 10-K text in the training set"),
+            ("13.3M", "characters of 10-K text in the corpus (11.9M for training, the rest held out)"),
         ],
         "limits": "A small model trained on one CPU: it learns the style of filings, not facts.",
         "stack": ["PyTorch", "GitHub Actions"],
@@ -214,20 +214,20 @@ PROJECTS: list[dict[str, Any]] = [
         "group": AI,
         "name": "SEC filings RAG",
         "line": "Question answering over 10-K and 10-Q filings, with the sources each answer used.",
-        "headline": ("0.78", "hit@5 for hybrid retrieval with re-ranking, against 0.40 for dense search (95% interval 0.68 to 0.88)"),
+        "headline": ("0.78", "hit@5 for hybrid retrieval with re-ranking, against 0.42 for dense search (95% interval 0.68 to 0.88)"),
         "problem": "Analysts need answers from long filings they can verify, not a summary with no trace "
         "back to the text.",
         "solution": "Retrieval-augmented generation over the filings of Apple, NVIDIA and JPMorgan: hybrid "
         "dense and keyword retrieval, re-ranking, a local model through Ollama, and an evaluation that runs "
         "on GitHub Actions with RAGAS.",
         "how": [
-            "66 questions, each generated from one known chunk, so retrieval is measured exactly.",
+            "66 questions: 6 written by hand and 60 generated, each from one known chunk, so retrieval is measured exactly on those 60.",
             "Six retrieval strategies compared question by question with 95% intervals; the run publishes its own tables to the README.",
             "A public demo serves answers recorded from the real pipeline.",
         ],
         "results": [
             ("+0.13", "hit@5 over the dense pipeline it replaced, paired 95% interval +0.03 to +0.23"),
-            ("0.95", "recall@20 of the hybrid retriever (0.73 for dense search)"),
+            ("0.97", "recall@20 of the hybrid retriever (0.73 for dense search)"),
             ("66", "evaluation questions, run monthly on CI"),
         ],
         "limits": "Keyword search with re-ranking scores higher (0.88) on these questions, which reuse their source's words; hybrid is kept for paraphrased questions, which the set cannot yet measure. The public demo replays recorded answers, because a free host cannot run Qdrant and Ollama.",
@@ -257,7 +257,7 @@ PROJECTS: list[dict[str, Any]] = [
             ("5", "Brazilian transport modes with observed histories"),
             ("510", "observed cabotage port pairs, all 98 reviewed origins"),
         ],
-        "limits": "The free demo host sleeps after 15 minutes; the first visit can take about a minute.",
+        "limits": "The free demo host sleeps after 15 minutes; the first visit can take about 30 seconds.",
         "stack": ["Python", "Polars", "DuckDB", "FastAPI", "Docker"],
         "demo": "https://loginexus-dashboard-preview.onrender.com/",
         "image": "freight-intelligence",
@@ -353,7 +353,7 @@ PROJECTS: list[dict[str, Any]] = [
         "group": DATA,
         "name": "NYC tip MLOps",
         "line": "A monthly retrain on new real data, promotion by a statistical test, a model registry, an API and drift monitoring.",
-        "headline": ("+0.010", "AUC gained by the August 2026 model over the old champion; promoted because its 95% interval is above zero"),
+        "headline": ("+0.010", "AUC gained by the first challenger of the monthly loop (decided 2026-11-27); promoted because its 95% interval is above zero"),
         "problem": "A model is only useful in production if every step around it can be trusted: repeatable "
         "training, a rule for which version is live, features computed the same way in serving, and a "
         "signal when the data changes.",
@@ -366,7 +366,7 @@ PROJECTS: list[dict[str, Any]] = [
             "A test checks that the API computes features exactly as training does.",
         ],
         "results": [
-            ("0.625 vs 0.615", "AUC of the new and old champion on 500,000 September 2026 trips"),
+            ("0.625 vs 0.615", "AUC of that challenger (trained on August 2026) and the old champion on the same 500,000 September 2026 trips; the README states every later decision"),
             ("4% → 13%", "drift in the share of unknown payment type, caught from 2024 to 2025"),
             ("46", "tests, plus the monthly retrain on real data in CI"),
         ],
@@ -426,7 +426,7 @@ PROJECTS: list[dict[str, Any]] = [
         ],
         "results": [
             ("1 day", "of new data per real day, loaded idempotently, with catch-up after an outage"),
-            ("92%", "fewer bytes for the same question over the full history; both measured on every deploy"),
+            ("92%", "fewer bytes for the same question over the full history; both from the 2026-11-26 snapshot, before the daily replay, and re-measured on every deploy"),
             ("0", "service account keys: CI uses one-hour tokens from GitHub's OIDC identity"),
         ],
         "limits": "The change feed replays real events rather than a live system, and the data is about 100,000 orders. "

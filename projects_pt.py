@@ -49,7 +49,7 @@ PT: dict[str, dict[str, Any]] = {
         ],
         "results": [
             ("14–20 de 22", "perguntas aprovadas nas rodadas 8 a 11 (7 na primeira); rodadas sem mudança no código diferem em até 3 perguntas"),
-            ("21 de 22", "respostas da última rodada cujos números e veredito de fraude batem com o que as ferramentas devolveram; nenhuma contraria o veredito de fraude"),
+            ("21 de 22", "respostas da rodada 11 cujos números e veredito de fraude batem com o que as ferramentas devolveram; nenhuma contraria o veredito de fraude"),
             ("72", "testes, incluindo os servidores acessados pelo cliente MCP"),
         ],
         "limits": "Um modelo de 3B ainda erra algumas perguntas de várias etapas; o conjunto de avaliação é pequeno; a checagem da resposta é léxica, então um número certo ainda pode ficar ao lado do assunto errado.",
@@ -75,7 +75,7 @@ PT: dict[str, dict[str, Any]] = {
         "results": [
             ("72–80%", "de acerto na execução em 25 perguntas com qwen2.5-coder 7B nas rodadas semanais 4 a 7, que rodaram o mesmo código: a diferença é variação entre rodadas"),
             ("100%", "dos memos com todos os números encontrados no resultado, ao lado da própria linha quando o memo a nomeia"),
-            ("100%", "de SQL válido depois das novas tentativas com a mensagem de erro (88% na primeira)"),
+            ("96–100%", "de SQL válido depois das novas tentativas com a mensagem de erro (88% na primeira) nas rodadas 4 a 7"),
         ],
         "limits": "Um número ligado a uma linha nomeada precisa ser o valor dessa linha, mas frases mais soltas não são "
         "julgadas; as perguntas são poucas e foram escritas pela mesma pessoa que fez o pipeline.",
@@ -88,9 +88,9 @@ PT: dict[str, dict[str, Any]] = {
         "problem": "Agentes leem documentos e chamam ferramentas, então quem consegue escrever num documento, no nome de "
         "uma loja ou numa pergunta pode tentar manipulá-los. As recusas do próprio modelo não são uma defesa, e os traces "
         "acumulam em silêncio os dados pessoais que os usuários digitam.",
-        "solution": "Seis camadas em volta dos agentes, sem alterar o código deles: checagem da entrada, quarentena de "
-        "instruções encontradas nos dados, mascaramento de dados pessoais, política de ferramentas, checagem da saída e "
-        "traces mascarados. A bateria usa os agentes reais com um modelo que obedece qualquer instrução que vê, então o "
+        "solution": "Seis camadas em volta dos agentes, sem alterar o código deles: checagem da entrada, uma camada de "
+        "dados que põe em quarentena instruções achadas em documentos e mascara dados pessoais, política de ferramentas, "
+        "checagem da saída, o crítico da investigação e traces mascarados. A bateria usa os agentes reais com um modelo que obedece qualquer instrução que vê, então o "
         "bloqueio nunca depende de o modelo recusar.",
         "how": [
             "Cada ataque precisa funcionar sem as proteções e falhar com elas.",
@@ -171,7 +171,7 @@ PT: dict[str, dict[str, Any]] = {
         "results": [
             ("32,0", "de perplexidade de validação (837 na linha de base unigrama)"),
             ("4,7–9,2×", "mais rápido na geração com KV cache em 224 tokens novos (de 4,70× a 9,19× em cinco rodadas do benchmark, conforme a CPU do runner), conferido token a token"),
-            ("13M", "de caracteres de texto de 10-K no conjunto de treino"),
+            ("13,3M", "de caracteres de texto de 10-K no corpus (11,9M para treino, o resto separado para validação)"),
         ],
         "limits": "Um modelo pequeno treinado numa CPU: aprende o estilo dos relatórios, não fatos.",
         "image_alt": "Curvas de perda de treino e validação",
@@ -179,20 +179,20 @@ PT: dict[str, dict[str, Any]] = {
     "sec-filings-rag": {
         "name": "RAG sobre relatórios da SEC",
         "line": "Perguntas e respostas sobre relatórios 10-K e 10-Q, com as fontes que cada resposta usou.",
-        "headline": ("0,78", "de hit@5 com busca híbrida e re-ranqueamento, contra 0,40 da busca densa (intervalo de 95% de 0,68 a 0,88)"),
+        "headline": ("0,78", "de hit@5 com busca híbrida e re-ranqueamento, contra 0,42 da busca densa (intervalo de 95% de 0,68 a 0,88)"),
         "problem": "Analistas precisam de respostas de relatórios longos que possam conferir, não de um resumo sem "
         "rastro até o texto.",
         "solution": "Geração aumentada por recuperação sobre os relatórios de Apple, NVIDIA e JPMorgan: busca híbrida "
         "densa e por palavra-chave, re-ranqueamento, um modelo local pelo Ollama e uma avaliação que roda no GitHub "
         "Actions com RAGAS.",
         "how": [
-            "66 perguntas, cada uma gerada de um trecho conhecido, então a recuperação é medida com exatidão.",
+            "66 perguntas: 6 escritas à mão e 60 geradas, cada uma de um trecho conhecido, então a recuperação é medida com exatidão nessas 60.",
             "Seis estratégias de recuperação comparadas pergunta a pergunta com intervalos de 95%; a rodada publica as próprias tabelas no README.",
             "Uma demo pública mostra respostas gravadas do pipeline real.",
         ],
         "results": [
             ("+0,13", "de hit@5 sobre o pipeline denso que ele substituiu, intervalo pareado de 95% de +0,03 a +0,23"),
-            ("0,95", "de recall@20 do recuperador híbrido (0,73 na busca densa)"),
+            ("0,97", "de recall@20 do recuperador híbrido (0,73 na busca densa)"),
             ("66", "perguntas de avaliação, rodadas mensalmente no CI"),
         ],
         "limits": "A busca por palavra-chave com re-ranqueamento pontua mais (0,88) nessas perguntas, que reaproveitam as palavras do trecho de origem; o híbrido fica pelas perguntas parafraseadas, que o conjunto ainda não mede. A demo pública reproduz respostas gravadas, porque um host gratuito não roda Qdrant e Ollama.",
@@ -217,7 +217,7 @@ PT: dict[str, dict[str, Any]] = {
             ("5", "modais de transporte brasileiros com histórico observado"),
             ("510", "pares de portos de cabotagem observados, todas as 98 origens revisadas"),
         ],
-        "limits": "O host gratuito da demo dorme após 15 minutos; o primeiro acesso pode levar cerca de um minuto.",
+        "limits": "O host gratuito da demo dorme após 15 minutos; o primeiro acesso pode levar cerca de 30 segundos.",
         "image_alt": "Visão geral da análise de fretes no painel",
     },
     "realtime-fraud-detection-ml": {
@@ -293,7 +293,7 @@ PT: dict[str, dict[str, Any]] = {
     "nyc-tip-mlops": {
         "name": "MLOps de gorjetas em NY",
         "line": "Retreino mensal com dados reais novos, promoção por teste estatístico, registro de modelos, uma API e monitoramento de drift.",
-        "headline": ("+0,010", "de AUC a mais do modelo de agosto de 2026 sobre o antigo campeão; promovido porque o intervalo de 95% fica acima de zero"),
+        "headline": ("+0,010", "de AUC a mais do primeiro desafiante do ciclo mensal (decisão de 27/11/2026); promovido porque o intervalo de 95% fica acima de zero"),
         "problem": "Um modelo só tem valor em produção se cada etapa em volta dele for confiável: treino repetível, uma "
         "regra para qual versão está no ar, features calculadas do mesmo jeito no serving e um sinal quando os dados mudam.",
         "solution": "Um sistema de MLOps em volta de um classificador que prevê, no fim da corrida e antes do pagamento, se uma corrida de táxi em "
@@ -305,7 +305,7 @@ PT: dict[str, dict[str, Any]] = {
             "Um teste confere que a API calcula as features exatamente como o treino.",
         ],
         "results": [
-            ("0,625 vs 0,615", "de AUC do novo e do antigo campeão em 500.000 corridas de setembro de 2026"),
+            ("0,625 vs 0,615", "de AUC desse desafiante (treinado em agosto de 2026) e do antigo campeão nas mesmas 500.000 corridas de setembro de 2026; o README registra cada decisão seguinte"),
             ("4% → 13%", "de drift na fatia de tipo de pagamento desconhecido, detectado de 2024 para 2025"),
             ("46", "testes, mais o retreino mensal com dados reais no CI"),
         ],
@@ -358,7 +358,7 @@ PT: dict[str, dict[str, Any]] = {
         ],
         "results": [
             ("1 dia", "de dados novos por dia real, carregado sem duplicar e recuperando dias perdidos"),
-            ("92%", "menos bytes para a mesma pergunta sobre o histórico inteiro; os dois medidos a cada deploy"),
+            ("92%", "menos bytes para a mesma pergunta sobre o histórico inteiro; os dois do retrato de 26/11/2026, antes da reprodução diária, e medidos de novo a cada deploy"),
             ("0", "chaves de conta de serviço: o CI usa tokens de uma hora vindos da identidade OIDC do GitHub"),
         ],
         "limits": "O fluxo diário reproduz eventos reais, não um sistema ao vivo, e os dados têm cerca de 100 mil "

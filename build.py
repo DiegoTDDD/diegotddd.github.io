@@ -190,7 +190,7 @@ def row(p: dict, lang: str) -> str:
     value, label = lp["headline"]
     tags = " ".join(META[p["slug"]][0])
     return f"""<article class="row" data-tags="{tags}">
-  <h3><a href="projects/{p["slug"]}.html">{e(lp["name"])}</a></h3>
+  <h4><a href="projects/{p["slug"]}.html">{e(lp["name"])}</a></h4>
   <p class="line">{e(lp["line"])}</p>
   <p class="measure"><span class="value">{e(value)}</span><span class="label">{e(label)}</span></p>
   <p class="stack">{e(", ".join(p["stack"]))}</p>
@@ -263,7 +263,7 @@ def home(lang: str) -> str:
       {contact_buttons(u)}
     </p>
     <dl class="stats">
-      <div><dt>{len(PROJECTS)}</dt><dd>{u["stat_projects"]}</dd></div>
+      <div><dt>{len(PROJECTS) - n_team}</dt><dd>{u["stat_projects"]}</dd></div>
       <div><dt>{n_team}</dt><dd>{u["stat_team"]}</dd></div>
       <div><dt>{sum(bool(p.get("demo")) for p in PROJECTS)}</dt><dd>{u["stat_demos"]}</dd></div>
       <div><dt>{len(BOOKS)}</dt><dd>{u["stat_books"]}</dd></div>
@@ -637,7 +637,7 @@ def og_page() -> str:
 <p class="name">{PERSON["name"]}</p>
 <p class="role">{e(PERSON["role"]["pt"])} | {e(PERSON["role"]["en"])}</p>
 <p class="head">{e(PERSON["headline"]["pt"])}</p>
-<p class="nums"><span>97,6M</span> linhas no pipeline <span>83%</span> menos bytes numa consulta <span>{sum(p["group"] == TEAM for p in PROJECTS)}</span> sistemas em uso real</p>
+<p class="nums"><span>97,6M</span> linhas no pipeline <span>83%</span> menos bytes numa consulta <span>{sum(p["group"] == TEAM for p in PROJECTS)}</span> sistemas usados por equipes reais</p>
 <p class="url">diegoalves.vercel.app</p></div></div></body></html>
 """
 

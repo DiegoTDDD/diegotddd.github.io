@@ -44,7 +44,7 @@ body {
   font: 400 1.0625rem/1.65 var(--text);
   font-optical-sizing: auto;
 }
-h1, h2, h3, .wordmark, nav, .measure, .links, .stack, figcaption, .back, .pager, .edu, caption {
+h1, h2, h3, h4, .wordmark, nav, .measure, .links, .stack, figcaption, .back, .pager, .edu, caption {
   font-family: var(--display);
 }
 a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
@@ -94,9 +94,9 @@ figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.6rem; line-h
   display: flex; flex-direction: column; gap: 0.55rem;
   padding: 1.25rem 1.25rem 1.1rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel);
 }
-.row h3 { margin: 0; font-size: 1.15rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
-.row h3 a { color: var(--ink); text-decoration: none; }
-.row h3 a:hover { color: var(--link); text-decoration: underline; }
+.row h4 { margin: 0; font-size: 1.15rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+.row h4 a { color: var(--ink); text-decoration: none; }
+.row h4 a:hover { color: var(--link); text-decoration: underline; }
 .row .line { margin: 0; font-size: 0.98rem; line-height: 1.5; }
 .measure { margin: 0.25rem 0 0; display: flex; flex-direction: column; gap: 0.25rem;
   padding-top: 0.75rem; border-top: 1px solid var(--rule); }
