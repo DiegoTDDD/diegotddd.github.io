@@ -146,7 +146,7 @@ UI: dict[str, Any] = {
         "featured_value": {
             "olist-cloud-warehouse": ("83%", "menos dados lidos por uma consulta de um mês"),
             "freight-intelligence": ("97,6 mi", "linhas no pipeline"),
-            "fraud-investigation-agents": ("83%", "dos padrões de fraude acertados (40% com uma só chamada ao modelo)"),
+            "fraud-investigation-agents": ("79%", "dos padrões de fraude acertados em 150 alertas (43% com uma só chamada ao modelo)"),
         }, "none": "Nenhum projeto nessa área.", "skills": "Habilidades", "education": "Formação", "languages": "Idiomas",
         "about": "Sobre",
         "contact": "Contato", "contact_text": "Procuro vagas remotas em engenharia de dados, análise de dados e BI. "
@@ -181,7 +181,7 @@ UI: dict[str, Any] = {
         "featured_value": {
             "olist-cloud-warehouse": ("83%", "fewer bytes read by a one-month query"),
             "freight-intelligence": ("97.6M", "rows through the pipeline"),
-            "fraud-investigation-agents": ("83%", "of fraud patterns named right (40% for a single model call)"),
+            "fraud-investigation-agents": ("79%", "of fraud patterns named right on 150 alerts (43% for a single model call)"),
         }, "none": "No projects in this area.", "skills": "Skills", "education": "Education", "languages": "Languages",
         "about": "About",
         "contact": "Contact", "contact_text": "I'm looking for remote roles in data engineering, data analysis and BI. "

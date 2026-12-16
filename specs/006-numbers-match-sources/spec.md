@@ -43,3 +43,6 @@ behaviour bugs:
 - [x] T9 Figures from weekly or monthly jobs are anchored to a named run or decision date, never "latest".
 - [x] T10 Team projects are "used by real teams" (one was a six-month pilot); the projects stat counts
       only projects with measured results; project cards are h4 under their group's h3.
+- [x] T11 Fraud investigation agents from eval runs 5 and 6 on 150 cases: graph 79% (72% to 85%)
+      ties the rules case for case and beats a single call (43%, p < 0.001); the 30-to-150 story
+      and the cost per case are stated, in the project page, the featured card and the manager view.

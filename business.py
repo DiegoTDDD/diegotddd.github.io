@@ -11,14 +11,14 @@ BUSINESS: dict[str, Any] = {
             "users": "Analistas de prevenção à fraude, que hoje investigam cada alerta à mão.",
             "error": "Liberar uma fraude custa o valor da compra; bloquear um cliente legítimo custa atrito e, às vezes, o cliente.",
             "value": "Os agentes fazem a investigação repetitiva e entregam um relatório com as evidências. O analista revisa em vez de investigar do zero, e o crítico impede que um relatório sem prova libere uma fraude.",
-            "risk": "Medido em dados sintéticos; o resumo em texto livre não é conferido pelo crítico, então a decisão final continua com o analista.",
+            "risk": "Medido em dados sintéticos. No tipo de fraude, os agentes empatam com regras simples (79% cada, em 150 alertas); o que eles acrescentam é o relatório com evidências, não um acerto maior. A decisão final continua com o analista.",
         },
         "en": {
             "decision": "For each fraud alert: block the card or clear the purchase, and why.",
             "users": "Fraud prevention analysts, who today investigate each alert by hand.",
             "error": "Clearing a fraud costs the purchase amount; blocking a legitimate customer costs friction and sometimes the customer.",
             "value": "The agents do the repetitive investigation and hand over a report with the evidence. The analyst reviews instead of starting from scratch, and the critic stops an unsupported report from clearing a fraud.",
-            "risk": "Measured on synthetic data; the critic does not check the free-text summary, so the final decision stays with the analyst.",
+            "risk": "Measured on synthetic data. On the fraud type the agents tie plain rules (79% each, on 150 alerts); what they add is the evidence-cited report, not higher accuracy. The final decision stays with the analyst.",
         },
     },
     "sec-mcp-agent": {

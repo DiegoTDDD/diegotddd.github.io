@@ -10,7 +10,7 @@ PT: dict[str, dict[str, Any]] = {
     "fraud-investigation-agents": {
         "name": "Agentes de investigação de fraude",
         "line": "Uma equipe de agentes que investiga alertas de fraude em cartão e tem os relatórios conferidos contra as evidências.",
-        "headline": ("83%", "dos padrões de fraude identificados corretamente, contra 40% com uma única chamada ao modelo"),
+        "headline": ("79% vs 43%", "dos padrões de fraude identificados corretamente pela equipe de agentes e por uma única chamada ao modelo, em 150 alertas (p < 0,001)"),
         "problem": "Agentes que investigam alertas de fraude são fáceis de demonstrar e difíceis de confiar: podem apontar "
         "um padrão que os dados não mostram, pular uma checagem ou liberar uma compra fraudulenta com um texto convincente.",
         "solution": "Uma equipe em LangGraph. Um planejador escolhe as checagens, um pesquisador as executa por dois "
@@ -20,17 +20,19 @@ PT: dict[str, dict[str, Any]] = {
         "how": [
             "O código busca todos os números; os modelos de linguagem só decidem o que checar e o que isso significa.",
             "O crítico são regras sobre as evidências, então as decisões dele são reproduzíveis e explicáveis.",
-            "Medido em 30 alertas com resposta conhecida, contra o modelo de fraude sozinho, regras simples e uma única chamada ao LLM.",
+            "Medido em 150 alertas com resposta conhecida, contra o modelo de fraude sozinho, regras simples e uma única chamada ao LLM, com intervalos de 95% e teste pareado nos mesmos casos.",
+            "Aumentar o conjunto de 30 para 150 casos mostrou a equipe perdendo para as regras (71% contra 79%, p = 0,007); as transcrições apontaram o crítico, e o crítico corrigido empata com elas.",
         ],
         "results": [
-            ("83%", "de acerto no padrão de fraude, contra 40% com uma única chamada ao LLM"),
-            ("27 de 30", "resumos finais que dizem só o que as evidências mostram, contra 50% com uma única chamada"),
-            ("7 de 7", "compras legítimas liberadas, contra 2 de 7 na primeira rodada de avaliação"),
+            ("79%", "de acerto no padrão de fraude (intervalo de 95% de 72% a 85%), contra 43% com uma única chamada ao LLM; o mesmo das regras simples, caso a caso"),
+            ("82%", "dos resumos finais dizem só o que as evidências mostram, contra 54% com uma única chamada"),
+            ("21 de 35", "casos de viagem impossível certos depois da correção do crítico, contra 11 de 35"),
         ],
-        "limits": "Os dados são sintéticos. As checagens do crítico sobre o resumo são léxicas, e três relatórios "
-        "continuaram rejeitados porque o relator de 3B não conseguiu escrever um resumo aceito.",
+        "limits": "Os dados são sintéticos. No rótulo, os agentes só empatam com as regras que os conferem; o "
+        "ganho é o relatório com evidências citadas, a cerca de 52 segundos e três chamadas ao modelo por caso. As "
+        "checagens do crítico sobre o resumo são léxicas, e 27 de 150 relatórios continuaram rejeitados após 3 rodadas.",
         "video_caption": "Uma investigação real gravada na rodada 2 da avaliação: o crítico rejeita o primeiro relatório citando a "
-        "regra quebrada, a segunda rodada acerta, e o resultado nos 30 alertas.",
+        "regra quebrada, a segunda rodada acerta, e o resultado nos 30 alertas originais.",
     },
     "sec-mcp-agent": {
         "name": "Agente MCP sobre a SEC",

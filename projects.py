@@ -12,7 +12,7 @@ AI, DATA, TEAM = "ai", "data", "team"
 GROUPS: dict[str, Any] = {
     AI: "AI engineering",
     DATA: "Data engineering and machine learning",
-    TEAM: "Team projects in real use",
+    TEAM: "Team projects used by real teams",
 }
 
 PROJECTS: list[dict[str, Any]] = [
@@ -21,7 +21,7 @@ PROJECTS: list[dict[str, Any]] = [
         "group": AI,
         "name": "Fraud investigation agents",
         "line": "A team of agents that investigates card-fraud alerts and has its reports checked against the evidence.",
-        "headline": ("83%", "fraud patterns named correctly, against 40% for a single model call"),
+        "headline": ("79% vs 43%", "fraud patterns named correctly by the agent team and by a single model call, on 150 alerts (p < 0.001)"),
         "problem": "Agents that investigate fraud alerts are easy to demo and hard to trust: they can name a "
         "pattern the data does not show, skip a check, or clear a fraudulent purchase in confident prose.",
         "solution": "A LangGraph team. A planner chooses which checks to run, a researcher runs them through "
@@ -31,19 +31,21 @@ PROJECTS: list[dict[str, Any]] = [
         "how": [
             "Code fetches every number; the language models only decide what to check and what it means.",
             "The critic is rules over the evidence, so its decisions are reproducible and explainable.",
-            "Measured on 30 alerts with known answers against the fraud model alone, plain rules and a single LLM call.",
+            "Measured on 150 alerts with known answers against the fraud model alone, plain rules and a single LLM call, with 95% intervals and a paired test on the same cases.",
+            "Growing the set from 30 to 150 cases showed the team losing to the rules (71% vs 79%, p = 0.007); the transcripts traced it to the critic, and the fixed critic ties them.",
         ],
         "results": [
-            ("83%", "fraud pattern right, against 40% for a single LLM call"),
-            ("27 of 30", "final summaries that state only what the evidence shows, against 50% for a single call"),
-            ("7 of 7", "legitimate purchases cleared, against 2 of 7 in the first evaluation run"),
+            ("79%", "fraud pattern right (95% interval 72% to 85%), against 43% for a single LLM call; the same as plain rules, case for case"),
+            ("82%", "of final summaries state only what the evidence shows, against 54% for a single call"),
+            ("21 of 35", "impossible-travel cases right after the critic fix, from 11 of 35"),
         ],
-        "limits": "The data is synthetic. The critic's checks on the summary are lexical, and three reports "
-        "stayed rejected because the 3B reporter could not write a summary it accepts.",
+        "limits": "The data is synthetic. On the label the agents only tie the rules they are checked "
+        "against; their gain is the cited report, at about 52 seconds and three model calls per case. The "
+        "critic's checks on the summary are lexical, and 27 of 150 reports stayed rejected after 3 rounds.",
         "stack": ["LangGraph", "MCP", "Ollama", "XGBoost", "pytest"],
         "video": "fraud-investigation-agents",
         "video_caption": "A real investigation recorded in evaluation run 2: the critic rejects the first report "
-        "with the rule it breaks, the second round gets it right, and the result across all 30 alerts.",
+        "with the rule it breaks, the second round gets it right, and the result across the original 30 alerts.",
     },
     {
         "slug": "sec-mcp-agent",
