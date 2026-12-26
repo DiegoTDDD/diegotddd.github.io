@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testes de regressão e monitoramento de agentes: Diego Alves</title>
+<meta name="description" content="A reprodução de chamadas gravadas permite comparar versões do agente com os mesmos argumentos de entrada.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Testes de regressão e monitoramento de agentes: Diego Alves">
+<meta property="og:description" content="A reprodução de chamadas gravadas permite comparar versões do agente com os mesmos argumentos de entrada.">
+<meta property="og:url" content="https://diegoalves.vercel.app/projects/llm-evals-observability.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Testes de regressão e monitoramento de agentes: Diego Alves">
+<meta name="twitter:description" content="A reprodução de chamadas gravadas permite comparar versões do agente com os mesmos argumentos de entrada.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/projects/llm-evals-observability.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/llm-evals-observability.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/llm-evals-observability.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/llm-evals-observability.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var c=localStorage.getItem('lang');if(c!=='pt'&&(c==='en'||!/^pt/i.test(navigator.language||'pt'))&&!/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))location.replace('../en/projects/llm-evals-observability.html'+location.hash)}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projetos</a>
+    <a href="../books.html">Livros</a>
+    <a href="../index.html#skills">Habilidades</a>
+    <a href="../index.html#contact">Contato</a>
+    <a class="lang" data-lang="en" href="../en/projects/llm-evals-observability.html" hreflang="en" lang="en" aria-label="Read in English">English</a>
+    <button class="theme" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#ai">Todos os projetos</a></p>
+  <h1>Testes de regressão e monitoramento de agentes</h1>
+  <p class="lede">A análise dos registros de execução identificou um erro na seleção do código de negociação. O agente procurava os documentos de uma empresa com o código de outra.</p>
+  
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">162</span><span class="label">chamadas de ferramentas reproduzidas a cada proposta de alteração</span></p>
+    <h2>Resultados</h2>
+    <table class="results"><caption>Dados e testes do projeto</caption>
+    <tbody><tr><td class="value">83,3% → 85,2%</td><td>de chamadas aceitas antes e depois da correção do código de negociação</td></tr>
+<tr><td class="value">20 → 17</td><td>buscas que retornaram empresa ausente do índice</td></tr></tbody></table>
+    <h2>Tecnologias</h2>
+    <p class="side-stack">OpenTelemetry, Langfuse, GitHub Actions, GitHub Pages</p>
+    <p class="links"><a href="https://github.com/DiegoTDDD/llm-evals-observability">Código</a><a href="https://diegotddd.github.io/llm-evals-observability/">Painel</a></p>
+    <a class="ci" href="https://github.com/DiegoTDDD/llm-evals-observability/actions/workflows/gate.yml"><img src="https://github.com/DiegoTDDD/llm-evals-observability/actions/workflows/gate.yml/badge.svg" alt="Status do CI" height="20"></a>
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Leitura do projeto"><button type="button" data-view="tech" aria-pressed="true">Parte técnica</button><button type="button" data-view="manager" aria-pressed="false">Decisão</button></div>
+  
+  <section class="biz" aria-label="Decisão">
+  <h2>Critérios para liberar uma versão</h2>
+  <p>Quando uma entrada idêntica passa a falhar, a equipe consegue reproduzir o defeito e localizar a mudança responsável. Quando só a avaliação semanal piora, a primeira providência é examinar as chamadas que mudaram.</p>
+  <p>A pontuação agregada pode permanecer estável mesmo que a versão nova erre uma pergunta antes respondida corretamente. O histórico permite comparar os resultados por pergunta.</p>
+  
+</section>
+  <div class="prose">
+    <h2>Variação entre execuções do mesmo modelo</h2>
+    <p>Em seis execuções sem mudar o código, o agente acertou entre 14 e 17 das mesmas 22 perguntas. Comparar uma execução isolada com a anterior produzia um diagnóstico ambíguo.</p>
+    <p>A cada alteração de código, os testes reproduzem entradas fixas sem executar o modelo. As avaliações semanais usam os dois agentes com o modelo ativo e registram as etapas no Langfuse.</p>
+    <ul><li>Cada versão do conjunto de testes tem um manifesto com os hashes SHA-256 dos arquivos.</li>
+<li>O OpenTelemetry envia os registros ao Langfuse, que sobe com Docker Compose no próprio ambiente de teste.</li>
+<li>Uma proposta de alteração restaurou a versão com o erro de identificação da empresa para testar o bloqueio. A verificação impediu a integração dessa versão.</li></ul>
+    <h2>Limites</h2>
+<p>As gravações cobrem apenas combinações de argumentos já observadas. Os limites de tolerância da avaliação semanal refletem a variação entre execuções.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projetos">
+    <a href="llm-guardrails-redteam.html"><span>Anterior</span>Testes de segurança de agentes de IA</a>
+    <a href="finetune-and-serve.html"><span>Próximo</span>Extração de dados contábeis com LoRA</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>Os repositórios públicos documentam os experimentos. Os dados do Hospcall e do IEFA vêm dos relatórios finais da UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Código do site</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

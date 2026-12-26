@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streaming card transactions: Diego Alves</title>
+<meta name="description" content="A recovery test checks that each Kafka message reaches Delta Lake exactly once after a Spark interruption.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Streaming card transactions: Diego Alves">
+<meta property="og:description" content="A recovery test checks that each Kafka message reaches Delta Lake exactly once after a Spark interruption.">
+<meta property="og:url" content="https://diegoalves.vercel.app/en/projects/realtime-fraud-streaming.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Streaming card transactions: Diego Alves">
+<meta name="twitter:description" content="A recovery test checks that each Kafka message reaches Delta Lake exactly once after a Spark interruption.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/en/projects/realtime-fraud-streaming.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/realtime-fraud-streaming.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/realtime-fraud-streaming.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/realtime-fraud-streaming.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../books.html">Books</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#contact">Contact</a>
+    <a class="lang" data-lang="pt" href="../../projects/realtime-fraud-streaming.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">Português</a>
+    <button class="theme" type="button" aria-label="Switch light and dark theme" title="Switch light and dark theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#data">All projects</a></p>
+  <h1>Streaming card transactions</h1>
+  <p class="lede">Transactions can arrive out of order. The dashboard groups purchases by event minute to preserve the timing of charges on each card.</p>
+  
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">0</span><span class="label">missing or duplicate messages in the raw table after the restart test</span></p>
+    <h2>Results</h2>
+    <table class="results"><caption>Project data and tests</caption>
+    <tbody><tr><td class="value">≈ 2 min</td><td>from the end of a window to the summary appearing in Gold</td></tr>
+<tr><td class="value">60</td><td>tests, including a local Spark and Delta session</td></tr></tbody></table>
+    <h2>Tools</h2>
+    <p class="side-stack">Redpanda, Schema Registry, Spark Structured Streaming, Delta Lake, Streamlit</p>
+    <p class="links"><a href="https://github.com/DiegoTDDD/realtime-fraud-streaming">Code</a><a href="https://realtime-fraud-streaming.streamlit.app">Demo</a></p>
+    <a class="ci" href="https://github.com/DiegoTDDD/realtime-fraud-streaming/actions/workflows/tests.yml"><img src="https://github.com/DiegoTDDD/realtime-fraud-streaming/actions/workflows/tests.yml/badge.svg" alt="CI status" height="20"></a>
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Project view"><button type="button" data-view="tech" aria-pressed="true">Technical details</button><button type="button" data-view="manager" aria-pressed="false">Decision</button></div>
+  <figure class="media"><img src="../../assets/media/realtime-fraud-streaming.webp" alt="Transaction counts and amounts by minute" loading="lazy"></figure>
+  <section class="biz" aria-label="Decision">
+  <h2>Monitoring payment volume</h2>
+  <p>An operator can check the last complete minute and whether processing is advancing before treating a drop as a change in sales.</p>
+  <p>The waiting period suits aggregate monitoring. An authorization system would have to assess a payment before that window closes.</p>
+  
+</section>
+  <div class="prose">
+    <h2>Handling late events</h2>
+    <p>Closing a window immediately would exclude transactions still in transit. The waiting period determines how far the dashboard trails incoming activity.</p>
+    <p>Spark applies a two-minute watermark for late arrivals. Delta stores the total, average amount and counts by fraud pattern.</p>
+    <ul><li>The schema registry rejects incompatible versions. Invalid messages go into quarantine with the reason for rejection.</li>
+<li>After a forced shutdown, the test resumes from a checkpoint and checks each Kafka partition and offset in Bronze.</li>
+<li>A health check follows query progress and flags a stalled stream.</li></ul>
+    <h2>Limits</h2>
+<p>The generator simulates transactions and supplies the fraud labels. Tests use a single broker and local disk. The public dashboard replays a recorded sample.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projects">
+    <a href="realtime-fraud-detection-ml.html"><span>Previous</span>Card fraud scoring</a>
+    <a href="supply-chain-risk-intelligence.html"><span>Next</span>Orders at risk of delay</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>The public repositories document the experiments. Figures for Hospcall and IEFA come from the teams’ final reports to UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Site source</a>.</p>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

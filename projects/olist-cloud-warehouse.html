@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olist no BigQuery: Diego Alves</title>
+<meta name="description" content="O warehouse no BigQuery recebe atualizações diárias de pedidos, entregas e avaliações da Olist sem reprocessar todo o histórico.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Olist no BigQuery: Diego Alves">
+<meta property="og:description" content="O warehouse no BigQuery recebe atualizações diárias de pedidos, entregas e avaliações da Olist sem reprocessar todo o histórico.">
+<meta property="og:url" content="https://diegoalves.vercel.app/projects/olist-cloud-warehouse.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Olist no BigQuery: Diego Alves">
+<meta name="twitter:description" content="O warehouse no BigQuery recebe atualizações diárias de pedidos, entregas e avaliações da Olist sem reprocessar todo o histórico.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/projects/olist-cloud-warehouse.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/olist-cloud-warehouse.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/olist-cloud-warehouse.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/olist-cloud-warehouse.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var c=localStorage.getItem('lang');if(c!=='pt'&&(c==='en'||!/^pt/i.test(navigator.language||'pt'))&&!/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))location.replace('../en/projects/olist-cloud-warehouse.html'+location.hash)}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projetos</a>
+    <a href="../books.html">Livros</a>
+    <a href="../index.html#skills">Habilidades</a>
+    <a href="../index.html#contact">Contato</a>
+    <a class="lang" data-lang="en" href="../en/projects/olist-cloud-warehouse.html" hreflang="en" lang="en" aria-label="Read in English">English</a>
+    <button class="theme" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#data">Todos os projetos</a></p>
+  <h1>Olist no BigQuery</h1>
+  <p class="lede">As tabelas de vendas usam o mês da compra como chave de particionamento. Entregas e avaliações posteriores podem exigir a atualização de partições antigas.</p>
+  
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">83%</span><span class="label">menos bytes lidos na consulta de vendas de um mês em relação à tabela sem partições</span></p>
+    <h2>Resultados</h2>
+    <table class="results"><caption>Dados e testes do projeto</caption>
+    <tbody><tr><td class="value">92%</td><td>menos bytes na mesma consulta mensal sobre a base com o histórico completo</td></tr>
+<tr><td class="value">0</td><td>chaves permanentes de contas de serviço no GitHub Actions</td></tr></tbody></table>
+    <h2>Tecnologias</h2>
+    <p class="side-stack">BigQuery, Terraform, dbt, Workload Identity Federation, GitHub Actions</p>
+    <p class="links"><a href="https://github.com/DiegoTDDD/olist-cloud-warehouse">Código</a><a href="https://diegotddd.github.io/olist-cloud-warehouse/">Página do projeto</a><a href="https://diegotddd.github.io/olist-cloud-warehouse/dbt/">Documentação dbt</a></p>
+    <a class="ci" href="https://github.com/DiegoTDDD/olist-cloud-warehouse/actions/workflows/deploy.yml"><img src="https://github.com/DiegoTDDD/olist-cloud-warehouse/actions/workflows/deploy.yml/badge.svg" alt="Status do CI" height="20"></a>
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Leitura do projeto"><button type="button" data-view="tech" aria-pressed="true">Parte técnica</button><button type="button" data-view="manager" aria-pressed="false">Decisão</button></div>
+  
+  <section class="biz" aria-label="Decisão">
+  <h2>Revisões de períodos anteriores</h2>
+  <p>Uma venda de janeiro pode receber uma avaliação em fevereiro. Ao consultar janeiro novamente, o analista verá a avaliação junto da venda. Para fechar um relatório, vale registrar a data de extração ao lado do mês de referência.</p>
+  <p>O custo de uma consulta depende das colunas e partições lidas. A queda de bytes em uma consulta específica não se traduz diretamente na mesma redução da fatura mensal.</p>
+  
+</section>
+  <div class="prose">
+    <h2>Atualização incremental por mês de compra</h2>
+    <p>O ambiente gratuito do BigQuery restringe o uso de MERGE. A implementação usa operações de cópia para substituir apenas as partições afetadas.</p>
+    <p>A carga identifica os pedidos alterados e recupera os respectivos meses de compra. O dbt reconstrói os registros desses meses em tabelas intermediárias antes da substituição.</p>
+    <ul><li>O processamento reproduz os eventos de 2016 a 2018 em lotes diários. Após uma falha, a execução seguinte recupera as datas pendentes.</li>
+<li>Cada alteração passa por uma comparação linha a linha entre a carga incremental e a reconstrução completa em conjuntos temporários.</li>
+<li>O Terraform configura as permissões. O GitHub Actions obtém credenciais válidas por uma hora. Uma verificação a cada seis horas abre um aviso se os dados ficarem desatualizados.</li></ul>
+    <h2>Limites</h2>
+<p>As duas medições de leitura vêm do teste de 26/11/2026, antes da reprodução diária, com cerca de 100 mil pedidos. Os eventos são históricos. O estado do Terraform fica no Cloud Shell e a aplicação é manual.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projetos">
+    <a href="nyc-taxi-lakehouse.html"><span>Anterior</span>Táxis de Nova York e a taxa de congestionamento</a>
+    <a href="olist-analytics.html"><span>Próximo</span>Olist · Entregas e avaliações</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>Os repositórios públicos documentam os experimentos. Os dados do Hospcall e do IEFA vêm dos relatórios finais da UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Código do site</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

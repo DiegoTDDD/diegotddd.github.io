@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IEFA · Caixa e estoque da loja beneficente: Diego Alves</title>
+<meta name="description" content="O sistema integra a leitura de códigos de barras no caixa, a movimentação de estoque e os relatórios por forma de pagamento.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="IEFA · Caixa e estoque da loja beneficente: Diego Alves">
+<meta property="og:description" content="O sistema integra a leitura de códigos de barras no caixa, a movimentação de estoque e os relatórios por forma de pagamento.">
+<meta property="og:url" content="https://diegoalves.vercel.app/projects/iefa-sales-stock.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IEFA · Caixa e estoque da loja beneficente: Diego Alves">
+<meta name="twitter:description" content="O sistema integra a leitura de códigos de barras no caixa, a movimentação de estoque e os relatórios por forma de pagamento.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/projects/iefa-sales-stock.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/iefa-sales-stock.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/iefa-sales-stock.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/iefa-sales-stock.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var c=localStorage.getItem('lang');if(c!=='pt'&&(c==='en'||!/^pt/i.test(navigator.language||'pt'))&&!/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))location.replace('../en/projects/iefa-sales-stock.html'+location.hash)}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projetos</a>
+    <a href="../books.html">Livros</a>
+    <a href="../index.html#skills">Habilidades</a>
+    <a href="../index.html#contact">Contato</a>
+    <a class="lang" data-lang="en" href="../en/projects/iefa-sales-stock.html" hreflang="en" lang="en" aria-label="Read in English">English</a>
+    <button class="theme" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#team">Todos os projetos</a></p>
+  <h1>IEFA · Caixa e estoque da loja beneficente</h1>
+  <p class="lede">Durante a implantação, a equipe identificou vendas sem a correspondente baixa no estoque. A correção incluiu a atualização da aplicação e a recuperação dos registros ausentes em SQL.</p>
+  <p class="my-part"><strong>Minha contribuição</strong><br> Ajudei a contar o estoque e cadastrar os produtos. Trabalhei com a equipe no banco MySQL, no caixa em Django, nas etiquetas e nos relatórios. Também participei da instalação na loja e da correção das baixas.</p>
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">9</span><span class="label">módulos em uso na loja, incluindo vendas, estoque, pagamentos e etiquetas</span></p>
+    <h2>Resultados</h2>
+    <table class="results"><caption>Fonte – relatório final da UNIVESP</caption>
+    <tbody><tr><td class="value">2</td><td>relatórios na rotina da loja, para conferir vendas por forma de pagamento e imprimir etiquetas</td></tr>
+<tr><td class="value">0</td><td>novos relatos de preço ausente ou incorreto após a adoção das etiquetas, segundo a equipe</td></tr></tbody></table>
+    <h2>Tecnologias</h2>
+    <p class="side-stack">Python, Django, MySQL, Waitress, WhiteNoise, NSSM</p>
+    <p class="links"><span class="no-code">Código privado da equipe</span></p>
+    
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Leitura do projeto"><button type="button" data-view="tech" aria-pressed="true">Parte técnica</button><button type="button" data-view="manager" aria-pressed="false">Decisão</button></div>
+  <figure class="media"><img src="../assets/media/iefa-sales.webp" alt="Tela do caixa com dois itens e o total da compra" loading="lazy"></figure>
+  <section class="biz" aria-label="Decisão">
+  <h2>Conferência de vendas e pagamentos</h2>
+  <p>O relatório separa as vendas por forma de pagamento. Se o valor de uma modalidade divergir dos comprovantes, as voluntárias podem concentrar a conferência naquele grupo de vendas.</p>
+  <p>A loja usa o sistema nos dias de funcionamento, segundo o relatório final. A versão entregue não controla a abertura e o fechamento do caixa. A conciliação ainda cabe à equipe.</p>
+  
+</section>
+  <div class="prose">
+    <h2>Cadastro de produtos e controle de estoque</h2>
+    <p>No Instituto Educacional Francisco de Assis, em São José do Rio Preto, as voluntárias anotavam as vendas em papel. Alguns produtos chegavam ao caixa sem preço identificado. O primeiro saldo do sistema teve de vir de uma contagem física.</p>
+    <p>A equipe de oito alunos da UNIVESP cadastrou e etiquetou os produtos. O sistema atualiza o saldo de cada item a partir das entradas de mercadoria e das vendas registradas no caixa.</p>
+    <ul><li>O sistema roda como serviço no computador Windows da loja. A entrada de mercadoria permite imprimir as etiquetas.</li>
+<li>As melhorias solicitadas durante a operação incluem remoção de itens, cancelamento de vendas em andamento e busca por código ou descrição.</li></ul>
+    <h2>Limites</h2>
+<p>O relatório registra a experiência das voluntárias. Não houve contagem sistemática de erros antes e depois. Os testes foram manuais e o login compartilhado impede atribuir cada ação a uma pessoa.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projetos">
+    <a href="hospcall.html"><span>Anterior</span>Hospcall · Chamados na AGERIP</a>
+    <a href="fraud-investigation-agents.html"><span>Próximo</span>Agentes de investigação de fraude</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>Os repositórios públicos documentam os experimentos. Os dados do Hospcall e do IEFA vêm dos relatórios finais da UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Código do site</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

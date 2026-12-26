@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risco de fraude em pagamentos: Diego Alves</title>
+<meta name="description" content="O processamento contínuo de compras mantém o histórico de cada cartão no Spark e registra a pontuação de risco no Delta Lake.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Risco de fraude em pagamentos: Diego Alves">
+<meta property="og:description" content="O processamento contínuo de compras mantém o histórico de cada cartão no Spark e registra a pontuação de risco no Delta Lake.">
+<meta property="og:url" content="https://diegoalves.vercel.app/projects/realtime-fraud-detection-ml.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Risco de fraude em pagamentos: Diego Alves">
+<meta name="twitter:description" content="O processamento contínuo de compras mantém o histórico de cada cartão no Spark e registra a pontuação de risco no Delta Lake.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/projects/realtime-fraud-detection-ml.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/realtime-fraud-detection-ml.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/realtime-fraud-detection-ml.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/realtime-fraud-detection-ml.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var c=localStorage.getItem('lang');if(c!=='pt'&&(c==='en'||!/^pt/i.test(navigator.language||'pt'))&&!/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))location.replace('../en/projects/realtime-fraud-detection-ml.html'+location.hash)}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projetos</a>
+    <a href="../books.html">Livros</a>
+    <a href="../index.html#skills">Habilidades</a>
+    <a href="../index.html#contact">Contato</a>
+    <a class="lang" data-lang="en" href="../en/projects/realtime-fraud-detection-ml.html" hreflang="en" lang="en" aria-label="Read in English">English</a>
+    <button class="theme" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#data">Todos os projetos</a></p>
+  <h1>Risco de fraude em pagamentos</h1>
+  <p class="lede">Em 56.962 transações de teste, o modelo gerou 64 alertas. Sete eram alarmes falsos. Outras 18 fraudes passaram sem alerta.</p>
+  
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">76%</span><span class="label">das fraudes detectadas no teste com transações reais, com 89% de precisão</span></p>
+    <h2>Resultados</h2>
+    <table class="results"><caption>Dados e testes do projeto</caption>
+    <tbody><tr><td class="value">0,78</td><td>de área sob a curva precisão–revocação no teste real (0,69 a 0,86), contra 0,75 da regressão logística</td></tr>
+<tr><td class="value">0</td><td>previsões ausentes ou duplicadas após a interrupção forçada no teste</td></tr>
+<tr><td class="value">64,2%</td><td>de detecção de deslocamentos impossíveis no fluxo sintético</td></tr></tbody></table>
+    <h2>Tecnologias</h2>
+    <p class="side-stack">XGBoost, Spark Structured Streaming, Delta Lake, Kafka, Streamlit</p>
+    <p class="links"><a href="https://github.com/DiegoTDDD/realtime-fraud-detection-ml">Código</a><a href="https://realtime-fraud-detection-ml.streamlit.app">Demonstração</a></p>
+    <a class="ci" href="https://github.com/DiegoTDDD/realtime-fraud-detection-ml/actions/workflows/tests.yml"><img src="https://github.com/DiegoTDDD/realtime-fraud-detection-ml/actions/workflows/tests.yml/badge.svg" alt="Status do CI" height="20"></a>
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Leitura do projeto"><button type="button" data-view="tech" aria-pressed="true">Parte técnica</button><button type="button" data-view="manager" aria-pressed="false">Decisão</button></div>
+  <figure class="media"><img src="../assets/media/realtime-fraud-detection-ml.webp" alt="Painel de pontuações de risco por transação" loading="lazy"></figure>
+  <section class="biz" aria-label="Decisão">
+  <h2>Volume de alertas para revisão</h2>
+  <p>Quando a incidência de fraude cai, os alarmes falsos representam uma parcela maior da fila de revisão, mesmo que as taxas de detecção e de falsos positivos permaneçam estáveis.</p>
+  <p>No teste, o modelo identificou 76% das ocorrências, que somavam 66% do valor fraudado. Multiplicar os casos pela perda média pressupõe que os valores se distribuem de maneira uniforme entre casos detectados e perdidos.</p>
+  <form class="calc" data-calc="{&quot;kind&quot;: &quot;fraud&quot;, &quot;lang&quot;: &quot;pt&quot;, &quot;data&quot;: {&quot;precision&quot;: 0.8906, &quot;recall&quot;: 0.76, &quot;frauds&quot;: 75, &quot;rows&quot;: 56962}, &quot;text&quot;: {}}" onsubmit="return false">
+  <h3>Simule a fila mensal de revisão</h3>
+  <div class="calc-in"><label><span>Transações por mês</span><input type="number" name="tx" value="1000000" min="0" step="1000" inputmode="decimal"></label><label><span>Taxa de fraude (%)</span><input type="number" name="rate" value="0.5" min="0" step="0.1" max="100" inputmode="decimal"></label><label><span>Valor médio de uma fraude (R$)</span><input type="number" name="ticket" value="600" min="0" step="10" inputmode="decimal"></label><label><span>Custo de revisar um alerta (R$)</span><input type="number" name="review" value="8" min="0" step="1" inputmode="decimal"></label></div>
+  <div aria-live="polite"><dl class="calc-out"><div><dt>Fraudes sinalizadas por mês</dt><dd><output data-out="caught">–</output></dd></div><div><dt>Valor estimado das fraudes sinalizadas (R$)</dt><dd><output data-out="saved">–</output></dd></div><div><dt>Alertas falsos por mês</dt><dd><output data-out="false">–</output></dd></div><div><dt>Precisão no seu cenário</dt><dd><output data-out="prec">–</output></dd></div><div><dt>Saldo se todas as fraudes sinalizadas forem evitadas, após revisão (R$)</dt><dd><output data-out="net">–</output></dd></div></dl></div>
+  <p class="calc-note">O cálculo usa as taxas de detecção e de falsos alarmes observadas em 56.962 transações. O saldo supõe que a equipe evite toda fraude detectada e revise todos os alertas. Bloqueios indevidos podem ter outros custos.</p>
+</form>
+</section>
+  <div class="prose">
+    <h2>Avaliação em dados reais e sintéticos</h2>
+    <p>A base da ULB contém 284.807 transações anonimizadas. Ela permite avaliar a classificação, mas não identificar quais compras vieram do mesmo cartão.</p>
+    <p>Os dados reais permitem comparar o XGBoost com uma regressão logística. O teste de recuperação do histórico no Spark usa transações sintéticas com identificadores de cartão e padrões de fraude conhecidos.</p>
+    <ul><li>O limite de alerta foi definido na validação. O período de teste posterior continha 75 fraudes.</li>
+<li>Após uma interrupção forçada, o teste compara cada mensagem do Kafka com a previsão registrada no Delta.</li>
+<li>O monitor acompanha mudanças na distribuição dos dados e alerta quando o intervalo de 95% da métrica fica abaixo do mínimo definido.</li></ul>
+    <h2>Limites</h2>
+<p>Os intervalos dos modelos se sobrepõem. Com tão poucas fraudes no teste real, a diferença observada ainda é inconclusiva.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projetos">
+    <a href="freight-intelligence.html"><span>Anterior</span>LogiNexus · Planejamento de fretes</a>
+    <a href="realtime-fraud-streaming.html"><span>Próximo</span>Transações em fluxo contínuo</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>Os repositórios públicos documentam os experimentos. Os dados do Hospcall e do IEFA vêm dos relatórios finais da UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Código do site</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olist em linguagem natural: Diego Alves</title>
+<meta name="description" content="Um modelo local converte perguntas sobre vendas e entregas em consultas SQL. A avaliação compara cada resultado com uma consulta de referência.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Olist em linguagem natural: Diego Alves">
+<meta property="og:description" content="Um modelo local converte perguntas sobre vendas e entregas em consultas SQL. A avaliação compara cada resultado com uma consulta de referência.">
+<meta property="og:url" content="https://diegoalves.vercel.app/projects/olist-ai-analyst.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Olist em linguagem natural: Diego Alves">
+<meta name="twitter:description" content="Um modelo local converte perguntas sobre vendas e entregas em consultas SQL. A avaliação compara cada resultado com uma consulta de referência.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/projects/olist-ai-analyst.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/olist-ai-analyst.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/olist-ai-analyst.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/olist-ai-analyst.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var c=localStorage.getItem('lang');if(c!=='pt'&&(c==='en'||!/^pt/i.test(navigator.language||'pt'))&&!/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))location.replace('../en/projects/olist-ai-analyst.html'+location.hash)}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projetos</a>
+    <a href="../books.html">Livros</a>
+    <a href="../index.html#skills">Habilidades</a>
+    <a href="../index.html#contact">Contato</a>
+    <a class="lang" data-lang="en" href="../en/projects/olist-ai-analyst.html" hreflang="en" lang="en" aria-label="Read in English">English</a>
+    <button class="theme" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#ai">Todos os projetos</a></p>
+  <h1>Olist em linguagem natural</h1>
+  <p class="lede">Na análise de atrasos da Olist, a taxa passou de 2,93% em janeiro de 2017 para 6,19% em agosto de 2018. A série mensal retornada com a resposta permite identificar o pico de 19% em março de 2018.</p>
+  
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">72% a 80%</span><span class="label">das respostas coincidiram com a referência nas rodadas 4 a 7, com o mesmo código</span></p>
+    <h2>Resultados</h2>
+    <table class="results"><caption>Dados e testes do projeto</caption>
+    <tbody><tr><td class="value">100%</td><td>dos textos passaram na conferência numérica nas rodadas 4 a 7</td></tr>
+<tr><td class="value">88% → 96–100%</td><td>de consultas válidas na primeira tentativa e após as correções nessas rodadas</td></tr></tbody></table>
+    <h2>Tecnologias</h2>
+    <p class="side-stack">DuckDB, Ollama, Qwen2.5-Coder, GitHub Actions</p>
+    <p class="links"><a href="https://github.com/DiegoTDDD/olist-ai-analyst">Código</a><a href="https://github.com/DiegoTDDD/olist-ai-analyst/blob/main/eval/results.md">Resultados da avaliação</a></p>
+    <a class="ci" href="https://github.com/DiegoTDDD/olist-ai-analyst/actions/workflows/tests.yml"><img src="https://github.com/DiegoTDDD/olist-ai-analyst/actions/workflows/tests.yml/badge.svg" alt="Status do CI" height="20"></a>
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Leitura do projeto"><button type="button" data-view="tech" aria-pressed="true">Parte técnica</button><button type="button" data-view="manager" aria-pressed="false">Decisão</button></div>
+  
+  <section class="biz" aria-label="Decisão">
+  <h2>Revisão do período e dos filtros</h2>
+  <p>O resumo pode reproduzir todos os números da consulta corretamente mesmo quando os filtros excluem meses de vendas. A apresentação do SQL permite conferir o período antes de usar os totais.</p>
+  <p>A conferência automática dos números mede a fidelidade do texto ao resultado. A consulta de referência mede se o resultado responde à pergunta original.</p>
+  
+</section>
+  <div class="prose">
+    <h2>Validação das consultas geradas</h2>
+    <p>Na primeira avaliação, o modelo aplicou a perguntas sobre o histórico inteiro um filtro de datas reservado às tendências mensais. As consultas rodavam e os totais pareciam plausíveis.</p>
+    <p>Cada análise inclui o SQL e as linhas que fundamentam o texto. O conjunto de avaliação reúne 25 perguntas e consultas de referência sobre 99.441 pedidos.</p>
+    <ul><li>O DuckDB aceita um único SELECT sobre três tabelas, em modo de leitura e sem acesso a arquivos externos ou à rede.</li>
+<li>O modelo recebe a mensagem de erro e pode tentar até três vezes. Se atribuir um valor à linha errada, tem uma chance de reescrever o texto antes de receber a marca de análise não verificada.</li>
+<li>Uma rotina em Python ajusta uma reta aos meses completos para descrever a tendência. As avaliações semanais rodam com Qwen2.5-Coder 7B via Ollama.</li></ul>
+    <h2>Limites</h2>
+<p>As perguntas e as consultas de referência têm a mesma autoria. O desempenho diante de perguntas formuladas por outros analistas ainda precisa de avaliação.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projetos">
+    <a href="sec-mcp-agent.html"><span>Anterior</span>Agente MCP para relatórios financeiros</a>
+    <a href="llm-guardrails-redteam.html"><span>Próximo</span>Testes de segurança de agentes de IA</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>Os repositórios públicos documentam os experimentos. Os dados do Hospcall e do IEFA vêm dos relatórios finais da UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Código do site</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

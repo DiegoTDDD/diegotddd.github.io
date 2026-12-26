@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New York taxis and congestion pricing: Diego Alves</title>
+<meta name="description" content="The analysis compares two Manhattan winters to estimate seasonal changes in taxi use after congestion pricing began.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="New York taxis and congestion pricing: Diego Alves">
+<meta property="og:description" content="The analysis compares two Manhattan winters to estimate seasonal changes in taxi use after congestion pricing began.">
+<meta property="og:url" content="https://diegoalves.vercel.app/en/projects/nyc-taxi-lakehouse.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="New York taxis and congestion pricing: Diego Alves">
+<meta name="twitter:description" content="The analysis compares two Manhattan winters to estimate seasonal changes in taxi use after congestion pricing began.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/en/projects/nyc-taxi-lakehouse.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/nyc-taxi-lakehouse.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/nyc-taxi-lakehouse.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/nyc-taxi-lakehouse.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../books.html">Books</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#contact">Contact</a>
+    <a class="lang" data-lang="pt" href="../../projects/nyc-taxi-lakehouse.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">Português</a>
+    <button class="theme" type="button" aria-label="Switch light and dark theme" title="Switch light and dark theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#data">All projects</a></p>
+  <h1>New York taxis and congestion pricing</h1>
+  <p class="lede">Total Manhattan trips fell 10.7% after the fee took effect. The periods differed in length, and ridership had also dropped the previous winter.</p>
+  
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">−0.36 pp</span><span class="label">difference between the two winters’ changes in daily trips</span></p>
+    <h2>Results</h2>
+    <table class="results"><caption>Project data and tests</caption>
+    <tbody><tr><td class="value">−3.60 pp</td><td>difference in the change in mean trip duration</td></tr>
+<tr><td class="value">−0.02 pp</td><td>difference in the change in average distance</td></tr>
+<tr><td class="value">42.1M</td><td>raw yellow cab records across twelve months</td></tr></tbody></table>
+    <h2>Tools</h2>
+    <p class="side-stack">Delta Lake, DuckDB, Dagster, Streamlit</p>
+    <p class="links"><a href="https://github.com/DiegoTDDD/nyc-taxi-lakehouse">Code</a><a href="https://nyc-taxi-lakehouse.streamlit.app">Demo</a></p>
+    <a class="ci" href="https://github.com/DiegoTDDD/nyc-taxi-lakehouse/actions/workflows/tests.yml"><img src="https://github.com/DiegoTDDD/nyc-taxi-lakehouse/actions/workflows/tests.yml/badge.svg" alt="CI status" height="20"></a>
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Project view"><button type="button" data-view="tech" aria-pressed="true">Technical details</button><button type="button" data-view="manager" aria-pressed="false">Decision</button></div>
+  <figure class="media"><img src="../../assets/media/nyc-taxi-lakehouse.webp" alt="Trip changes across the winters with and without congestion pricing" loading="lazy"></figure>
+  <section class="biz" aria-label="Decision">
+  <h2>Changes in trip duration</h2>
+  <p>Mean trip duration fell 15.2% in the winter with the fee and 11.6% a year earlier. Distance changed almost identically across winters, consistent with higher travel speeds.</p>
+  <p>Assessing the citywide policy would require looking at other modes of transport. This study covers yellow cabs.</p>
+  
+</section>
+  <div class="prose">
+    <h2>Using the previous winter as a reference</h2>
+    <p>Daily trips fell 8.75% from October–December to January–March in 2024–25. The previous winter, before the fee, they fell 8.39%.</p>
+    <p>The Delta Lake pipeline uses monthly Dagster partitions and DuckDB transformations. The same seasonal comparison covers trip duration, distance and average fare.</p>
+    <ul><li>The import accounts for the 2025 schema change and filters out implausible durations and invalid fares.</li>
+<li>Eleven checks monitor the pipeline. In testing, a negative fare stops the run before it can write the final table.</li>
+<li>A consistency test compares monthly builds with the result of processing all twelve months together.</li></ul>
+    <h2>Limits</h2>
+<p>The comparison assumes similar seasonality in both years. Weather, competing fares and changes in the economy could also have influenced trips.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projects">
+    <a href="nyc-tip-mlops.html"><span>Previous</span>Model selection for New York taxi tips</a>
+    <a href="olist-cloud-warehouse.html"><span>Next</span>Olist on BigQuery</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>The public repositories document the experiments. Figures for Hospcall and IEFA come from the teams’ final reports to UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Site source</a>.</p>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

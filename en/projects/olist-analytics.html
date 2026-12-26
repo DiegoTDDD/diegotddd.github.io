@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olist delivery times and reviews: Diego Alves</title>
+<meta name="description" content="The Power BI report compares customer ratings by the number of days past the promised delivery date.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Olist delivery times and reviews: Diego Alves">
+<meta property="og:description" content="The Power BI report compares customer ratings by the number of days past the promised delivery date.">
+<meta property="og:url" content="https://diegoalves.vercel.app/en/projects/olist-analytics.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Olist delivery times and reviews: Diego Alves">
+<meta name="twitter:description" content="The Power BI report compares customer ratings by the number of days past the promised delivery date.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/en/projects/olist-analytics.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/olist-analytics.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/olist-analytics.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/olist-analytics.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../books.html">Books</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#contact">Contact</a>
+    <a class="lang" data-lang="pt" href="../../projects/olist-analytics.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">Português</a>
+    <button class="theme" type="button" aria-label="Switch light and dark theme" title="Switch light and dark theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#data">All projects</a></p>
+  <h1>Olist delivery times and reviews</h1>
+  <p class="lede">The Olist dataset stored promised delivery dates at midnight. Comparing timestamps misclassified 1,292 orders delivered on the promised day. Comparing calendar dates instead reduced the measured late delivery rate from 8.1% to 6.8%.</p>
+  
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">4.29 → 1.81</span><span class="label">average review score for on-time deliveries versus deliveries six days late</span></p>
+    <h2>Results</h2>
+    <table class="results"><caption>Project data and tests</caption>
+    <tbody><tr><td class="value">6.8%</td><td>of deliveries arrived after the promised date</td></tr>
+<tr><td class="value">3.73 → 2.68</td><td>mean score at one and three days late</td></tr>
+<tr><td class="value">48</td><td>tests across 15 dbt models</td></tr></tbody></table>
+    <h2>Tools</h2>
+    <p class="side-stack">dbt, DuckDB, Power BI, DAX, Streamlit</p>
+    <p class="links"><a href="https://github.com/DiegoTDDD/olist-analytics">Code</a><a href="https://diegotddd-olist-analytics.streamlit.app">Demo</a><a href="https://github.com/DiegoTDDD/olist-analytics/raw/main/powerbi/OlistDeliveries.pbix">Power BI file (.pbix)</a></p>
+    <a class="ci" href="https://github.com/DiegoTDDD/olist-analytics/actions/workflows/dbt-check.yml"><img src="https://github.com/DiegoTDDD/olist-analytics/actions/workflows/dbt-check.yml/badge.svg" alt="CI status" height="20"></a>
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Project view"><button type="button" data-view="tech" aria-pressed="true">Technical details</button><button type="button" data-view="manager" aria-pressed="false">Decision</button></div>
+  <figure class="media"><img src="../../assets/media/olist-analytics.webp" alt="Power BI report showing mean rating by days late" loading="lazy"></figure>
+  <section class="biz" aria-label="Decision">
+  <h2>Service priorities for overdue deliveries</h2>
+  <p>Ratings differ most across the first six days of delay. After that, the mean stays close to 1.7. This pattern identifies a window for testing early interventions.</p>
+  <p>Estimating the effect of an intervention requires comparing similar orders with and without early assistance.</p>
+  
+</section>
+  <div class="prose">
+    <h2>Calculating average ratings</h2>
+    <p>An order can contain several items and receive multiple reviews. Joining those tables directly gives more weight to orders with more records.</p>
+    <p>The star schema stores line items separately from orders. A window function selects each order’s latest review for the average within each delay group.</p>
+    <ul><li>dbt tests that each order appears exactly once after the joins in DuckDB.</li>
+<li>A daily replay compares both incremental tables with full rebuilds. The freshness check flags loads more than 50 hours old.</li>
+<li>The build generates the three report pages and 23 DAX measures in code. Validation includes refreshing the file in Power BI Desktop.</li></ul>
+    <h2>Limits</h2>
+<p>Each group contains different orders. Region, seller and product type can affect both delivery time and reviews.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projects">
+    <a href="olist-cloud-warehouse.html"><span>Previous</span>Olist on BigQuery</a>
+    <a href="economic-data-platform.html"><span>Next</span>Brazilian economic indicators</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>The public repositories document the experiments. Figures for Hospcall and IEFA come from the teams’ final reports to UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Site source</a>.</p>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

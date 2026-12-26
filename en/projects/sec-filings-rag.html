@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retrieval across SEC filings: Diego Alves</title>
+<meta name="description" content="Six search strategies were evaluated by how highly they ranked relevant passages in Apple, NVIDIA and JPMorgan filings.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Retrieval across SEC filings: Diego Alves">
+<meta property="og:description" content="Six search strategies were evaluated by how highly they ranked relevant passages in Apple, NVIDIA and JPMorgan filings.">
+<meta property="og:url" content="https://diegoalves.vercel.app/en/projects/sec-filings-rag.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Retrieval across SEC filings: Diego Alves">
+<meta name="twitter:description" content="Six search strategies were evaluated by how highly they ranked relevant passages in Apple, NVIDIA and JPMorgan filings.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/en/projects/sec-filings-rag.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/sec-filings-rag.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/sec-filings-rag.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/sec-filings-rag.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../books.html">Books</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#contact">Contact</a>
+    <a class="lang" data-lang="pt" href="../../projects/sec-filings-rag.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">Português</a>
+    <button class="theme" type="button" aria-label="Switch light and dark theme" title="Switch light and dark theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#ai">All projects</a></p>
+  <h1>Retrieval across SEC filings</h1>
+  <p class="lede">Keyword search with reranking achieved the highest hit rate. The evaluation questions often reused terms from the source documents, favoring keyword matching.</p>
+  
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">78%</span><span class="label">of questions had the source in the first five results, up from 42% with vector search alone</span></p>
+    <h2>Results</h2>
+    <table class="results"><caption>Project data and tests</caption>
+    <tbody><tr><td class="value">88%</td><td>top-five hit rate for BM25 with reranking</td></tr>
+<tr><td class="value">0.97</td><td>recall across the top 20 hybrid candidates versus 0.73 for vector search</td></tr></tbody></table>
+    <h2>Tools</h2>
+    <p class="side-stack">Qdrant, Ollama, sentence-transformers, FastAPI, RAGAS</p>
+    <p class="links"><a href="https://github.com/DiegoTDDD/sec-filings-rag">Code</a><a href="https://sec-filings-rag-demo.streamlit.app">Demo</a></p>
+    <a class="ci" href="https://github.com/DiegoTDDD/sec-filings-rag/actions/workflows/tests.yml"><img src="https://github.com/DiegoTDDD/sec-filings-rag/actions/workflows/tests.yml/badge.svg" alt="CI status" height="20"></a>
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Project view"><button type="button" data-view="tech" aria-pressed="true">Technical details</button><button type="button" data-view="manager" aria-pressed="false">Decision</button></div>
+  <figure class="media"><img src="../../assets/media/sec-filings-rag.webp" alt="An answer about Apple with supporting passages" loading="lazy"></figure>
+  <section class="biz" aria-label="Decision">
+  <h2>Selecting a retrieval method</h2>
+  <p>The results favor keyword search when analysts know the company’s terminology. Evaluating topic searches requires questions written without prior access to the filings.</p>
+  <p>Finding a passage is one step. Dates, units and figures in the generated answer need a separate check.</p>
+  
+</section>
+  <div class="prose">
+    <h2>Evaluation sample design</h2>
+    <p>The 60 questions generated from known passages in 10-K and 10-Q filings allow direct measurement of how often the source ranks among the top results.</p>
+    <p>The implementation combines BM25 and vector search, reranks candidates and sends selected passages to a local model through Ollama.</p>
+    <ul><li>Six hand-written questions round out the monthly evaluation. Only the 60 with known sources count toward retrieval scores.</li>
+<li>Paired by question, the hybrid and vector pipelines with reranking scored 0.78 and 0.65 on hit@5. The 95% interval for the gap was 0.03 to 0.23.</li></ul>
+    <h2>Limits</h2>
+<p>The evaluation lacks an independent set of paraphrases. The demo replays recorded answers.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projects">
+    <a href="llm-from-scratch.html"><span>Previous</span>Transformer implementation in PyTorch</a>
+    <a href="freight-intelligence.html"><span>Next</span>LogiNexus freight planning</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>The public repositories document the experiments. Figures for Hospcall and IEFA come from the teams’ final reports to UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Site source</a>.</p>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

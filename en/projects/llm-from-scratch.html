@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformer implementation in PyTorch: Diego Alves</title>
+<meta name="description" content="The implementation covers tokenization, causal attention, CPU training and generation benchmarks with and without caching.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Transformer implementation in PyTorch: Diego Alves">
+<meta property="og:description" content="The implementation covers tokenization, causal attention, CPU training and generation benchmarks with and without caching.">
+<meta property="og:url" content="https://diegoalves.vercel.app/en/projects/llm-from-scratch.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Transformer implementation in PyTorch: Diego Alves">
+<meta name="twitter:description" content="The implementation covers tokenization, causal attention, CPU training and generation benchmarks with and without caching.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/en/projects/llm-from-scratch.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/llm-from-scratch.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/llm-from-scratch.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/llm-from-scratch.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../books.html">Books</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#contact">Contact</a>
+    <a class="lang" data-lang="pt" href="../../projects/llm-from-scratch.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">Português</a>
+    <button class="theme" type="button" aria-label="Switch light and dark theme" title="Switch light and dark theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#ai">All projects</a></p>
+  <h1>Transformer implementation in PyTorch</h1>
+  <p class="lede">The model uses absolute positions and a 256-token context window. Tests check whether caching preserves the generated sequence beyond that limit.</p>
+  
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">4.7–9.2×</span><span class="label">speedup with caching across five runs generating 224 tokens</span></p>
+    <h2>Results</h2>
+    <table class="results"><caption>Project data and tests</caption>
+    <tbody><tr><td class="value">32.0</td><td>validation perplexity. A model using individual token frequencies scored 837.</td></tr>
+<tr><td class="value">13.3M</td><td>characters in the corpus, including 11.9 million for training</td></tr></tbody></table>
+    <h2>Tools</h2>
+    <p class="side-stack">PyTorch, GitHub Actions</p>
+    <p class="links"><a href="https://github.com/DiegoTDDD/llm-from-scratch">Code</a></p>
+    <a class="ci" href="https://github.com/DiegoTDDD/llm-from-scratch/actions/workflows/tests.yml"><img src="https://github.com/DiegoTDDD/llm-from-scratch/actions/workflows/tests.yml/badge.svg" alt="CI status" height="20"></a>
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Project view"><button type="button" data-view="tech" aria-pressed="true">Technical details</button><button type="button" data-view="manager" aria-pressed="false">Decision</button></div>
+  <figure class="media"><img src="../../assets/media/llm-from-scratch.webp" alt="Training and validation loss over time" loading="lazy"></figure>
+  <section class="biz" aria-label="Decision">
+  <h2>Performance impact of optimizations</h2>
+  <p>The benefit of caching grew with text length. During training, PyTorch’s fused attention performed similarly to the original implementation.</p>
+  <p>These tests used a CPU and a short context. Teams working with GPUs or longer documents would need to benchmark their own setup.</p>
+  
+</section>
+  <div class="prose">
+    <h2>Attention cache updates</h2>
+    <p>The cache stores computations for earlier tokens. With learned absolute positions, dropping the first token and shifting the rest leaves those computations tied to their old positions.</p>
+    <p>At the context limit, the decoder rebuilds the cache from the most recent half of the window. A token-level comparison checks the output against full recomputation at every step.</p>
+    <ul><li>A reference implementation checks the output of the byte-level BPE tokenizer.</li>
+<li>The custom causal attention implementation and PyTorch’s fused operation use identical weights in the comparison.</li>
+<li>Training data includes the business, risk and management discussion sections of 10-K filings.</li></ul>
+    <h2>Limits</h2>
+<p>Perplexity measures next-token prediction. The model mimics the style of filings and can invent company facts.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projects">
+    <a href="finetune-and-serve.html"><span>Previous</span>Extracting accounting facts with LoRA</a>
+    <a href="sec-filings-rag.html"><span>Next</span>Retrieval across SEC filings</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>The public repositories document the experiments. Figures for Hospcall and IEFA come from the teams’ final reports to UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Site source</a>.</p>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

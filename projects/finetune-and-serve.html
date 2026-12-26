@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extração de dados contábeis com LoRA: Diego Alves</title>
+<meta name="description" content="Ajuste de um modelo de 500 milhões de parâmetros para classificar valores nas notas explicativas de demonstrações financeiras americanas.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Extração de dados contábeis com LoRA: Diego Alves">
+<meta property="og:description" content="Ajuste de um modelo de 500 milhões de parâmetros para classificar valores nas notas explicativas de demonstrações financeiras americanas.">
+<meta property="og:url" content="https://diegoalves.vercel.app/projects/finetune-and-serve.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Extração de dados contábeis com LoRA: Diego Alves">
+<meta name="twitter:description" content="Ajuste de um modelo de 500 milhões de parâmetros para classificar valores nas notas explicativas de demonstrações financeiras americanas.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/projects/finetune-and-serve.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/finetune-and-serve.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/finetune-and-serve.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/finetune-and-serve.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var c=localStorage.getItem('lang');if(c!=='pt'&&(c==='en'||!/^pt/i.test(navigator.language||'pt'))&&!/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))location.replace('../en/projects/finetune-and-serve.html'+location.hash)}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projetos</a>
+    <a href="../books.html">Livros</a>
+    <a href="../index.html#skills">Habilidades</a>
+    <a href="../index.html#contact">Contato</a>
+    <a class="lang" data-lang="en" href="../en/projects/finetune-and-serve.html" hreflang="en" lang="en" aria-label="Read in English">English</a>
+    <button class="theme" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#ai">Todos os projetos</a></p>
+  <h1>Extração de dados contábeis com LoRA</h1>
+  <p class="lede">Sem exemplos na entrada, o Qwen de 3 bilhões de parâmetros retornou uma lista vazia em 257 de 300 frases. A avaliação comparou o uso de exemplos em cada requisição com o ajuste de um modelo menor.</p>
+  
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">0,82</span><span class="label">de F1 para o modelo ajustado em 4 bits, contra 0,65 para o modelo de 3 bilhões de parâmetros com seis exemplos</span></p>
+    <h2>Resultados</h2>
+    <table class="results"><caption>Dados e testes do projeto</caption>
+    <tbody><tr><td class="value">398 MB</td><td>de tamanho do modelo em 4 bits. Antes do ajuste, o F1 era 0,19.</td></tr>
+<tr><td class="value">3,7×</td><td>a vazão do modelo maior na mesma CPU, com 1,60 contra 0,43 requisição por segundo</td></tr>
+<tr><td class="value">US$ 35</td><td>por milhão de requisições com a máquina em plena utilização</td></tr></tbody></table>
+    <h2>Tecnologias</h2>
+    <p class="side-stack">PyTorch, PEFT, llama.cpp, GitHub Actions</p>
+    <p class="links"><a href="https://github.com/DiegoTDDD/finetune-and-serve">Código</a><a href="https://github.com/DiegoTDDD/finetune-and-serve/releases/tag/model-44606410559">Modelo publicado</a></p>
+    <a class="ci" href="https://github.com/DiegoTDDD/finetune-and-serve/actions/workflows/ci.yml"><img src="https://github.com/DiegoTDDD/finetune-and-serve/actions/workflows/ci.yml/badge.svg" alt="Status do CI" height="20"></a>
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Leitura do projeto"><button type="button" data-view="tech" aria-pressed="true">Parte técnica</button><button type="button" data-view="manager" aria-pressed="false">Decisão</button></div>
+  
+  <section class="biz" aria-label="Decisão">
+  <h2>Custo mensal por volume de requisições</h2>
+  <p>A cobrança da API varia com o uso. Na hospedagem própria, o custo mensal permanece fixo até que o volume exija uma máquina adicional.</p>
+  <p>Os preços abaixo cobrem processamento. A escolha também depende do custo de conferir e corrigir os campos extraídos por cada alternativa.</p>
+  <form class="calc" data-calc="{&quot;kind&quot;: &quot;finetune&quot;, &quot;lang&quot;: &quot;pt&quot;, &quot;data&quot;: {&quot;vm_month&quot;: 147.17, &quot;capacity&quot;: 4217940, &quot;apis&quot;: [[&quot;Claude Haiku 5.5, few-shot&quot;, 91.11], [&quot;Claude Haiku 5.5, zero-shot&quot;, 44.76], [&quot;GPT-5.4 mini, few-shot&quot;, 705.98], [&quot;GPT-5.4 mini, zero-shot&quot;, 343.88]]}, &quot;text&quot;: {&quot;own&quot;: &quot;Hospedagem própria&quot;, &quot;vm&quot;: &quot;VM&quot;, &quot;vms&quot;: &quot;VMs&quot;, &quot;cheapest&quot;: &quot;mais barato&quot;, &quot;month&quot;: &quot;por mês&quot;}}" onsubmit="return false">
+  <h3>Compare o custo mensal de hospedagem e API</h3>
+  <div class="calc-in"><label><span>Requisições por mês</span><input type="number" name="req" value="3000000" min="0" step="100000" inputmode="decimal"></label></div>
+  <div aria-live="polite"><table class="calc-table"><tbody data-out="table"></tbody></table></div>
+  <p class="calc-note">A estimativa usa US$ 147,17 por mês por máquina e capacidade de 4,2 milhões de requisições mensais. Os preços das APIs são os registrados no estudo. A qualidade das respostas dessas APIs não foi avaliada.</p>
+</form>
+</section>
+  <div class="prose">
+    <h2>Configuração do treinamento e da inferência</h2>
+    <p>Incluir exemplos no pedido melhora a extração e também alonga cada requisição. Para uma tarefa repetida milhares de vezes, a alternativa é incorporar os exemplos durante o treino.</p>
+    <p>O ajuste do Qwen2.5-0.5B com LoRA usou frases do FiNER-139 anotadas com conceitos contábeis XBRL. A comparação incluiu duas versões do Qwen sem ajuste, com e sem exemplos na entrada.</p>
+    <ul><li>O cálculo da perda e dos logits apenas para os tokens de resposta reduziu o uso de memória durante o treino em CPU de quatro núcleos.</li>
+<li>O llama.cpp executou as variantes em GGUF com a mesma gramática JSON.</li>
+<li>As medições de tamanho de entrada, vazão e latência usaram a mesma CPU. A estimativa para as APIs comerciais considera os preços registrados no estudo.</li></ul>
+    <h2>Limites</h2>
+<p>O limite de tempo interrompeu o único treinamento após 79% de uma época. A comparação com as APIs comerciais cobre apenas custos.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projetos">
+    <a href="llm-evals-observability.html"><span>Anterior</span>Testes de regressão e monitoramento de agentes</a>
+    <a href="llm-from-scratch.html"><span>Próximo</span>Implementação de um transformer em PyTorch</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>Os repositórios públicos documentam os experimentos. Os dados do Hospcall e do IEFA vêm dos relatórios finais da UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Código do site</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

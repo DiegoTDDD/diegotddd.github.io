@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model selection for New York taxi tips: Diego Alves</title>
+<meta name="description" content="A monthly MLOps workflow compares the active model with a version trained on newer taxi data.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Model selection for New York taxi tips: Diego Alves">
+<meta property="og:description" content="A monthly MLOps workflow compares the active model with a version trained on newer taxi data.">
+<meta property="og:url" content="https://diegoalves.vercel.app/en/projects/nyc-tip-mlops.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Model selection for New York taxi tips: Diego Alves">
+<meta name="twitter:description" content="A monthly MLOps workflow compares the active model with a version trained on newer taxi data.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/en/projects/nyc-tip-mlops.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/nyc-tip-mlops.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/nyc-tip-mlops.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/nyc-tip-mlops.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../books.html">Books</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#contact">Contact</a>
+    <a class="lang" data-lang="pt" href="../../projects/nyc-tip-mlops.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">Português</a>
+    <button class="theme" type="button" aria-label="Switch light and dark theme" title="Switch light and dark theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#data">All projects</a></p>
+  <h1>Model selection for New York taxi tips</h1>
+  <p class="lede">Version 4 entered service in December 2026 following evaluation on 500,000 October trips. AUC rose from 0.625 to 0.628.</p>
+  
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">+0.003</span><span class="label">AUC gain when version 4 replaced version 3 on December 20, 2026</span></p>
+    <h2>Results</h2>
+    <table class="results"><caption>Project data and tests</caption>
+    <tbody><tr><td class="value">0.625 → 0.628</td><td>AUC on the same 500,000 October trips</td></tr>
+<tr><td class="value">+0.002 to +0.004</td><td>95% interval for the AUC gain</td></tr>
+<tr><td class="value">50</td><td>automated project tests</td></tr></tbody></table>
+    <h2>Tools</h2>
+    <p class="side-stack">MLflow, FastAPI, Evidently, Docker, Streamlit</p>
+    <p class="links"><a href="https://github.com/DiegoTDDD/nyc-tip-mlops">Code</a><a href="https://nyc-tip-mlops.streamlit.app">Demo</a></p>
+    <a class="ci" href="https://github.com/DiegoTDDD/nyc-tip-mlops/actions/workflows/ci.yml"><img src="https://github.com/DiegoTDDD/nyc-tip-mlops/actions/workflows/ci.yml/badge.svg" alt="CI status" height="20"></a>
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Project view"><button type="button" data-view="tech" aria-pressed="true">Technical details</button><button type="button" data-view="manager" aria-pressed="false">Decision</button></div>
+  <figure class="media"><img src="../../assets/media/nyc-tip-mlops.webp" alt="Active classifier version and trip monitoring dashboard" loading="lazy"></figure>
+  <section class="biz" aria-label="Decision">
+  <h2>Interpreting the performance gain</h2>
+  <p>The promotion rule chooses the model that ranked trips better. A product decision would also require knowing how often a different prediction would change the rider’s experience.</p>
+  <p>Large samples can reveal small differences. The evaluation measured neither a lift in tips nor an increase in driver earnings.</p>
+  
+</section>
+  <div class="prose">
+    <h2>Statistical criteria for model replacement</h2>
+    <p>The model predicts whether a rider will tip more than 20% of the fare. It runs at the end of a trip, before payment. Payment details would give it information unavailable at prediction time.</p>
+    <p>Version 4 trained on September 2026 trips. Automatic promotion requires the entire 95% confidence interval for the AUC gain to lie above zero.</p>
+    <ul><li>The monthly job uses TLC files and paired bootstrap samples to estimate the AUC difference.</li>
+<li>MLflow tracks versions. A test checks that the FastAPI service computes the same features as the training code.</li>
+<li>Evidently tracks changes in the data. Unknown payment types rose from 4% in January 2024 to 13% in January 2025.</li></ul>
+    <h2>Limits</h2>
+<p>The model’s ability to distinguish large tips remains modest. The comparison covers one month and needs repeating as each release arrives.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projects">
+    <a href="supply-chain-risk-intelligence.html"><span>Previous</span>Orders at risk of delay</a>
+    <a href="nyc-taxi-lakehouse.html"><span>Next</span>New York taxis and congestion pricing</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>The public repositories document the experiments. Figures for Hospcall and IEFA come from the teams’ final reports to UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Site source</a>.</p>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

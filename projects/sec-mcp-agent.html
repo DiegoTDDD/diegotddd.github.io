@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agente MCP para relatórios financeiros: Diego Alves</title>
+<meta name="description" content="O agente consulta relatórios da SEC e um modelo de fraude. O código verifica as fontes que ele cita na resposta.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Agente MCP para relatórios financeiros: Diego Alves">
+<meta property="og:description" content="O agente consulta relatórios da SEC e um modelo de fraude. O código verifica as fontes que ele cita na resposta.">
+<meta property="og:url" content="https://diegoalves.vercel.app/projects/sec-mcp-agent.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agente MCP para relatórios financeiros: Diego Alves">
+<meta name="twitter:description" content="O agente consulta relatórios da SEC e um modelo de fraude. O código verifica as fontes que ele cita na resposta.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/projects/sec-mcp-agent.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/sec-mcp-agent.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/sec-mcp-agent.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/sec-mcp-agent.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var c=localStorage.getItem('lang');if(c!=='pt'&&(c==='en'||!/^pt/i.test(navigator.language||'pt'))&&!/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))location.replace('../en/projects/sec-mcp-agent.html'+location.hash)}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projetos</a>
+    <a href="../books.html">Livros</a>
+    <a href="../index.html#skills">Habilidades</a>
+    <a href="../index.html#contact">Contato</a>
+    <a class="lang" data-lang="en" href="../en/projects/sec-mcp-agent.html" hreflang="en" lang="en" aria-label="Read in English">English</a>
+    <button class="theme" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#ai">Todos os projetos</a></p>
+  <h1>Agente MCP para relatórios financeiros</h1>
+  <p class="lede">Na pergunta f15, o agente identificou corretamente o impacto cambial de US$ 341 milhões sobre o lucro operacional da AWS, mas citou uma passagem que não continha o valor.</p>
+  
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">14 a 20</span><span class="label">respostas aprovadas em 22 perguntas nas rodadas 8 a 11. Na primeira, passaram sete.</span></p>
+    <h2>Resultados</h2>
+    <table class="results"><caption>Dados e testes do projeto</caption>
+    <tbody><tr><td class="value">21 de 22</td><td>respostas passaram na conferência de números e pareceres da rodada 11</td></tr>
+<tr><td class="value">72</td><td>testes, incluindo chamadas aos servidores pelo cliente MCP</td></tr></tbody></table>
+    <h2>Tecnologias</h2>
+    <p class="side-stack">MCP Python SDK, Pydantic, Ollama, XGBoost</p>
+    <p class="links"><a href="https://github.com/DiegoTDDD/sec-mcp-agent">Código</a></p>
+    <a class="ci" href="https://github.com/DiegoTDDD/sec-mcp-agent/actions/workflows/tests.yml"><img src="https://github.com/DiegoTDDD/sec-mcp-agent/actions/workflows/tests.yml/badge.svg" alt="Status do CI" height="20"></a>
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Leitura do projeto"><button type="button" data-view="tech" aria-pressed="true">Parte técnica</button><button type="button" data-view="manager" aria-pressed="false">Decisão</button></div>
+  <figure class="media">
+  <video controls muted loop playsinline preload="metadata" data-autoplay
+         poster="../assets/media/sec-mcp-agent-poster.webp" aria-label="Duas perguntas da rodada 6, com as chamadas às ferramentas e os trechos recuperados antes da revisão dos critérios.">
+    <source src="../assets/media/sec-mcp-agent.mp4" type="video/mp4">
+  </video>
+  <figcaption>Duas perguntas da rodada 6, com as chamadas às ferramentas e os trechos recuperados antes da revisão dos critérios.</figcaption>
+</figure>
+  <section class="biz" aria-label="Decisão">
+  <h2>Uso em análises de risco</h2>
+  <p>A consulta direciona o analista ao trecho relevante do relatório. A conferência da empresa, do período e da unidade de medida continua necessária antes de incorporar o valor à análise.</p>
+  <p>Uma resposta pode passar na verificação dos números e ainda deixar parte da pergunta em aberto. Por isso o projeto registra os dois resultados separadamente.</p>
+  
+</section>
+  <div class="prose">
+    <h2>Verificação de citações e valores</h2>
+    <p>A cifra constava em outra seção do relatório anual da Amazon. Uma busca pelo documento completo teria aceitado a referência incorreta.</p>
+    <p>A verificação se limita às passagens citadas. Dois servidores MCP fornecem acesso aos relatórios 10-K por meio da busca BM25 e ao classificador de fraude. Ambos são compatíveis com o Claude Desktop.</p>
+    <ul><li>O verificador confronta cada citação com o texto recuperado e cada número com as fontes indicadas ou com a pontuação de fraude.</li>
+<li>Uma verificação separada procura inversões de sentido, como afirmar que o modelo sinalizou uma compra que liberou.</li>
+<li>As avaliações semanais registram as chamadas e os trechos escolhidos. Na rodada 11, a pergunta f10 passou com cinco citações depois de uma correção no tratamento de respostas truncadas.</li></ul>
+    <h2>Limites</h2>
+<p>O mesmo número pode aparecer em anos ou divisões diferentes. Encontrá-lo no parágrafo ainda deixa a interpretação por conferir.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projetos">
+    <a href="fraud-investigation-agents.html"><span>Anterior</span>Agentes de investigação de fraude</a>
+    <a href="olist-ai-analyst.html"><span>Próximo</span>Olist em linguagem natural</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>Os repositórios públicos documentam os experimentos. Os dados do Hospcall e do IEFA vêm dos relatórios finais da UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Código do site</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

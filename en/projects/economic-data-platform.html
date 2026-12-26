@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brazilian economic indicators: Diego Alves</title>
+<meta name="description" content="Central bank and Yahoo Finance data feed a PostgreSQL pipeline with batch validation.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Brazilian economic indicators: Diego Alves">
+<meta property="og:description" content="Central bank and Yahoo Finance data feed a PostgreSQL pipeline with batch validation.">
+<meta property="og:url" content="https://diegoalves.vercel.app/en/projects/economic-data-platform.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Brazilian economic indicators: Diego Alves">
+<meta name="twitter:description" content="Central bank and Yahoo Finance data feed a PostgreSQL pipeline with batch validation.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/en/projects/economic-data-platform.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/economic-data-platform.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/economic-data-platform.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/economic-data-platform.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../books.html">Books</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#contact">Contact</a>
+    <a class="lang" data-lang="pt" href="../../projects/economic-data-platform.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">Português</a>
+    <button class="theme" type="button" aria-label="Switch light and dark theme" title="Switch light and dark theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#data">All projects</a></p>
+  <h1>Brazilian economic indicators</h1>
+  <p class="lede">The dashboard combines Brazilian economic indicators and market data in a weekly release. Each series retains its history during source outages.</p>
+  
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">5</span><span class="label">checks per batch before the PostgreSQL update</span></p>
+    <h2>Results</h2>
+    <table class="results"><caption>Project data and tests</caption>
+    <tbody><tr><td class="value">3</td><td>attempts per pipeline stage</td></tr>
+<tr><td class="value">1</td><td>transaction to replace each series</td></tr></tbody></table>
+    <h2>Tools</h2>
+    <p class="side-stack">PostgreSQL, Docker, GitHub Actions, Streamlit</p>
+    <p class="links"><a href="https://github.com/DiegoTDDD/Economic-data-platform">Code</a><a href="https://diegotddd-economic-data-platform.streamlit.app">Demo</a></p>
+    <a class="ci" href="https://github.com/DiegoTDDD/Economic-data-platform/actions/workflows/ci_pipeline.yml"><img src="https://github.com/DiegoTDDD/Economic-data-platform/actions/workflows/ci_pipeline.yml/badge.svg" alt="CI status" height="20"></a>
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Project view"><button type="button" data-view="tech" aria-pressed="true">Technical details</button><button type="button" data-view="manager" aria-pressed="false">Decision</button></div>
+  <figure class="media"><img src="../../assets/media/economic-data-platform.webp" alt="Dashboard of Brazilian economic time series" loading="lazy"></figure>
+  <section class="biz" aria-label="Decision">
+  <h2>Matching reporting periods</h2>
+  <p>When comparing rates, exchange movements and inflation, check the latest date in each series and select a shared period.</p>
+  <p>The last valid observation stays visible during an outage. For month-end reporting, check that the release for the period is available.</p>
+  
+</section>
+  <div class="prose">
+    <h2>PostgreSQL update integrity</h2>
+    <p>Replacing a series requires deleting the previous rows and inserting new ones. A failure between those operations can leave queries without results.</p>
+    <p>Each series has its own transaction. If insertion fails, PostgreSQL rolls back the deletion. An integration test simulates this failure and checks the preserved rows.</p>
+    <ul><li>Validation covers ranges, missing fields, duplicates, future dates and row counts.</li>
+<li>Rate limits and temporary failures trigger retries with increasing delays.</li></ul>
+    <h2>Limits</h2>
+<p>The latest observation can vary across indicators with publication schedules and source availability.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projects">
+    <a href="olist-analytics.html"><span>Previous</span>Olist delivery times and reviews</a>
+    <a href="hospcall.html"><span>Next</span>Hospcall at AGERIP</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>The public repositories document the experiments. Figures for Hospcall and IEFA come from the teams’ final reports to UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Site source</a>.</p>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

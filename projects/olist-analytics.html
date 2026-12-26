@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olist · Entregas e avaliações: Diego Alves</title>
+<meta name="description" content="O relatório em Power BI relaciona as notas dos clientes ao número de dias de atraso nas entregas da Olist.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Olist · Entregas e avaliações: Diego Alves">
+<meta property="og:description" content="O relatório em Power BI relaciona as notas dos clientes ao número de dias de atraso nas entregas da Olist.">
+<meta property="og:url" content="https://diegoalves.vercel.app/projects/olist-analytics.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Olist · Entregas e avaliações: Diego Alves">
+<meta name="twitter:description" content="O relatório em Power BI relaciona as notas dos clientes ao número de dias de atraso nas entregas da Olist.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/projects/olist-analytics.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/olist-analytics.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/olist-analytics.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/olist-analytics.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var c=localStorage.getItem('lang');if(c!=='pt'&&(c==='en'||!/^pt/i.test(navigator.language||'pt'))&&!/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))location.replace('../en/projects/olist-analytics.html'+location.hash)}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projetos</a>
+    <a href="../books.html">Livros</a>
+    <a href="../index.html#skills">Habilidades</a>
+    <a href="../index.html#contact">Contato</a>
+    <a class="lang" data-lang="en" href="../en/projects/olist-analytics.html" hreflang="en" lang="en" aria-label="Read in English">English</a>
+    <button class="theme" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#data">Todos os projetos</a></p>
+  <h1>Olist · Entregas e avaliações</h1>
+  <p class="lede">Na base da Olist, o prazo de entrega estava registrado à meia-noite. A comparação por horário classificava como atrasados 1.292 pedidos entregues na data prevista. Com a comparação por data, a taxa de atraso passou de 8,1% para 6,8%.</p>
+  
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">4,29 → 1,81</span><span class="label">nota média de pedidos no prazo em comparação aos que chegaram seis dias depois do combinado</span></p>
+    <h2>Resultados</h2>
+    <table class="results"><caption>Dados e testes do projeto</caption>
+    <tbody><tr><td class="value">6,8%</td><td>das entregas ocorreram depois da data prometida</td></tr>
+<tr><td class="value">3,73 → 2,68</td><td>de nota média com um e três dias de atraso</td></tr>
+<tr><td class="value">48</td><td>testes em 15 modelos dbt</td></tr></tbody></table>
+    <h2>Tecnologias</h2>
+    <p class="side-stack">dbt, DuckDB, Power BI, DAX, Streamlit</p>
+    <p class="links"><a href="https://github.com/DiegoTDDD/olist-analytics">Código</a><a href="https://diegotddd-olist-analytics.streamlit.app">Demonstração</a><a href="https://github.com/DiegoTDDD/olist-analytics/raw/main/powerbi/OlistDeliveries.pbix">Arquivo do Power BI (.pbix)</a></p>
+    <a class="ci" href="https://github.com/DiegoTDDD/olist-analytics/actions/workflows/dbt-check.yml"><img src="https://github.com/DiegoTDDD/olist-analytics/actions/workflows/dbt-check.yml/badge.svg" alt="Status do CI" height="20"></a>
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Leitura do projeto"><button type="button" data-view="tech" aria-pressed="true">Parte técnica</button><button type="button" data-view="manager" aria-pressed="false">Decisão</button></div>
+  <figure class="media"><img src="../assets/media/olist-analytics.webp" alt="Relatório do Power BI com a nota média para cada dia de atraso" loading="lazy"></figure>
+  <section class="biz" aria-label="Decisão">
+  <h2>Prioridades de atendimento em entregas atrasadas</h2>
+  <p>A maior diferença nas avaliações aparece nos primeiros seis dias de atraso. A partir daí, a nota média se mantém próxima de 1,7. Essa distribuição indica uma faixa de interesse para testar ações preventivas.</p>
+  <p>A estimativa do efeito de uma intervenção exige comparar pedidos semelhantes com e sem atendimento antecipado.</p>
+  
+</section>
+  <div class="prose">
+    <h2>Critérios de cálculo da nota média</h2>
+    <p>Um pedido pode conter vários itens e receber mais de uma avaliação. A junção direta dessas tabelas dá peso maior aos pedidos com mais registros.</p>
+    <p>O modelo em estrela separa os itens da tabela de pedidos. Uma função de janela seleciona a avaliação mais recente de cada compra para calcular a média por faixa de atraso.</p>
+    <ul><li>O dbt verifica se cada pedido aparece exatamente uma vez depois das junções no DuckDB.</li>
+<li>Uma simulação diária compara as duas tabelas incrementais com uma reconstrução integral. A verificação de atualização acusa cargas com mais de 50 horas.</li>
+<li>O processo gera as três páginas do relatório e as 23 medidas DAX por código. A validação inclui a atualização do arquivo no Power BI Desktop.</li></ul>
+    <h2>Limites</h2>
+<p>Os grupos reúnem pedidos diferentes. Região, vendedor e tipo de produto podem influenciar tanto o prazo quanto a avaliação.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projetos">
+    <a href="olist-cloud-warehouse.html"><span>Anterior</span>Olist no BigQuery</a>
+    <a href="economic-data-platform.html"><span>Próximo</span>Indicadores econômicos do Brasil</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>Os repositórios públicos documentam os experimentos. Os dados do Hospcall e do IEFA vêm dos relatórios finais da UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Código do site</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

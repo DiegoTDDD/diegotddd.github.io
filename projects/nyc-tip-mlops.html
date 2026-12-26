@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Previsão de gorjetas nos táxis de Nova York: Diego Alves</title>
+<meta name="description" content="O ciclo mensal de MLOps compara o modelo em uso com uma versão treinada nos dados mais recentes da frota de táxis.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Previsão de gorjetas nos táxis de Nova York: Diego Alves">
+<meta property="og:description" content="O ciclo mensal de MLOps compara o modelo em uso com uma versão treinada nos dados mais recentes da frota de táxis.">
+<meta property="og:url" content="https://diegoalves.vercel.app/projects/nyc-tip-mlops.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Previsão de gorjetas nos táxis de Nova York: Diego Alves">
+<meta name="twitter:description" content="O ciclo mensal de MLOps compara o modelo em uso com uma versão treinada nos dados mais recentes da frota de táxis.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/projects/nyc-tip-mlops.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/nyc-tip-mlops.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/nyc-tip-mlops.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/nyc-tip-mlops.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var c=localStorage.getItem('lang');if(c!=='pt'&&(c==='en'||!/^pt/i.test(navigator.language||'pt'))&&!/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))location.replace('../en/projects/nyc-tip-mlops.html'+location.hash)}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projetos</a>
+    <a href="../books.html">Livros</a>
+    <a href="../index.html#skills">Habilidades</a>
+    <a href="../index.html#contact">Contato</a>
+    <a class="lang" data-lang="en" href="../en/projects/nyc-tip-mlops.html" hreflang="en" lang="en" aria-label="Read in English">English</a>
+    <button class="theme" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#data">Todos os projetos</a></p>
+  <h1>Previsão de gorjetas nos táxis de Nova York</h1>
+  <p class="lede">A versão 4 do classificador entrou em uso em dezembro de 2026 após avaliação em 500 mil corridas de outubro. A AUC passou de 0,625 para 0,628.</p>
+  
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">+0,003</span><span class="label">de ganho de AUC na troca da versão 3 pela 4 em 20/12/2026</span></p>
+    <h2>Resultados</h2>
+    <table class="results"><caption>Dados e testes do projeto</caption>
+    <tbody><tr><td class="value">0,625 → 0,628</td><td>de AUC nas mesmas 500 mil corridas de outubro</td></tr>
+<tr><td class="value">+0,002 a +0,004</td><td>intervalo de 95% para o ganho de AUC</td></tr>
+<tr><td class="value">50</td><td>testes automatizados no projeto</td></tr></tbody></table>
+    <h2>Tecnologias</h2>
+    <p class="side-stack">MLflow, FastAPI, Evidently, Docker, Streamlit</p>
+    <p class="links"><a href="https://github.com/DiegoTDDD/nyc-tip-mlops">Código</a><a href="https://nyc-tip-mlops.streamlit.app">Demonstração</a></p>
+    <a class="ci" href="https://github.com/DiegoTDDD/nyc-tip-mlops/actions/workflows/ci.yml"><img src="https://github.com/DiegoTDDD/nyc-tip-mlops/actions/workflows/ci.yml/badge.svg" alt="Status do CI" height="20"></a>
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Leitura do projeto"><button type="button" data-view="tech" aria-pressed="true">Parte técnica</button><button type="button" data-view="manager" aria-pressed="false">Decisão</button></div>
+  <figure class="media"><img src="../assets/media/nyc-tip-mlops.webp" alt="Versão ativa do classificador e monitoramento das corridas" loading="lazy"></figure>
+  <section class="biz" aria-label="Decisão">
+  <h2>Interpretação do ganho de desempenho</h2>
+  <p>A regra de promoção escolhe o modelo que ordenou melhor as corridas. Para decidir sobre uma mudança no aplicativo, ainda seria preciso saber quantas previsões mudariam a experiência do passageiro.</p>
+  <p>Uma amostra grande torna visíveis diferenças pequenas. A avaliação não mediu aumento nas gorjetas nem na receita dos motoristas.</p>
+  
+</section>
+  <div class="prose">
+    <h2>Critério estatístico para a troca de versão</h2>
+    <p>O modelo estima se a gorjeta vai passar de 20% da tarifa. A previsão ocorre ao fim da corrida, antes de o passageiro pagar. Usar dados do pagamento daria ao modelo uma informação que ainda não existe naquele instante.</p>
+    <p>O treino da versão 4 usou corridas de setembro de 2026. A substituição automática exige que o intervalo de confiança de 95% da diferença de AUC entre as versões fique inteiramente acima de zero.</p>
+    <ul><li>O fluxo mensal usa os arquivos da TLC e calcula a diferença de AUC por reamostragem pareada.</li>
+<li>O MLflow registra as versões. Um teste compara as variáveis calculadas pela API em FastAPI com as usadas no treino.</li>
+<li>O Evidently acompanha mudanças nos dados. Entre janeiro de 2024 e janeiro de 2025, a parcela de pagamentos de tipo desconhecido passou de 4% para 13%.</li></ul>
+    <h2>Limites</h2>
+<p>A capacidade de distinguir gorjetas altas continua modesta. A comparação cobre um mês e precisa ser refeita a cada nova publicação.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projetos">
+    <a href="supply-chain-risk-intelligence.html"><span>Anterior</span>Pedidos com risco de atraso</a>
+    <a href="nyc-taxi-lakehouse.html"><span>Próximo</span>Táxis de Nova York e a taxa de congestionamento</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>Os repositórios públicos documentam os experimentos. Os dados do Hospcall e do IEFA vêm dos relatórios finais da UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Código do site</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

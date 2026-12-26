@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogiNexus freight planning: Diego Alves</title>
+<meta name="description" content="Brazilian and US freight data support analysis of corridor demand, capacity and truck routes.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="LogiNexus freight planning: Diego Alves">
+<meta property="og:description" content="Brazilian and US freight data support analysis of corridor demand, capacity and truck routes.">
+<meta property="og:url" content="https://diegoalves.vercel.app/en/projects/freight-intelligence.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LogiNexus freight planning: Diego Alves">
+<meta name="twitter:description" content="Brazilian and US freight data support analysis of corridor demand, capacity and truck routes.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/en/projects/freight-intelligence.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/freight-intelligence.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/freight-intelligence.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/freight-intelligence.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../books.html">Books</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#contact">Contact</a>
+    <a class="lang" data-lang="pt" href="../../projects/freight-intelligence.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">Português</a>
+    <button class="theme" type="button" aria-label="Switch light and dark theme" title="Switch light and dark theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#data">All projects</a></p>
+  <h1>LogiNexus freight planning</h1>
+  <p class="lede">For Brazilian air freight, using the previous year’s volume yielded lower error than the tested forecasting models. The rail evaluation covered both weight and distance.</p>
+  
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">97.6M</span><span class="label">rows in the Silver layer of the US freight dataset</span></p>
+    <h2>Results</h2>
+    <table class="results"><caption>Project data and tests</caption>
+    <tbody><tr><td class="value">4.75%</td><td>weighted absolute percentage error (WAPE) for rail tonnage</td></tr>
+<tr><td class="value">1.61%</td><td>WAPE for rail tonne-kilometres over the same years</td></tr>
+<tr><td class="value">510</td><td>coastal shipping links covering 98 verified origins</td></tr></tbody></table>
+    <h2>Tools</h2>
+    <p class="side-stack">Python, Polars, DuckDB, FastAPI, Docker</p>
+    <p class="links"><a href="https://github.com/DiegoTDDD/freight-intelligence">Code</a><a href="https://loginexus-dashboard-preview.onrender.com/">Demo</a></p>
+    <a class="ci" href="https://github.com/DiegoTDDD/freight-intelligence/actions/workflows/ci_pipeline.yml"><img src="https://github.com/DiegoTDDD/freight-intelligence/actions/workflows/ci_pipeline.yml/badge.svg" alt="CI status" height="20"></a>
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Project view"><button type="button" data-view="tech" aria-pressed="true">Technical details</button><button type="button" data-view="manager" aria-pressed="false">Decision</button></div>
+  <figure class="media"><img src="../../assets/media/freight-intelligence.webp" alt="Freight dashboard with volumes by corridor and mode" loading="lazy"></figure>
+  <section class="biz" aria-label="Decision">
+  <h2>Freight capacity planning</h2>
+  <p>For air freight, last year’s volume sets the bar for a more expensive model. For rail, the smaller error in tonne-kilometres helps with network planning, while loading capacity still depends on weight.</p>
+  <p>National error rates can conceal deviations on individual routes. Freight contracts require a corridor-level assessment.</p>
+  
+</section>
+  <div class="prose">
+    <h2>Rail demand forecasting</h2>
+    <p>Tonnage measures freight volume. Tonne-kilometres weight each shipment by distance and allow comparisons of transport demand across corridors.</p>
+    <p>Brazilian series retain their original units. ANTT observations for 2023–2025 were held out of model selection to evaluate rail forecasts.</p>
+    <ul><li>The US FAF5 import processes 2,503,352 raw rows in batches, producing 97,630,728 intermediate records before aggregation.</li>
+<li>Each round expands the training window and uses the previous period’s volume as a baseline.</li>
+<li>The dashboard reads only selected corridors and loads the optimizer on demand. Six concurrent sessions peaked at 249.5 MiB.</li></ul>
+    <h2>Limits</h2>
+<p>Simulated allocations depend on supplied costs and capacities. The demo can take about 30 seconds to wake after an idle period.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projects">
+    <a href="sec-filings-rag.html"><span>Previous</span>Retrieval across SEC filings</a>
+    <a href="realtime-fraud-detection-ml.html"><span>Next</span>Card fraud scoring</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>The public repositories document the experiments. Figures for Hospcall and IEFA come from the teams’ final reports to UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Site source</a>.</p>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

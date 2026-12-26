@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementação de um transformer em PyTorch: Diego Alves</title>
+<meta name="description" content="O projeto inclui tokenização, atenção causal, treinamento em CPU e comparação do desempenho de geração com e sem cache.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Implementação de um transformer em PyTorch: Diego Alves">
+<meta property="og:description" content="O projeto inclui tokenização, atenção causal, treinamento em CPU e comparação do desempenho de geração com e sem cache.">
+<meta property="og:url" content="https://diegoalves.vercel.app/projects/llm-from-scratch.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Implementação de um transformer em PyTorch: Diego Alves">
+<meta name="twitter:description" content="O projeto inclui tokenização, atenção causal, treinamento em CPU e comparação do desempenho de geração com e sem cache.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/projects/llm-from-scratch.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/llm-from-scratch.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/llm-from-scratch.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/llm-from-scratch.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var c=localStorage.getItem('lang');if(c!=='pt'&&(c==='en'||!/^pt/i.test(navigator.language||'pt'))&&!/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))location.replace('../en/projects/llm-from-scratch.html'+location.hash)}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projetos</a>
+    <a href="../books.html">Livros</a>
+    <a href="../index.html#skills">Habilidades</a>
+    <a href="../index.html#contact">Contato</a>
+    <a class="lang" data-lang="en" href="../en/projects/llm-from-scratch.html" hreflang="en" lang="en" aria-label="Read in English">English</a>
+    <button class="theme" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#ai">Todos os projetos</a></p>
+  <h1>Implementação de um transformer em PyTorch</h1>
+  <p class="lede">O modelo usa posições absolutas e uma janela de 256 tokens. A avaliação verifica se o uso de cache preserva a sequência gerada quando o texto ultrapassa esse limite.</p>
+  
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">4,7 a 9,2×</span><span class="label">de aceleração com cache em cinco testes de geração de 224 tokens</span></p>
+    <h2>Resultados</h2>
+    <table class="results"><caption>Dados e testes do projeto</caption>
+    <tbody><tr><td class="value">32,0</td><td>de perplexidade na validação. Um modelo baseado só na frequência de cada token obteve 837.</td></tr>
+<tr><td class="value">13,3 mi</td><td>de caracteres no conjunto de textos, dos quais 11,9 milhões foram para treino</td></tr></tbody></table>
+    <h2>Tecnologias</h2>
+    <p class="side-stack">PyTorch, GitHub Actions</p>
+    <p class="links"><a href="https://github.com/DiegoTDDD/llm-from-scratch">Código</a></p>
+    <a class="ci" href="https://github.com/DiegoTDDD/llm-from-scratch/actions/workflows/tests.yml"><img src="https://github.com/DiegoTDDD/llm-from-scratch/actions/workflows/tests.yml/badge.svg" alt="Status do CI" height="20"></a>
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Leitura do projeto"><button type="button" data-view="tech" aria-pressed="true">Parte técnica</button><button type="button" data-view="manager" aria-pressed="false">Decisão</button></div>
+  <figure class="media"><img src="../assets/media/llm-from-scratch.webp" alt="Evolução da perda no treino e na validação" loading="lazy"></figure>
+  <section class="biz" aria-label="Decisão">
+  <h2>Impacto das otimizações no desempenho</h2>
+  <p>O ganho com o cache aumentou com o comprimento do texto. Durante o treinamento, a operação otimizada de atenção do PyTorch teve desempenho semelhante ao da implementação original.</p>
+  <p>Os testes usam uma CPU e um contexto curto. Uma equipe que trabalhe com GPU ou documentos extensos precisaria repetir a comparação no próprio ambiente.</p>
+  
+</section>
+  <div class="prose">
+    <h2>Atualização do cache de atenção</h2>
+    <p>O cache guarda cálculos dos tokens anteriores. Como o modelo aprendeu posições absolutas, remover o primeiro token e deslocar os demais deixaria esses cálculos associados às posições antigas.</p>
+    <p>Ao atingir o limite, a rotina reconstrói o cache com a metade mais recente da janela. O teste compara a sequência, token a token, com a versão que recalcula a janela a cada passo.</p>
+    <ul><li>Uma implementação de referência permite verificar a segmentação do tokenizador BPE em bytes.</li>
+<li>A comparação entre a atenção causal implementada no projeto e a operação otimizada do PyTorch usa os mesmos pesos.</li>
+<li>O conjunto de treino inclui trechos sobre atividades, riscos e comentários da administração nos formulários 10-K.</li></ul>
+    <h2>Limites</h2>
+<p>A perplexidade mede a previsão do próximo token. O modelo imita a redação dos relatórios e pode inventar fatos sobre as empresas.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projetos">
+    <a href="finetune-and-serve.html"><span>Anterior</span>Extração de dados contábeis com LoRA</a>
+    <a href="sec-filings-rag.html"><span>Próximo</span>Busca em relatórios da SEC com RAG</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>Os repositórios públicos documentam os experimentos. Os dados do Hospcall e do IEFA vêm dos relatórios finais da UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Código do site</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

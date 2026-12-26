@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogiNexus · Planejamento de fretes: Diego Alves</title>
+<meta name="description" content="Integração de séries de transporte do Brasil e dos Estados Unidos para análise de demanda por corredor, capacidade e rotas de caminhão.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="LogiNexus · Planejamento de fretes: Diego Alves">
+<meta property="og:description" content="Integração de séries de transporte do Brasil e dos Estados Unidos para análise de demanda por corredor, capacidade e rotas de caminhão.">
+<meta property="og:url" content="https://diegoalves.vercel.app/projects/freight-intelligence.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LogiNexus · Planejamento de fretes: Diego Alves">
+<meta name="twitter:description" content="Integração de séries de transporte do Brasil e dos Estados Unidos para análise de demanda por corredor, capacidade e rotas de caminhão.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/projects/freight-intelligence.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/freight-intelligence.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/freight-intelligence.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/freight-intelligence.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var c=localStorage.getItem('lang');if(c!=='pt'&&(c==='en'||!/^pt/i.test(navigator.language||'pt'))&&!/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))location.replace('../en/projects/freight-intelligence.html'+location.hash)}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projetos</a>
+    <a href="../books.html">Livros</a>
+    <a href="../index.html#skills">Habilidades</a>
+    <a href="../index.html#contact">Contato</a>
+    <a class="lang" data-lang="en" href="../en/projects/freight-intelligence.html" hreflang="en" lang="en" aria-label="Read in English">English</a>
+    <button class="theme" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#data">Todos os projetos</a></p>
+  <h1>LogiNexus · Planejamento de fretes</h1>
+  <p class="lede">Na carga aérea brasileira, a projeção baseada no volume do ano anterior teve erro menor que os modelos avaliados. Na ferrovia, a avaliação considerou tanto o peso transportado quanto a distância percorrida.</p>
+  
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">97,6 mi</span><span class="label">de linhas na camada Silver do conjunto americano de fretes</span></p>
+    <h2>Resultados</h2>
+    <table class="results"><caption>Dados e testes do projeto</caption>
+    <tbody><tr><td class="value">4,75%</td><td>de erro percentual absoluto ponderado (WAPE) na previsão de toneladas por ferrovia</td></tr>
+<tr><td class="value">1,61%</td><td>de WAPE em toneladas-quilômetro nos mesmos anos</td></tr>
+<tr><td class="value">510</td><td>ligações de cabotagem entre portos, com 98 origens verificadas</td></tr></tbody></table>
+    <h2>Tecnologias</h2>
+    <p class="side-stack">Python, Polars, DuckDB, FastAPI, Docker</p>
+    <p class="links"><a href="https://github.com/DiegoTDDD/freight-intelligence">Código</a><a href="https://loginexus-dashboard-preview.onrender.com/">Demonstração</a></p>
+    <a class="ci" href="https://github.com/DiegoTDDD/freight-intelligence/actions/workflows/ci_pipeline.yml"><img src="https://github.com/DiegoTDDD/freight-intelligence/actions/workflows/ci_pipeline.yml/badge.svg" alt="Status do CI" height="20"></a>
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Leitura do projeto"><button type="button" data-view="tech" aria-pressed="true">Parte técnica</button><button type="button" data-view="manager" aria-pressed="false">Decisão</button></div>
+  <figure class="media"><img src="../assets/media/freight-intelligence.webp" alt="Painel de fretes com volumes por corredor e modal" loading="lazy"></figure>
+  <section class="biz" aria-label="Decisão">
+  <h2>Dimensionamento da capacidade de transporte</h2>
+  <p>Para o transporte aéreo, o volume anterior é a referência a superar antes de justificar um modelo mais caro. Na ferrovia, o erro menor em toneladas-quilômetro ajuda a planejar o esforço da rede, enquanto o peso ainda importa para dimensionar o carregamento.</p>
+  <p>O erro agregado por país pode ocultar desvios em rotas individuais. A contratação de transporte exige uma avaliação específica do corredor de interesse.</p>
+  
+</section>
+  <div class="prose">
+    <h2>Previsão de demanda ferroviária</h2>
+    <p>A série em toneladas mede o volume de carga. A série em toneladas-quilômetro pondera o peso de cada remessa pela extensão do trajeto e permite comparar a demanda de transporte entre corredores.</p>
+    <p>As séries brasileiras mantêm as unidades de cada fonte. Os dados da ANTT de 2023 a 2025 ficaram fora da seleção dos modelos e serviram para avaliar as previsões ferroviárias.</p>
+    <ul><li>No conjunto americano FAF5, o processamento em lotes transforma 2.503.352 linhas brutas em 97.630.728 registros intermediários antes das agregações.</li>
+<li>A janela de treino cresce a cada rodada. O volume do período anterior serve de referência para o cálculo do erro.</li>
+<li>O painel restringe a leitura aos corredores selecionados e carrega o otimizador apenas quando necessário. No teste com seis sessões simultâneas, o consumo máximo foi de 249,5 MiB.</li></ul>
+    <h2>Limites</h2>
+<p>As alocações simuladas dependem dos custos e capacidades informados. A demonstração pode levar cerca de 30 segundos para abrir após um período sem uso.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projetos">
+    <a href="sec-filings-rag.html"><span>Anterior</span>Busca em relatórios da SEC com RAG</a>
+    <a href="realtime-fraud-detection-ml.html"><span>Próximo</span>Risco de fraude em pagamentos</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>Os repositórios públicos documentam os experimentos. Os dados do Hospcall e do IEFA vêm dos relatórios finais da UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Código do site</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

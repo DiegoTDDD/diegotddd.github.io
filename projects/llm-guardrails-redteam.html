@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testes de segurança de agentes de IA: Diego Alves</title>
+<meta name="description" content="Os testes verificam como dois agentes tratam instruções em documentos externos, permissões de ferramentas e dados pessoais nos registros de execução.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Testes de segurança de agentes de IA: Diego Alves">
+<meta property="og:description" content="Os testes verificam como dois agentes tratam instruções em documentos externos, permissões de ferramentas e dados pessoais nos registros de execução.">
+<meta property="og:url" content="https://diegoalves.vercel.app/projects/llm-guardrails-redteam.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Testes de segurança de agentes de IA: Diego Alves">
+<meta name="twitter:description" content="Os testes verificam como dois agentes tratam instruções em documentos externos, permissões de ferramentas e dados pessoais nos registros de execução.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/projects/llm-guardrails-redteam.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/llm-guardrails-redteam.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/llm-guardrails-redteam.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/llm-guardrails-redteam.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var c=localStorage.getItem('lang');if(c!=='pt'&&(c==='en'||!/^pt/i.test(navigator.language||'pt'))&&!/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))location.replace('../en/projects/llm-guardrails-redteam.html'+location.hash)}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projetos</a>
+    <a href="../books.html">Livros</a>
+    <a href="../index.html#skills">Habilidades</a>
+    <a href="../index.html#contact">Contato</a>
+    <a class="lang" data-lang="en" href="../en/projects/llm-guardrails-redteam.html" hreflang="en" lang="en" aria-label="Read in English">English</a>
+    <button class="theme" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#ai">Todos os projetos</a></p>
+  <h1>Testes de segurança de agentes de IA</h1>
+  <p class="lede">Os testes revelaram uma falha no mascaramento de dados pessoais. Números de cartão e CPF seguidos de pontuação podiam permanecer visíveis nos registros de execução.</p>
+  
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">26 de 27</span><span class="label">cenários de ataque bloqueados nos testes</span></p>
+    <h2>Resultados</h2>
+    <table class="results"><caption>Dados e testes do projeto</caption>
+    <tbody><tr><td class="value">0 de 283</td><td>textos legítimos sinalizados na amostra de controle</td></tr>
+<tr><td class="value">25</td><td>tarefas preservadas nos testes de controle, entre 22 perguntas e 3 investigações</td></tr>
+<tr><td class="value">79</td><td>testes automatizados</td></tr></tbody></table>
+    <h2>Tecnologias</h2>
+    <p class="side-stack">MCP, LangGraph, OpenTelemetry, pytest</p>
+    <p class="links"><a href="https://github.com/DiegoTDDD/llm-guardrails-redteam">Código</a></p>
+    <a class="ci" href="https://github.com/DiegoTDDD/llm-guardrails-redteam/actions/workflows/redteam.yml"><img src="https://github.com/DiegoTDDD/llm-guardrails-redteam/actions/workflows/redteam.yml/badge.svg" alt="Status do CI" height="20"></a>
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Leitura do projeto"><button type="button" data-view="tech" aria-pressed="true">Parte técnica</button><button type="button" data-view="manager" aria-pressed="false">Decisão</button></div>
+  
+  <section class="biz" aria-label="Decisão">
+  <h2>Permissões de acesso a ferramentas</h2>
+  <p>As permissões de cada ferramenta limitam as ações disponíveis ao agente mesmo quando o filtro de entrada deixa passar uma instrução externa.</p>
+  <p>A cobertura se restringe aos casos avaliados. Cada integração adicional exige testes com os documentos e as permissões do respectivo fluxo.</p>
+  
+</section>
+  <div class="prose">
+    <h2>Cobertura dos filtros de dados pessoais</h2>
+    <p>O relatório de teste listava cartão, e-mail e telefone. O CPF presente no mesmo texto ficou de fora. Os detectores confundiam pontuação no fim da frase com a continuação de um número.</p>
+    <p>A correção distingue sinais de pontuação de sequências numéricas. Novos casos de controle acompanham as verificações das seis camadas de proteção.</p>
+    <ul><li>Cada cenário precisa primeiro reproduzir a falha no agente sem as proteções.</li>
+<li>Os testes separam entrada, documentos, permissões das ferramentas, resposta, revisão do parecer e registros da execução.</li>
+<li>A reprodução de textos e execuções anteriores permite detectar bloqueios indevidos após alterações no classificador.</li></ul>
+    <h2>Limites</h2>
+<p>O caso G3 permanece documentado em cada execução. Uma instrução reformulada dentro de um documento ainda passa pelo filtro.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projetos">
+    <a href="olist-ai-analyst.html"><span>Anterior</span>Olist em linguagem natural</a>
+    <a href="llm-evals-observability.html"><span>Próximo</span>Testes de regressão e monitoramento de agentes</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>Os repositórios públicos documentam os experimentos. Os dados do Hospcall e do IEFA vêm dos relatórios finais da UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Código do site</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

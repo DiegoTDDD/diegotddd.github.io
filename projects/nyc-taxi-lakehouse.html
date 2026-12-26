@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Táxis de Nova York e a taxa de congestionamento: Diego Alves</title>
+<meta name="description" content="A análise compara dois invernos em Manhattan para estimar a variação sazonal da demanda por táxis após a introdução da taxa.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Táxis de Nova York e a taxa de congestionamento: Diego Alves">
+<meta property="og:description" content="A análise compara dois invernos em Manhattan para estimar a variação sazonal da demanda por táxis após a introdução da taxa.">
+<meta property="og:url" content="https://diegoalves.vercel.app/projects/nyc-taxi-lakehouse.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Táxis de Nova York e a taxa de congestionamento: Diego Alves">
+<meta name="twitter:description" content="A análise compara dois invernos em Manhattan para estimar a variação sazonal da demanda por táxis após a introdução da taxa.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/projects/nyc-taxi-lakehouse.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/nyc-taxi-lakehouse.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/nyc-taxi-lakehouse.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/nyc-taxi-lakehouse.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var c=localStorage.getItem('lang');if(c!=='pt'&&(c==='en'||!/^pt/i.test(navigator.language||'pt'))&&!/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))location.replace('../en/projects/nyc-taxi-lakehouse.html'+location.hash)}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projetos</a>
+    <a href="../books.html">Livros</a>
+    <a href="../index.html#skills">Habilidades</a>
+    <a href="../index.html#contact">Contato</a>
+    <a class="lang" data-lang="en" href="../en/projects/nyc-taxi-lakehouse.html" hreflang="en" lang="en" aria-label="Read in English">English</a>
+    <button class="theme" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#data">Todos os projetos</a></p>
+  <h1>Táxis de Nova York e a taxa de congestionamento</h1>
+  <p class="lede">O total de corridas em Manhattan caiu 10,7% após a entrada da taxa. Os períodos tinham durações diferentes e janeiro já costumava registrar menos viagens.</p>
+  
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">−0,36 p.p.</span><span class="label">de diferença entre as variações de corridas por dia nos dois invernos</span></p>
+    <h2>Resultados</h2>
+    <table class="results"><caption>Dados e testes do projeto</caption>
+    <tbody><tr><td class="value">−3,60 p.p.</td><td>de diferença na variação do tempo médio de viagem</td></tr>
+<tr><td class="value">−0,02 p.p.</td><td>de diferença na variação da distância média</td></tr>
+<tr><td class="value">42,1 mi</td><td>de registros brutos de táxis amarelos em doze meses</td></tr></tbody></table>
+    <h2>Tecnologias</h2>
+    <p class="side-stack">Delta Lake, DuckDB, Dagster, Streamlit</p>
+    <p class="links"><a href="https://github.com/DiegoTDDD/nyc-taxi-lakehouse">Código</a><a href="https://nyc-taxi-lakehouse.streamlit.app">Demonstração</a></p>
+    <a class="ci" href="https://github.com/DiegoTDDD/nyc-taxi-lakehouse/actions/workflows/tests.yml"><img src="https://github.com/DiegoTDDD/nyc-taxi-lakehouse/actions/workflows/tests.yml/badge.svg" alt="Status do CI" height="20"></a>
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Leitura do projeto"><button type="button" data-view="tech" aria-pressed="true">Parte técnica</button><button type="button" data-view="manager" aria-pressed="false">Decisão</button></div>
+  <figure class="media"><img src="../assets/media/nyc-taxi-lakehouse.webp" alt="Variação das viagens nos invernos com e sem a taxa de congestionamento" loading="lazy"></figure>
+  <section class="biz" aria-label="Decisão">
+  <h2>Variação na duração das viagens</h2>
+  <p>O tempo médio de viagem caiu 15,2% no inverno da taxa e 11,6% no anterior. A distância variou quase da mesma forma nos dois períodos, resultado compatível com aumento da velocidade média.</p>
+  <p>Para avaliar a política em toda a cidade, seria preciso acompanhar outros meios de transporte. Esta análise descreve as viagens de táxi amarelo.</p>
+  
+</section>
+  <div class="prose">
+    <h2>O inverno anterior como referência</h2>
+    <p>A comparação entre outubro–dezembro e janeiro–março mostra uma queda de 8,75% nas corridas diárias em 2024–25. Um ano antes, sem a taxa, a queda havia sido de 8,39%.</p>
+    <p>O lakehouse em Delta Lake usa partições mensais no Dagster e transformações em DuckDB. A mesma comparação sazonal abrange duração, distância e tarifa média.</p>
+    <ul><li>O tratamento dos arquivos acomoda a mudança de esquema de 2025 e separa viagens com duração impossível ou tarifa inválida.</li>
+<li>Onze verificações acompanham as etapas. No teste, uma tarifa negativa interrompe a execução antes da tabela final.</li>
+<li>O teste de consistência compara as tabelas mensais com o resultado do processamento conjunto dos doze meses.</li></ul>
+    <h2>Limites</h2>
+<p>A comparação pressupõe um padrão sazonal semelhante nos dois anos. Clima, preços de outros serviços e mudanças na economia também podem ter afetado as viagens.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projetos">
+    <a href="nyc-tip-mlops.html"><span>Anterior</span>Previsão de gorjetas nos táxis de Nova York</a>
+    <a href="olist-cloud-warehouse.html"><span>Próximo</span>Olist no BigQuery</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>Os repositórios públicos documentam os experimentos. Os dados do Hospcall e do IEFA vêm dos relatórios finais da UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Código do site</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedidos com risco de atraso: Diego Alves</title>
+<meta name="description" content="O modelo classifica pedidos por risco de atraso e orienta uma simulação de alocação de frete com capacidade limitada.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Pedidos com risco de atraso: Diego Alves">
+<meta property="og:description" content="O modelo classifica pedidos por risco de atraso e orienta uma simulação de alocação de frete com capacidade limitada.">
+<meta property="og:url" content="https://diegoalves.vercel.app/projects/supply-chain-risk-intelligence.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pedidos com risco de atraso: Diego Alves">
+<meta name="twitter:description" content="O modelo classifica pedidos por risco de atraso e orienta uma simulação de alocação de frete com capacidade limitada.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/projects/supply-chain-risk-intelligence.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/supply-chain-risk-intelligence.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/supply-chain-risk-intelligence.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/supply-chain-risk-intelligence.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var c=localStorage.getItem('lang');if(c!=='pt'&&(c==='en'||!/^pt/i.test(navigator.language||'pt'))&&!/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))location.replace('../en/projects/supply-chain-risk-intelligence.html'+location.hash)}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projetos</a>
+    <a href="../books.html">Livros</a>
+    <a href="../index.html#skills">Habilidades</a>
+    <a href="../index.html#contact">Contato</a>
+    <a class="lang" data-lang="en" href="../en/projects/supply-chain-risk-intelligence.html" hreflang="en" lang="en" aria-label="Read in English">English</a>
+    <button class="theme" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#data">Todos os projetos</a></p>
+  <h1>Pedidos com risco de atraso</h1>
+  <p class="lede">A avaliação considera a capacidade de uma equipe que consegue revisar 10% dos pedidos. A taxa de atraso nesse grupo mede a concentração de risco no início da fila.</p>
+  
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">94,4%</span><span class="label">de entregas fora do prazo entre os 10% de pedidos com maior risco previsto</span></p>
+    <h2>Resultados</h2>
+    <table class="results"><caption>Dados e testes do projeto</caption>
+    <tbody><tr><td class="value">1,99 dia</td><td>de atraso adicional em relação ao prazo na Second Class, em média, frente à Standard Class</td></tr>
+<tr><td class="value">5,9%</td><td>de erro percentual absoluto médio na previsão da demanda, contra 8,9% ao repetir a semana anterior</td></tr>
+<tr><td class="value">0,85%</td><td>de redução no custo esperado da alocação simulada</td></tr></tbody></table>
+    <h2>Tecnologias</h2>
+    <p class="side-stack">statsmodels, lifelines, Prophet, XGBoost, SHAP, PuLP</p>
+    <p class="links"><a href="https://github.com/DiegoTDDD/supply-chain-risk-intelligence">Código</a><a href="https://diego-supply-chain-risk.streamlit.app">Demonstração</a></p>
+    <a class="ci" href="https://github.com/DiegoTDDD/supply-chain-risk-intelligence/actions/workflows/tests.yml"><img src="https://github.com/DiegoTDDD/supply-chain-risk-intelligence/actions/workflows/tests.yml/badge.svg" alt="Status do CI" height="20"></a>
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Leitura do projeto"><button type="button" data-view="tech" aria-pressed="true">Parte técnica</button><button type="button" data-view="manager" aria-pressed="false">Decisão</button></div>
+  <figure class="media"><img src="../assets/media/supply-chain-risk-intelligence.webp" alt="Erro de previsão da demanda comparado ao da semana anterior como referência" loading="lazy"></figure>
+  <section class="biz" aria-label="Decisão">
+  <h2>Custo da intervenção nos pedidos prioritários</h2>
+  <p>O saldo mensal desconta o custo de revisar todos os pedidos selecionados do valor estimado dos atrasos evitados. A eficácia da intervenção é uma premissa da simulação.</p>
+  <p>Um piloto com grupos comparáveis ajudaria a medir a eficácia da intervenção. A taxa de atraso observada sozinha não fornece essa resposta.</p>
+  <form class="calc" data-calc="{&quot;kind&quot;: &quot;supply&quot;, &quot;lang&quot;: &quot;pt&quot;, &quot;data&quot;: {&quot;top&quot;: 0.944, &quot;base&quot;: 0.548, &quot;share&quot;: 0.1}, &quot;text&quot;: {}}" onsubmit="return false">
+  <h3>Simule a revisão de 10% dos pedidos</h3>
+  <div class="calc-in"><label><span>Pedidos por mês</span><input type="number" name="orders" value="10000" min="0" step="500" inputmode="decimal"></label><label><span>Custo de um atraso (R$)</span><input type="number" name="late_cost" value="40" min="0" step="5" inputmode="decimal"></label><label><span>Custo de intervenção por pedido (R$)</span><input type="number" name="act_cost" value="5" min="0" step="1" inputmode="decimal"></label><label><span>Atrasos evitados quando a equipe age (%)</span><input type="number" name="fix" value="30" min="0" step="5" max="100" inputmode="decimal"></label></div>
+  <div aria-live="polite"><dl class="calc-out"><div><dt>Pedidos que atrasariam na seleção por risco</dt><dd><output data-out="model">–</output></dd></div><div><dt>Pedidos que atrasariam na seleção aleatória</dt><dd><output data-out="random">–</output></dd></div><div><dt>Saldo com o modelo por mês (R$)</dt><dd><output data-out="net">–</output></dd></div><div><dt>Saldo mensal na seleção aleatória (R$)</dt><dd><output data-out="net_random">–</output></dd></div></dl></div>
+  <p class="calc-note">No teste, 94,4% dos pedidos de maior risco atrasaram. Na seleção aleatória, a referência é a taxa geral de 54,8%. O saldo desconta o custo de intervir em todos os pedidos selecionados.</p>
+</form>
+</section>
+  <div class="prose">
+    <h2>Comparação entre modalidades de frete</h2>
+    <p>Os prazos da base DataCo variam por modalidade. A diferença entre o tempo de transporte e o prazo prometido permite comparar o atraso em pedidos semelhantes.</p>
+    <p>O estudo de 180.519 pedidos combina pareamento por escore de propensão e análise de sobrevivência. As previsões de demanda e as estimativas de risco alimentam a simulação de alocação da carga.</p>
+    <ul><li>A comparação entre Second Class e Standard Class reuniu 35.216 pares com características observadas semelhantes.</li>
+<li>A avaliação do XGBoost usa pedidos posteriores ao período de treino. Os valores SHAP indicam a contribuição de cada variável para a classificação.</li>
+<li>A avaliação da alocação inclui 4.000 pedidos de teste e 10.000 simulações de Monte Carlo.</li></ul>
+    <h2>Limites</h2>
+<p>O frete e a multa por atraso são premissas. O modelo aprendeu associações históricas e não observou o que teria ocorrido com o mesmo pedido em outra modalidade.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projetos">
+    <a href="realtime-fraud-streaming.html"><span>Anterior</span>Transações em fluxo contínuo</a>
+    <a href="nyc-tip-mlops.html"><span>Próximo</span>Previsão de gorjetas nos táxis de Nova York</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>Os repositórios públicos documentam os experimentos. Os dados do Hospcall e do IEFA vêm dos relatórios finais da UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Código do site</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

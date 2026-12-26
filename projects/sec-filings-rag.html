@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Busca em relatórios da SEC com RAG: Diego Alves</title>
+<meta name="description" content="Seis estratégias de busca em relatórios da Apple, da NVIDIA e do JPMorgan foram avaliadas pela posição dos trechos relevantes nos resultados.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Busca em relatórios da SEC com RAG: Diego Alves">
+<meta property="og:description" content="Seis estratégias de busca em relatórios da Apple, da NVIDIA e do JPMorgan foram avaliadas pela posição dos trechos relevantes nos resultados.">
+<meta property="og:url" content="https://diegoalves.vercel.app/projects/sec-filings-rag.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Busca em relatórios da SEC com RAG: Diego Alves">
+<meta name="twitter:description" content="Seis estratégias de busca em relatórios da Apple, da NVIDIA e do JPMorgan foram avaliadas pela posição dos trechos relevantes nos resultados.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/projects/sec-filings-rag.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/sec-filings-rag.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/sec-filings-rag.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/sec-filings-rag.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var c=localStorage.getItem('lang');if(c!=='pt'&&(c==='en'||!/^pt/i.test(navigator.language||'pt'))&&!/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))location.replace('../en/projects/sec-filings-rag.html'+location.hash)}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projetos</a>
+    <a href="../books.html">Livros</a>
+    <a href="../index.html#skills">Habilidades</a>
+    <a href="../index.html#contact">Contato</a>
+    <a class="lang" data-lang="en" href="../en/projects/sec-filings-rag.html" hreflang="en" lang="en" aria-label="Read in English">English</a>
+    <button class="theme" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#ai">Todos os projetos</a></p>
+  <h1>Busca em relatórios da SEC com RAG</h1>
+  <p class="lede">A busca por palavras-chave com reordenação obteve o maior índice de acerto entre as seis estratégias. A presença de termos do documento original nas perguntas favorece esse método.</p>
+  
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">78%</span><span class="label">das perguntas com o trecho de origem entre os cinco primeiros resultados, contra 42% na busca só por vetores</span></p>
+    <h2>Resultados</h2>
+    <table class="results"><caption>Dados e testes do projeto</caption>
+    <tbody><tr><td class="value">88%</td><td>de acerto entre os cinco primeiros com BM25 e reordenação</td></tr>
+<tr><td class="value">0,97</td><td>de recall entre os 20 candidatos da busca híbrida, contra 0,73 da vetorial</td></tr></tbody></table>
+    <h2>Tecnologias</h2>
+    <p class="side-stack">Qdrant, Ollama, sentence-transformers, FastAPI, RAGAS</p>
+    <p class="links"><a href="https://github.com/DiegoTDDD/sec-filings-rag">Código</a><a href="https://sec-filings-rag-demo.streamlit.app">Demonstração</a></p>
+    <a class="ci" href="https://github.com/DiegoTDDD/sec-filings-rag/actions/workflows/tests.yml"><img src="https://github.com/DiegoTDDD/sec-filings-rag/actions/workflows/tests.yml/badge.svg" alt="Status do CI" height="20"></a>
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Leitura do projeto"><button type="button" data-view="tech" aria-pressed="true">Parte técnica</button><button type="button" data-view="manager" aria-pressed="false">Decisão</button></div>
+  <figure class="media"><img src="../assets/media/sec-filings-rag.webp" alt="Resposta sobre a Apple com trechos dos documentos usados" loading="lazy"></figure>
+  <section class="biz" aria-label="Decisão">
+  <h2>Escolha do método de busca</h2>
+  <p>O resultado favorece a busca por palavras-chave quando os analistas conhecem a terminologia da empresa. Para avaliar consultas por assunto, a amostra precisa incluir perguntas escritas sem acesso prévio aos documentos.</p>
+  <p>Localizar o parágrafo é uma etapa. A interpretação de datas, unidades e valores na resposta exige outra verificação.</p>
+  
+</section>
+  <div class="prose">
+    <h2>Composição da amostra de avaliação</h2>
+    <p>As 60 perguntas geradas a partir de passagens conhecidas dos formulários 10-K e 10-Q permitem medir a frequência com que o trecho original aparece entre os primeiros resultados.</p>
+    <p>A implementação combina BM25 e busca vetorial, reordena os candidatos e envia os trechos selecionados ao modelo local via Ollama.</p>
+    <ul><li>As seis perguntas escritas à mão completam a avaliação mensal. Só as 60 com origem conhecida entram na comparação de busca.</li>
+<li>Comparadas pergunta a pergunta, as versões híbrida e vetorial com reordenação obtiveram 0,78 e 0,65 em hit@5. O intervalo de 95% para a diferença foi de 0,03 a 0,23.</li></ul>
+    <h2>Limites</h2>
+<p>O conjunto ainda não testa paráfrases de forma independente. A demonstração reproduz respostas gravadas durante as execuções.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projetos">
+    <a href="llm-from-scratch.html"><span>Anterior</span>Implementação de um transformer em PyTorch</a>
+    <a href="freight-intelligence.html"><span>Próximo</span>LogiNexus · Planejamento de fretes</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>Os repositórios públicos documentam os experimentos. Os dados do Hospcall e do IEFA vêm dos relatórios finais da UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Código do site</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

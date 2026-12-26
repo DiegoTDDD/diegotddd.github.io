@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospcall at AGERIP: Diego Alves</title>
+<meta name="description" content="A call system for a long-term care home with bedside tablets and hallway displays.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Hospcall at AGERIP: Diego Alves">
+<meta property="og:description" content="A call system for a long-term care home with bedside tablets and hallway displays.">
+<meta property="og:url" content="https://diegoalves.vercel.app/en/projects/hospcall.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hospcall at AGERIP: Diego Alves">
+<meta name="twitter:description" content="A call system for a long-term care home with bedside tablets and hallway displays.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/en/projects/hospcall.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/hospcall.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/hospcall.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/hospcall.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../books.html">Books</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#contact">Contact</a>
+    <a class="lang" data-lang="pt" href="../../projects/hospcall.html" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">Português</a>
+    <button class="theme" type="button" aria-label="Switch light and dark theme" title="Switch light and dark theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#team">All projects</a></p>
+  <h1>Hospcall at AGERIP</h1>
+  <p class="lede">Hospcall records each call, the responding caregiver and nursing interventions. The history remains available across shifts.</p>
+  <p class="my-part"><strong>My contribution</strong><br> I took part in requirements meetings, PostgreSQL design, API development and React interfaces. I also worked on real-time updates and followed deployment and the pilot with the team.</p>
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">56</span><span class="label">calls logged across three rooms from October 2025 to March 2026</span></p>
+    <h2>Results</h2>
+    <table class="results"><caption>Source – final UNIVESP report</caption>
+    <tbody><tr><td class="value">41</td><td>calls marked complete during the pilot</td></tr>
+<tr><td class="value">60</td><td>caregivers registered in the system</td></tr>
+<tr><td class="value">≤ 39 ms</td><td>median reconnection time in tests, with a maximum of 67 ms</td></tr>
+<tr><td class="value">11</td><td>requirements identified during the May 2026 review</td></tr></tbody></table>
+    <h2>Tools</h2>
+    <p class="side-stack">React, Node.js / Bun, Express, PostgreSQL, Redis, WebSocket, Prisma</p>
+    <p class="links"><span class="no-code">Private team repository</span></p>
+    
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Project view"><button type="button" data-view="tech" aria-pressed="true">Technical details</button><button type="button" data-view="manager" aria-pressed="false">Decision</button></div>
+  <figure class="media"><img src="../../assets/media/hospcall.webp" alt="Hallway display showing six room slots and one open call" loading="lazy"></figure>
+  <section class="biz" aria-label="Decision">
+  <h2>Continuity of care across shifts</h2>
+  <p>Supervisors can review the call, the person who took it and administrative changes. That matters when a caregiver covers for a colleague.</p>
+  <p>Call closure can occur after care begins. Measuring wait times would require recording the caregiver’s arrival in the room.</p>
+  
+</section>
+  <div class="prose">
+    <h2>Caregiver identification and audit records</h2>
+    <p>At the long-term care home in São José do Rio Preto, the roster showed who was scheduled. Paper notes didn’t always establish who actually answered a resident’s call.</p>
+    <p>Seven UNIVESP students developed the system. Caregivers identify themselves by PIN, and an audit table keeps administrative changes separate from the original call.</p>
+    <ul><li>Nursing staff can adjust room assignments on the displays to match the layout of the halls.</li>
+<li>Reconnection tests simulate network outages and verify that screens resume receiving events automatically.</li></ul>
+    <h2>Limits</h2>
+<p>The first-response field was empty for all 56 calls. The millisecond figures describe network recovery. The pilot records cannot establish how long residents waited.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projects">
+    <a href="economic-data-platform.html"><span>Previous</span>Brazilian economic indicators</a>
+    <a href="iefa-sales-stock.html"><span>Next</span>IEFA charity shop sales and inventory</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>The public repositories document the experiments. Figures for Hospcall and IEFA come from the teams’ final reports to UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Site source</a>.</p>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

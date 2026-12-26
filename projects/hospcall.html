@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospcall · Chamados na AGERIP: Diego Alves</title>
+<meta name="description" content="Sistema de chamados para uma instituição de longa permanência, com tablets nos quartos e painéis de acompanhamento nos corredores.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Hospcall · Chamados na AGERIP: Diego Alves">
+<meta property="og:description" content="Sistema de chamados para uma instituição de longa permanência, com tablets nos quartos e painéis de acompanhamento nos corredores.">
+<meta property="og:url" content="https://diegoalves.vercel.app/projects/hospcall.html">
+<meta property="og:image" content="https://diegoalves.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hospcall · Chamados na AGERIP: Diego Alves">
+<meta name="twitter:description" content="Sistema de chamados para uma instituição de longa permanência, com tablets nos quartos e painéis de acompanhamento nos corredores.">
+<meta name="twitter:image" content="https://diegoalves.vercel.app/assets/og.png">
+<link rel="canonical" href="https://diegoalves.vercel.app/projects/hospcall.html">
+<link rel="alternate" hreflang="pt-BR" href="https://diegoalves.vercel.app/projects/hospcall.html">
+<link rel="alternate" hreflang="en" href="https://diegoalves.vercel.app/en/projects/hospcall.html">
+<link rel="alternate" hreflang="x-default" href="https://diegoalves.vercel.app/projects/hospcall.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var c=localStorage.getItem('lang');if(c!=='pt'&&(c==='en'||!/^pt/i.test(navigator.language||'pt'))&&!/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))location.replace('../en/projects/hospcall.html'+location.hash)}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top">
+  <a class="wordmark" href="../index.html">Diego Alves</a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">Projetos</a>
+    <a href="../books.html">Livros</a>
+    <a href="../index.html#skills">Habilidades</a>
+    <a href="../index.html#contact">Contato</a>
+    <a class="lang" data-lang="en" href="../en/projects/hospcall.html" hreflang="en" lang="en" aria-label="Read in English">English</a>
+    <button class="theme" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<article class="case" data-view="tech">
+  <p class="back"><a href="../index.html#team">Todos os projetos</a></p>
+  <h1>Hospcall · Chamados na AGERIP</h1>
+  <p class="lede">O Hospcall registra a abertura do chamado, a identificação do cuidador responsável e as intervenções da enfermagem. O histórico permanece disponível na troca de plantão.</p>
+  <p class="my-part"><strong>Minha contribuição</strong><br> Participei das reuniões com a AGERIP, da modelagem no PostgreSQL, da API e das telas em React. Trabalhei também no canal de atualização em tempo real e acompanhei a implantação e o piloto com a equipe.</p>
+  <div class="case-grid">
+  <aside class="case-side">
+    <p class="measure measure-lg"><span class="value">56</span><span class="label">chamados registrados em três quartos entre outubro de 2025 e março de 2026</span></p>
+    <h2>Resultados</h2>
+    <table class="results"><caption>Fonte – relatório final da UNIVESP</caption>
+    <tbody><tr><td class="value">41</td><td>chamados concluídos durante o piloto</td></tr>
+<tr><td class="value">60</td><td>cuidadores cadastrados no sistema</td></tr>
+<tr><td class="value">≤ 39 ms</td><td>de mediana de reconexão nos testes, com máximo de 67 ms</td></tr>
+<tr><td class="value">11</td><td>requisitos levantados na validação de maio de 2026</td></tr></tbody></table>
+    <h2>Tecnologias</h2>
+    <p class="side-stack">React, Node.js / Bun, Express, PostgreSQL, Redis, WebSocket, Prisma</p>
+    <p class="links"><span class="no-code">Código privado da equipe</span></p>
+    
+  </aside>
+  <div class="case-main">
+  <div class="view" role="group" aria-label="Leitura do projeto"><button type="button" data-view="tech" aria-pressed="true">Parte técnica</button><button type="button" data-view="manager" aria-pressed="false">Decisão</button></div>
+  <figure class="media"><img src="../assets/media/hospcall.webp" alt="Tela do corredor com seis quartos na grade e um chamado aberto" loading="lazy"></figure>
+  <section class="biz" aria-label="Decisão">
+  <h2>Continuidade do atendimento entre plantões</h2>
+  <p>A equipe pode consultar o chamado, a identificação de quem o assumiu e as intervenções da administração. Isso ajuda a esclarecer o atendimento quando a pessoa que respondeu estava cobrindo um colega.</p>
+  <p>O encerramento do chamado pode ocorrer depois do início do atendimento. Para medir a espera, seria necessário registrar a chegada do cuidador ao quarto.</p>
+  
+</section>
+  <div class="prose">
+    <h2>Identificação dos responsáveis e auditoria</h2>
+    <p>Na instituição de longa permanência em São José do Rio Preto, a escala indicava quem deveria estar no plantão. Os registros em papel nem sempre permitiam saber quem de fato atendeu um morador.</p>
+    <p>O sistema desenvolvido por sete alunos da UNIVESP permite que o cuidador se identifique por PIN. Uma tabela de auditoria preserva as intervenções administrativas separadamente do registro original.</p>
+    <ul><li>A enfermagem pode ajustar a distribuição dos quartos nas telas para refletir a organização dos corredores.</li>
+<li>Os testes de reconexão simulam quedas de rede e verificam se as telas voltam a receber eventos automaticamente.</li></ul>
+    <h2>Limites</h2>
+<p>O campo de tempo até a primeira resposta ficou vazio nos 56 chamados. Os milissegundos medem a recuperação da conexão. Não há como calcular quanto o morador esperou.</p>
+  </div>
+  </div>
+  </div>
+  <nav class="pager" aria-label="Projetos">
+    <a href="economic-data-platform.html"><span>Anterior</span>Indicadores econômicos do Brasil</a>
+    <a href="iefa-sales-stock.html"><span>Próximo</span>IEFA · Caixa e estoque da loja beneficente</a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p>Os repositórios públicos documentam os experimentos. Os dados do Hospcall e do IEFA vêm dos relatórios finais da UNIVESP. <a href="https://github.com/DiegoTDDD/diegotddd.github.io">Código do site</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
