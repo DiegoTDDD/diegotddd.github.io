@@ -1,6 +1,6 @@
 """The five books Diego wrote.
 Three are in English (the Data-Driven Decisions trilogy) and two in Portuguese; the language
-of each book is shown wherever the book appears. Code snippets are copied from the books."""
+of each book is shown wherever the book appears. SQL and DAX excerpts follow the PDFs. The Python snippet illustrates the test."""
 
 from typing import Any
 
@@ -8,95 +8,120 @@ from typing import Any
 # thesis per site language, chapters (in the book's own language) and a short line from it.
 BOOKS: list[dict[str, Any]] = [
     {
-        "slug": "sql", "lang": "en", "pages": 101, "series": 1,
-        "title": "SQL for Decisions", "subtitle": "Data-Driven Decisions, Book One",
+        "slug": "sql",
+        "lang": "en",
+        "pages": 101,
+        "series": 1,
+        "title": "SQL for Decisions",
+        "subtitle": "Data-Driven Decisions, Book One",
         "thesis": {
-            "pt": "Como transformar uma decisão real numa pergunta que o banco de dados consegue responder, e a "
-            "resposta em algo que uma pessoa pode defender numa reunião. A sintaxe é comum; o livro ensina o hábito "
-            "em volta dela: contar com honestidade, desconfiar da fonte e montar a consulta a serviço da decisão.",
-            "en": "How to turn a real decision into a question a database can answer, and the answer into something "
-            "a person can defend in a meeting. The syntax is ordinary; the book teaches the habit around it: counting "
-            "honestly, doubting the source and building the query in service of the decision.",
+            "pt": "O livro trata da escolha da unidade de análise em SQL. Nos exemplos de vendas, a relação entre clientes, pedidos e itens determina quais registros entram nas contagens. Os capítulos finais abordam a reutilização das consultas em modelos dbt.",
+            "en": "The book examines how the unit of analysis affects SQL queries. Sales examples illustrate how the relationships between customers, orders and items change a count. Later chapters cover reusable dbt models.",
         },
         "chapters": [
-            "The Decision Behind the Query", "Counting Honestly", "Trusting the Source", "Joining Tables Into a Question",
-            "Reusable Logic With CTEs", "Ranking and Trends With Window Functions", "Turning Queries Into Models With dbt",
-            "Performance When the Data Grows", "The SQL Decision, End to End", "Worked Build, Query by Query",
+            "The Decision Behind the Query",
+            "Counting Honestly",
+            "Trusting the Source",
+            "Joining Tables Into a Question",
+            "Reusable Logic With CTEs",
+            "Ranking and Trends With Window Functions",
+            "Turning Queries Into Models With dbt",
+            "Performance When the Data Grows",
+            "The SQL Decision, End to End",
+            "Worked Build, Query by Query",
         ],
-        "quote": "A query that runs is easy.",
+        "quote_page": 19,
+        "quote": "A customer who renewed three times contributes three rows to a plain count and a single unit to a distinct count […]",
     },
     {
-        "slug": "powerbi", "lang": "en", "pages": 94, "series": 2,
-        "title": "Power BI for Decisions", "subtitle": "Data-Driven Decisions, Book Two",
+        "slug": "powerbi",
+        "lang": "en",
+        "pages": 94,
+        "series": 2,
+        "title": "Power BI for Decisions",
+        "subtitle": "Data-Driven Decisions, Book Two",
         "thesis": {
-            "pt": "Leva a resposta do SQL até um relatório que alguém que não escreveu a consulta consegue abrir, "
-            "navegar e usar. O foco está no julgamento em volta dos botões: o que o relatório precisa dizer antes do "
-            "primeiro gráfico, o modelo que torna fáceis as perguntas difíceis, e a honestidade que separa um "
-            "relatório que esclarece de um que bajula.",
-            "en": "Carries the SQL answer into a report that someone who did not write the query can open, navigate "
-            "and act on. The focus is the judgment around the buttons: what the report must say before the first "
-            "visual, the model that makes hard questions easy, and the honesty that separates a report that clarifies "
-            "from one that flatters.",
+            "pt": "O contexto de filtro em DAX determina quais vendas entram no cálculo da participação de cada categoria. Um dos exemplos mostra como um filtro aplicado também ao denominador faz todas as categorias aparecerem com 100% do total.",
+            "en": "DAX filter context determines which sales count toward each category’s share. One example shows how applying the same filter to the denominator makes every category appear to account for 100% of sales.",
         },
         "chapters": [
-            "Shaping Data With Power Query", "The Star Schema", "Measures That Mean Something",
-            "Filter Context, the Idea Behind DAX", "The Chart Catalog as a Method", "Tables That Decide",
-            "Designing the Message in Figma", "Telling the Story and Not Lying", "Refreshing and Sharing at Scale",
+            "Shaping Data With Power Query",
+            "The Star Schema",
+            "Measures That Mean Something",
+            "Filter Context, the Idea Behind DAX",
+            "The Chart Catalog as a Method",
+            "Tables That Decide",
+            "Designing the Message in Figma",
+            "Telling the Story and Not Lying",
+            "Refreshing and Sharing at Scale",
             "Worked Build, Wireframe to Published",
         ],
-        "quote": "A report is only as honest as the data behind it.",
+        "quote_page": 34,
+        "quote": "The formula runs without error and returns a number at every level, which is exactly what makes the fault easy to miss.",
     },
     {
-        "slug": "python", "lang": "en", "pages": 94, "series": 3,
-        "title": "Python for Decisions", "subtitle": "Data-Driven Decisions, Book Three",
+        "slug": "python",
+        "lang": "en",
+        "pages": 94,
+        "series": 3,
+        "title": "Python for Decisions",
+        "subtitle": "Data-Driven Decisions, Book Three",
         "thesis": {
-            "pt": "Usa Python quando a decisão pede algo que nem a consulta nem o relatório entregam: exploração "
-            "aberta, um teste estatístico, uma projeção. O notebook é lido como um argumento, a distribuição é "
-            "examinada antes de confiar na média, e uma relação é testada antes de alguém agir em cima dela.",
-            "en": "Reaches for Python when the decision needs something neither a query nor a report provides: open "
-            "exploration, a statistical test, a projection. The notebook is read as an argument, a distribution is "
-            "examined before a mean is trusted, and a relationship is tested before anyone acts on it.",
+            "pt": "A análise de uma série mensal de margens combina exploração dos dados, teste de hipóteses e projeção de cenários. O último capítulo apresenta o notebook completo e a interpretação dos resultados.",
+            "en": "A monthly margin series provides the data for exploratory analysis, hypothesis testing and scenario projections. The final chapter includes a complete notebook and an interpretation of the results.",
         },
         "chapters": [
-            "The Notebook as a Decision Journal", "Cleaning and Reshaping With pandas", "Distributions and Segments",
-            "Relationships and Correlation", "Is It Real? Significance and Confidence", "Time Series and Seasonality",
-            "Projection and Scenarios", "Charts That Carry an Argument", "The Python Decision, End to End",
+            "The Notebook as a Decision Journal",
+            "Cleaning and Reshaping With pandas",
+            "Distributions and Segments",
+            "Relationships and Correlation",
+            "Is It Real? Significance and Confidence",
+            "Time Series and Seasonality",
+            "Projection and Scenarios",
+            "Charts That Carry an Argument",
+            "The Python Decision, End to End",
             "Worked Build, A Full Analysis, Cell by Cell",
         ],
-        "quote": "A notebook read as an argument.",
+        "quote_page": 79,
+        "quote": "The monthly margin moves between four point one-six and six point zero-eight percent across the year […]",
     },
     {
-        "slug": "negocios", "lang": "pt", "pages": 199,
-        "title": "Anotações sobre Negócios", "subtitle": "Reflexões práticas para gerenciar, liderar e fazer acontecer",
+        "slug": "negocios",
+        "lang": "pt",
+        "pages": 198,
+        "title": "Anotações sobre Negócios",
+        "subtitle": "Reflexões práticas para gerenciar, liderar e fazer acontecer",
         "thesis": {
-            "pt": "Oito capítulos sobre o que separa quem transforma uma ideia em negócio de quem apenas tenta: "
-            "validar o problema antes da solução, posicionar-se contra concorrentes, liderar times, vender, "
-            "reconhecer os próprios vieses ao decidir e entender por que empresas gigantes caem.",
-            "en": "Eight chapters on what separates people who turn an idea into a business from those who only try: "
-            "validating the problem before the solution, positioning against competitors, leading teams, selling, "
-            "spotting your own biases when deciding, and understanding why giant companies fall.",
+            "pt": "O livro examina como gestores identificam problemas, avaliam propostas e tomam decisões. No capítulo sobre validação, a técnica dos cinco porquês ajuda a investigar uma dificuldade de contratação. A empresa só anuncia em canais gratuitos e desconhece o custo de manter vagas abertas.",
+            "en": "The book examines how managers identify problems, assess proposals and make decisions. The chapter on validation uses the Five Whys to investigate a hiring problem. The company relies on free job listings and has yet to estimate the cost of leaving positions vacant.",
         },
         "chapters": [
-            "Mentalidade e visão", "Validação do problema", "Estratégia competitiva e posicionamento",
-            "Inovação e desenvolvimento de produto", "Liderança e gestão de alta performance",
-            "Vendas, influência e persuasão", "Vieses cognitivos e tomada de decisões",
+            "Mentalidade e visão",
+            "Validação do problema",
+            "Estratégia competitiva e posicionamento",
+            "Inovação e desenvolvimento de produto",
+            "Liderança e gestão de alta performance",
+            "Vendas, influência e persuasão",
+            "Vieses cognitivos e tomada de decisões",
             "Escala, inovação e o porquê da queda dos gigantes",
         ],
-        "quote": "O que separa quem transforma uma ideia em negócio de verdade de quem apenas tenta?",
+        "quote_page": 38,
+        "quote": "O empreendedor disciplinado trata cada suposição como hipótese a ser testada, não como fato estabelecido.",
     },
     {
-        "slug": "canone", "lang": "pt", "pages": 1042,
-        "title": "O Cânone da Ciência de Dados Moderna", "subtitle": "Territórios e fundamentos",
+        "slug": "canone",
+        "lang": "pt",
+        "pages": 1042,
+        "title": "O Cânone da Ciência de Dados Moderna",
+        "subtitle": "Territórios e fundamentos",
         "thesis": {
-            "pt": "Um mapa completo do ofício, do Python e da estatística até transformers, MLOps e carreira, escrito "
-            "para preencher o espaço entre o livro traduzido denso demais e o tutorial raso demais. Sete partes, "
-            "dezenove capítulos e um projeto completo no apêndice.",
-            "en": "A complete map of the craft, from Python and statistics to transformers, MLOps and career, written "
-            "to fill the gap between the translated textbook that is too dense and the tutorial that is too shallow. "
-            "Seven parts, nineteen chapters and a full project in the appendix.",
+            "pt": "Obra de referência em sete partes. Os capítulos de estatística incluem inferência causal e experimentação. As seções de engenharia e aprendizado de máquina cobrem bancos de dados, séries temporais, redes neurais e operação de modelos.",
+            "en": "A seven-part reference covering statistical inference, experiment design, data engineering and machine learning. Later chapters examine time series, neural networks and model operations.",
         },
-        "chapters": [],  # shown as the map below
-        "quote": "Que o tempo investido aqui sirva ao trabalho que vem em seguida.",
+        "chapters": [
+        ],
+        "quote_page": 398,
+        "quote": "A análise diagnóstica formal é menos consolidada na cultura profissional do que merece.",
     },
 ]
 
@@ -132,117 +157,171 @@ CANONE: list[Any] = [
 # One decision, worked through all three books of the trilogy.
 DECISION: dict[str, Any] = {
     "pt": {
-        "title": "Uma decisão, três ferramentas",
-        "intro": "Os três livros resolvem o mesmo caso, cada um com sua ferramenta. Uma linha de produtos fatura "
-        "180 mil, está em 47º lugar entre 50 e custa 171 mil para manter. O contrato de fornecimento ainda tem 8 "
-        "meses e cobra multa para sair antes. Manter, cortar agora ou encerrar no fim do contrato?",
-        "verdict": "A recomendação dos três livros: não pagar a multa. Parar de repor estoque, encerrar a linha no fim "
-        "do contrato e revisar a tendência até lá.",
+        "title": "Análise de margem e encerramento de uma linha de produtos",
+        "intro": "No exemplo fictício da trilogia, uma linha de produtos ocupa o 47º lugar em faturamento entre 50. São 180 mil em vendas e 171 mil em custos. Faltam oito meses de contrato com o fornecedor. A empresa pode renovar, pagar para sair agora ou ir esgotando o estoque até o vencimento.",
+        "verdict": "Os três cenários apontam margem positiva até o fim do contrato. A recomendação do estudo é suspender a reposição de estoque e encerrar a linha no vencimento, evitando a multa por rescisão antecipada.",
     },
     "en": {
-        "title": "One decision, three tools",
-        "intro": "All three books solve the same case, each with its own tool. A product line earns 180k, ranks 47th "
-        "of 50 and costs 171k to carry. The supply contract has 8 months left and charges a penalty for leaving early. "
-        "Keep it, cut it now, or wind it down when the contract ends?",
-        "verdict": "The recommendation across the three books: do not pay the penalty. Stop restocking, wind the line "
-        "down when the contract ends, and review the trend until then.",
+        "title": "Margin analysis and product line discontinuation",
+        "intro": "In the trilogy’s fictional example, a product line ranks 47th out of 50 by revenue. It brings in 180,000 and costs 171,000 to carry. Eight months remain on the supply contract. The company could renew, pay to exit early or sell down the stock until the contract expires.",
+        "verdict": "Margins remain positive through the end of the contract under all three scenarios. The study recommends halting replenishment and discontinuing the line at expiry to avoid an early termination fee.",
     },
 }
 
 TOOLS: list[Any] = [
     {
-        "key": "sql", "name": "SQL", "book": "SQL for Decisions", "where": {"pt": "capítulo 9", "en": "chapter 9"},
-        "code": """WITH line_sales AS (
-     SELECT product_line, SUM(quantity*unit_price) AS revenue
-     FROM stg_sales
-     WHERE sale_date >= '2023-07-01'
-     GROUP BY product_line
-),
-line_cost AS (
-     SELECT product_line, SUM(loaded_cost) AS cost
-     FROM stg_costs GROUP BY product_line
-)
-SELECT s.product_line, s.revenue, c.cost,
-          s.revenue - c.cost AS margin
-FROM line_sales s
-LEFT JOIN line_cost c USING (product_line)
-ORDER BY margin;""",
-        "result": {"pt": "Mostra que o 47º lugar é de receita, não de lucro: a linha custa 171 mil e ainda deixa 9 mil de margem.",
-                   "en": "Shows that 47th place is about revenue, not profit: the line costs 171k and still leaves a 9k margin."},
+        "key": "sql",
+        "name": "SQL",
+        "book": "SQL for Decisions",
+        "where": {
+            "pt": "p. 87",
+            "en": "p. 87",
+        },
+        "code": "WITH line_sales AS (\n     SELECT product_line, SUM(quantity*unit_price) AS revenue\n     FROM stg_sales\n     WHERE sale_date >= '2023-07-01'\n     GROUP BY product_line\n),\nline_cost AS (\n     SELECT product_line, SUM(loaded_cost) AS cost\n     FROM stg_costs GROUP BY product_line\n)\nSELECT s.product_line, s.revenue, c.cost,\n          s.revenue - c.cost AS margin\nFROM line_sales s\nLEFT JOIN line_cost c USING (product_line)\nORDER BY margin;",
+        "result": {
+            "pt": "A consulta agrega as vendas e os custos por linha de produto antes da junção. A diferença entre os totais é de 9 mil.",
+            "en": "The query aggregates sales and costs by product line before joining the tables. The difference between the totals is 9,000.",
+        },
     },
     {
-        "key": "powerbi", "name": "Power BI", "book": "Power BI for Decisions",
-        "where": {"pt": "capítulo 10", "en": "chapter 10"},
+        "key": "powerbi",
+        "name": "Power BI",
+        "book": "Power BI for Decisions",
+        "where": {
+            "pt": "p. 27",
+            "en": "p. 27",
+        },
         "code": "Margin % = DIVIDE ( [Revenue] - [Cost], [Revenue] )",
-        "result": {"pt": "Coloca a margem num cartão que qualquer gestor lê: 5,0%, fina, mas ainda positiva.",
-                   "en": "Puts the margin on a card any manager can read: 5.0%, thin but still positive."},
+        "result": {
+            "pt": "De cada 100 em vendas, sobram 5. A medida recalcula essa proporção quando o leitor muda o período no relatório.",
+            "en": "For every 100 in sales, 5 remain. The measure recalculates that share when the reader changes the reporting period.",
+        },
     },
     {
-        "key": "python", "name": "Python", "book": "Python for Decisions", "where": {"pt": "capítulo 9", "en": "chapter 9"},
-        "code": """t_stat, p_val = stats.ttest_ind(margin_pct[:6], margin_pct[6:])
-print(f"p = {p_val:.3f}")""",
-        "result": {"pt": "p = 0,297: a queda de 5,28% para 4,86% entre os semestres pode ser acaso. Nos cenários até o fim "
-                   "do contrato, a margem fica entre 4,07% e 5,87%, sempre positiva, então a multa não se paga.",
-                   "en": "p = 0.297: the drop from 5.28% to 4.86% between halves may be chance. In the scenarios to the "
-                   "end of the contract the margin stays between 4.07% and 5.87%, always positive, so the penalty does "
-                   "not pay off."},
+        "key": "python",
+        "name": "Python",
+        "book": "Python for Decisions",
+        "where": {
+            "pt": "exemplo adaptado da p. 79",
+            "en": "example adapted from p. 79",
+        },
+        "code": "t_stat, p_val = stats.ttest_ind(margin_pct[:6], margin_pct[6:])\nprint(f\"p = {p_val:.3f}\")",
+        "result": {
+            "pt": "A margem passou de 5,28% para 4,86%. O teste entre semestres deu p = 0,297, evidência insuficiente para afirmar que há uma queda persistente. Em outra etapa, as projeções até o vencimento variaram de 4,07% a 5,87%.",
+            "en": "Margin slipped from 5.28% to 4.86%. The comparison between half years yielded p = 0.297, too little evidence to infer a sustained decline. A separate scenario analysis put margins between 4.07% and 5.87% through expiry.",
+        },
     },
 ]
 
 # The method the trilogy teaches, and the project on this site where each step shows most.
 METHOD: list[Any] = [
-    {"pt": "Nomear a decisão", "en": "Name the decision", "slug": "finetune-and-serve",
-     "how": {"pt": "Treinar um modelo próprio ou pagar uma API? A pergunta vem antes do código, e a resposta é um volume "
-             "mensal a partir do qual a conta muda.",
-             "en": "Train a model or pay for an API? The question comes before the code, and the answer is a monthly "
-             "volume from which the numbers change."}},
-    {"pt": "Confiar no dado", "en": "Trust the data", "slug": "economic-data-platform",
-     "how": {"pt": "Cada lote passa por cinco checagens antes de chegar ao painel; se falhar, o painel mantém o último "
-             "dado bom.",
-             "en": "Every batch passes five checks before it reaches the dashboard; if it fails, the dashboard keeps "
-             "the last good data."}},
-    {"pt": "Mostrar o trabalho", "en": "Show the work", "slug": "sec-mcp-agent",
-     "how": {"pt": "Cada resposta cita o trecho do relatório de onde veio, e a citação é conferida antes de sair.",
-             "en": "Every answer cites the passage it came from, and the citation is checked before it goes out."}},
-    {"pt": "Ler a tendência", "en": "Read the trend", "slug": "nyc-taxi-lakehouse",
-     "how": {"pt": "Antes e depois da taxa de congestionamento, com o aviso de que parte da mudança pode ser sazonal.",
-             "en": "Before and after the congestion fee, with the warning that part of the change may be seasonal."}},
-    {"pt": "Fazer durar", "en": "Make it last", "slug": "llm-evals-observability",
-     "how": {"pt": "Cada mudança é testada contra chamadas gravadas, e uma regressão é barrada antes de ir ao ar.",
-             "en": "Every change is tested against recorded calls, and a regression is stopped before it ships."}},
+    {
+        "pt": "Definir a escolha",
+        "en": "Frame the choice",
+        "slug": "finetune-and-serve",
+        "how": {
+            "pt": "Ao comparar uma API com um servidor próprio, comece pela quantidade de pedidos que chegariam num mês fraco.",
+            "en": "When comparing an API with a dedicated server, start with the request volume in a quiet month.",
+        },
+    },
+    {
+        "pt": "Conferir a fonte",
+        "en": "Check the source",
+        "slug": "economic-data-platform",
+        "how": {
+            "pt": "Se uma série econômica parou de chegar, confira a data da última observação antes de comparar os índices.",
+            "en": "When one economic series stops updating, check its last observation before comparing indicators.",
+        },
+    },
+    {
+        "pt": "Documentar o cálculo",
+        "en": "Document the work",
+        "slug": "sec-mcp-agent",
+        "how": {
+            "pt": "Tente localizar cada valor no parágrafo citado. Às vezes a cifra existe, mas está em outra página.",
+            "en": "Try finding each figure in the passage cited. Sometimes the number is right but it appears on a different page.",
+        },
+    },
+    {
+        "pt": "Interpretar a tendência",
+        "en": "Interpret the trend",
+        "slug": "nyc-taxi-lakehouse",
+        "how": {
+            "pt": "Para interpretar o movimento dos táxis em janeiro, olhe também o que ocorreu no inverno anterior.",
+            "en": "To make sense of taxi ridership in January, look at the previous winter too.",
+        },
+    },
+    {
+        "pt": "Repetir a análise",
+        "en": "Repeat the analysis",
+        "slug": "llm-evals-observability",
+        "how": {
+            "pt": "Rode o mesmo modelo várias vezes antes de decidir que uma nova versão piorou.",
+            "en": "Run the same model several times before deciding that an update made it worse.",
+        },
+    },
 ]
 
 UI_BOOKS: dict[str, Any] = {
     "pt": {
-        "nav": "Livros", "title": "Livros", "page_title": "Livros",
-        "lead": "Escrevi cinco livros: uma trilogia em inglês sobre decisões com dados e dois "
-        "livros em português, um sobre negócios e outro que percorre a ciência de dados inteira.",
-        "shelf_en": "Em inglês", "shelf_pt": "Em português", "trilogy": "Trilogia Data-Driven Decisions",
-        "written_in": {"en": "Escrito em inglês", "pt": "Escrito em português"},
-        "lang_short": {"en": "Inglês", "pt": "Português"},
-        "pages": "páginas", "chapters": "Capítulos", "open": "Ver os cinco livros",
-        "map_title": "O mapa do Cânone", "map_lead": "As sete partes do livro, no tamanho real que ocupam nas 1.042 "
-        "páginas. Abra uma parte para ver os capítulos.", "page": "p.", "method_title": "O método, nos projetos",
-        "method_lead": "A trilogia ensina cinco passos. Cada um aparece num projeto deste site.",
-        "see_project": "Ver o projeto", "book_n": "Livro", "of_trilogy": "da trilogia", "tabs": "Ferramenta",
-        "description": "Os cinco livros de Diego Alves: a trilogia Data-Driven Decisions, em "
-        "inglês, e dois livros em português.",
+        "nav": "Livros",
+        "title": "Livros de Diego Alves",
+        "lead": "O estudo da trilogia Data-Driven Decisions reúne as consultas em SQL, as medidas em DAX e os cenários de margem calculados em Python. Para os livros em português, estão disponíveis o sumário de Anotações sobre Negócios e o índice interativo do Cânone.",
+        "shelf_en": "Em inglês",
+        "shelf_pt": "Em português",
+        "trilogy": "Trilogia Data-Driven Decisions",
+        "written_in": {
+            "en": "Escrito em inglês",
+            "pt": "Escrito em português",
+        },
+        "lang_short": {
+            "en": "Inglês",
+            "pt": "Português",
+        },
+        "pages": "páginas",
+        "chapters": "Capítulos",
+        "open": "Explorar os livros e o caso prático",
+        "map_title": "Por onde começar a leitura",
+        "map_lead": "O comprimento da barra indica quantas páginas ocupa cada parte. Abra uma delas para localizar um capítulo.",
+        "page": "p.",
+        "method_title": "Dos livros aos projetos",
+        "method_lead": "Cinco exercícios de leitura para experimentar com os projetos do portfólio.",
+        "see_project": "Ver o projeto",
+        "book_n": "Livro",
+        "of_trilogy": "da trilogia",
+        "tabs": "Ferramenta",
+        "description": "Livros de Diego Alves sobre SQL, Power BI, Python, gestão e ciência de dados. Explore um caso de margem e os sumários das obras.",
+        "teaser": "A trilogia Data-Driven Decisions acompanha a análise de rentabilidade de uma linha de produtos em SQL, Power BI e Python. As duas obras em português tratam de gestão empresarial e dos fundamentos da ciência de dados.",
     },
     "en": {
-        "nav": "Books", "title": "Books", "page_title": "Books",
-        "lead": "I have written five books: a trilogy in English on making decisions with data, "
-        "and two books in Portuguese, one on business and one that covers the whole of data science.",
-        "shelf_en": "In English", "shelf_pt": "In Portuguese", "trilogy": "Data-Driven Decisions trilogy",
-        "written_in": {"en": "Written in English", "pt": "Written in Portuguese"},
-        "lang_short": {"en": "English", "pt": "Portuguese"},
-        "pages": "pages", "chapters": "Chapters", "open": "See all five books",
-        "map_title": "The Cânone, mapped", "map_lead": "The book's seven parts, at the real share of its 1,042 pages "
-        "each one takes. Open a part to see its chapters (titles in Portuguese).", "page": "p.",
-        "method_title": "The method, in the projects",
-        "method_lead": "The trilogy teaches five steps. Each one shows up in a project on this site.",
-        "see_project": "See the project", "book_n": "Book", "of_trilogy": "of the trilogy", "tabs": "Tool",
-        "description": "Diego Alves's five books: the Data-Driven Decisions trilogy, in English, "
-        "and two books in Portuguese.",
+        "nav": "Books",
+        "title": "Books by Diego Alves",
+        "lead": "The Data-Driven Decisions case study brings together SQL queries, DAX measures and margin scenarios calculated in Python. The two books in Portuguese include a chapter guide for Notes on Business and an interactive index for The Canon of Modern Data Science.",
+        "shelf_en": "In English",
+        "shelf_pt": "In Portuguese",
+        "trilogy": "Data-Driven Decisions trilogy",
+        "written_in": {
+            "en": "Written in English",
+            "pt": "Written in Portuguese",
+        },
+        "lang_short": {
+            "en": "English",
+            "pt": "Portuguese",
+        },
+        "pages": "pages",
+        "chapters": "Chapters",
+        "open": "Explore the books and the worked example",
+        "map_title": "Where to start reading",
+        "map_lead": "Bar length represents the page count of each part. Expand a section for chapter titles in Portuguese and page numbers.",
+        "page": "p.",
+        "method_title": "From the books to the code",
+        "method_lead": "Try these five exercises as you read through the projects.",
+        "see_project": "See the project",
+        "book_n": "Book",
+        "of_trilogy": "of the trilogy",
+        "tabs": "Tool",
+        "description": "Books by Diego Alves on SQL, Power BI, Python, business and data science. Explore a worked margin analysis and chapter guides.",
+        "teaser": "The Data-Driven Decisions trilogy examines product line profitability using SQL, Power BI and Python. The two books in Portuguese cover business management and the foundations of data science.",
     },
 }
 

@@ -85,7 +85,7 @@
       if (cfg.kind === "fraud") {
         var tp = d.recall * d.frauds;
         var fpr = tp * (1 - d.precision) / d.precision / (d.rows - d.frauds);
-        var tx = val("tx"), rate = val("rate") / 100;
+        var tx = val("tx"), rate = Math.min(100, val("rate")) / 100;
         var frauds = tx * rate, caught = frauds * d.recall, fals = tx * (1 - rate) * fpr;
         var saved = caught * val("ticket");
         out("caught", fmt(caught));
@@ -94,7 +94,7 @@
         out("prec", caught + fals > 0 ? fmt(100 * caught / (caught + fals), 1) + "%" : "–");
         out("net", fmt(saved - (caught + fals) * val("review")));
       } else if (cfg.kind === "supply") {
-        var n = val("orders") * d.share, fix = val("fix") / 100, late = val("late_cost"), act = val("act_cost");
+        var n = val("orders") * d.share, fix = Math.min(100, val("fix")) / 100, late = val("late_cost"), act = val("act_cost");
         var reachModel = n * d.top, reachRandom = n * d.base;
         out("model", fmt(reachModel));
         out("random", fmt(reachRandom));

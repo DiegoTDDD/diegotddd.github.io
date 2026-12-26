@@ -187,7 +187,7 @@ def links(p: dict, u: dict, case_href: str | None) -> str:
 def row(p: dict, lang: str) -> str:
     u = UI[lang]
     lp = local(p, lang)
-    value, label = lp["headline"]
+    value, label = lp["headline"][0], lp["card_label"]
     tags = " ".join(META[p["slug"]][0])
     return f"""<article class="row" data-tags="{tags}">
   <h4><a href="projects/{p["slug"]}.html">{e(lp["name"])}</a></h4>
@@ -249,14 +249,16 @@ def home(lang: str) -> str:
         f'<div class="skill"><h3>{e(s["group"][lang])}</h3><p>{e(", ".join(s["items"]))}</p></div>' for s in SKILLS
     )
     about = "\n".join(f"<p>{e(par)}</p>" for par in PERSON["about"][lang])
+    for name, slug in (("IEFA", "iefa-sales-stock"), ("Hospcall", "hospcall")):
+        about = about.replace(name, f'<a href="projects/{slug}.html">{name}</a>', 1)
     up_root = "" if lang == "pt" else "../"
     body = f"""<section class="hero">
   <div class="intro">
     <div class="who">
       <span class="avatar" aria-hidden="true">DA<img src="{AVATAR}" alt="" width="88" height="88" onerror="this.remove()"></span>
-      <p><strong>{PERSON["name"]}</strong><br>{e(PERSON["role"][lang])}<br>{e(PERSON["location"][lang])}</p>
+      <p><strong>{PERSON["name"]}</strong><br>{e(PERSON["location"][lang])}</p>
     </div>
-    <h1>{e(PERSON["headline"][lang])}</h1>
+    <h1>{e(PERSON["role"][lang])}</h1>
     <p class="lead">{e(PERSON["intro"][lang])}</p>
     <p class="cta">
       <a class="button" href="#projects">{u["see_projects"]}</a>
@@ -282,7 +284,7 @@ def home(lang: str) -> str:
 </section>
 <section class="block" id="books" aria-labelledby="books-h">
   <h2 id="books-h">{UI_BOOKS[lang]["title"]}</h2>
-  <p class="prose-sm">{UI_BOOKS[lang]["lead"]}</p>
+  <p class="prose-sm">{UI_BOOKS[lang]["teaser"]}</p>
   {shelf(lang, up_root, "books.html")}
   <p class="links"><a href="books.html">{UI_BOOKS[lang]["open"]}</a></p>
 </section>
@@ -341,8 +343,8 @@ def project_page(p: dict, i: int, lang: str) -> str:
     body = f"""<article class="case" data-view="tech">
   <p class="back"><a href="{up}index.html#{anchor}">{u["back"]}</a></p>
   <h1>{e(lp["name"])}</h1>
-  <p class="lede">{e(lp["line"])}</p>
-  {f'<p class="my-part"><strong>{u["my_part"]}</strong> {e(lp["my_part"])}</p>' if lp.get("my_part") else ""}
+  <p class="lede">{e(lp["lead"])}</p>
+  {f'<p class="my-part"><strong>{u["my_part"]}</strong><br> {e(lp["my_part"])}</p>' if lp.get("my_part") else ""}
   <div class="case-grid">
   <aside class="case-side">
     <p class="measure measure-lg"><span class="value">{e(value)}</span><span class="label">{e(label)}</span></p>
@@ -359,11 +361,9 @@ def project_page(p: dict, i: int, lang: str) -> str:
   {media}
   {business_panel(p["slug"], lang)}
   <div class="prose">
-    <h2>{u["problem"]}</h2>
+    <h2>{e(lp["section"])}</h2>
     <p>{e(lp["problem"])}</p>
-    <h2>{u["solution"]}</h2>
     <p>{e(lp["solution"])}</p>
-    <h2>{u["how"]}</h2>
     <ul>{how}</ul>
     {limits}
   </div>
@@ -432,7 +432,7 @@ def book_entry(b: dict, lang: str, assets: str, extra: str = "") -> str:
     <h2>{book_title(b, lang)}</h2>
     <p class="book-sub" lang="{b["lang"]}">{e(b["subtitle"])}</p>
     <p>{e(b["thesis"][lang])}</p>
-    <blockquote lang="{b["lang"]}"><p>{e(b["quote"])}</p></blockquote>
+    <blockquote lang="{b["lang"]}"><p>{e(b["quote"])}</p><small>{ub["page"]} {b["quote_page"]}</small></blockquote>
     <p class="book-meta">{num(b["pages"], lang)} {ub["pages"]}</p>
     {chapters}
   </div>
@@ -513,15 +513,19 @@ def books_page(lang: str) -> str:
   {book_entry(by["negocios"], lang, assets)}
   {book_entry(by["canone"], lang, assets, canone_map(lang))}
 </article>"""
-    return page(lang, f"{ub['page_title']}: {PERSON['name']}", ub["description"], "books.html", body, 0, "books.html")
+    return page(lang, ub["title"], ub["description"], "books.html", body, 0, "books.html")
 
 
 def business_panel(slug: str, lang: str) -> str:
     b, lab = BUSINESS[slug], LABELS[lang]
-    rows = "".join(f"<div><dt>{lab[k]}</dt><dd>{e(b[lang][k])}</dd></div>"
-                   for k in ("decision", "users", "error", "value", "risk"))  # fmt: skip
+    copy = b[lang]
     calc = calculator(b["calc"], lang) if b.get("calc") else ""
-    return f'<section class="biz" aria-label="{lab["manager"]}"><dl class="biz-list">{rows}</dl>{calc}</section>'
+    return f"""<section class="biz" aria-label="{lab["manager"]}">
+  <h2>{e(copy["decision"])}</h2>
+  <p>{e(copy["value"])}</p>
+  <p>{e(copy["risk"])}</p>
+  {calc}
+</section>"""
 
 
 # Numbers behind the calculators, all from the projects' own result files. Fraud: the test period of
@@ -534,52 +538,46 @@ SUPPLY = {"top": 0.944, "base": 0.548, "share": 0.10}
 
 CALC_TEXT: dict[str, Any] = {
     "fraud": {
-        "pt": {"title": "Quanto o modelo pega no seu volume", "inputs": [
+        "pt": {"title": "Simule a fila mensal de revisão", "inputs": [
             ("tx", "Transações por mês", 1000000, 1000), ("rate", "Taxa de fraude (%)", 0.5, 0.1),
             ("ticket", "Valor médio de uma fraude (R$)", 600, 10), ("review", "Custo de revisar um alerta (R$)", 8, 1)],
-            "outputs": [("caught", "Fraudes pegas por mês"), ("saved", "Valor protegido por mês (R$)"),
+            "outputs": [("caught", "Fraudes sinalizadas por mês"), ("saved", "Valor estimado das fraudes sinalizadas (R$)"),
                         ("false", "Alertas falsos por mês"), ("prec", "Precisão no seu cenário"),
-                        ("net", "Saldo: valor protegido menos custo de revisar todos os alertas (R$)")],
-            "note": "Taxa de detecção (76%) e de alarme falso medidas no período de teste de 56.962 transações reais de "
-            "cartão. Os outros números são premissas suas. A precisão muda com a taxa de fraude, e a conta mostra isso."},
-        "en": {"title": "What the model catches at your volume", "inputs": [
+                        ("net", "Saldo se todas as fraudes sinalizadas forem evitadas, após revisão (R$)")],
+            "note": "O cálculo usa as taxas de detecção e de falsos alarmes observadas em 56.962 transações. O saldo supõe que a equipe evite toda fraude detectada e revise todos os alertas. Bloqueios indevidos podem ter outros custos."},
+        "en": {"title": "Estimate the monthly review queue", "inputs": [
             ("tx", "Transactions per month", 1000000, 1000), ("rate", "Fraud rate (%)", 0.5, 0.1),
             ("ticket", "Average fraud amount ($)", 120, 5), ("review", "Cost to review one alert ($)", 2, 0.5)],
-            "outputs": [("caught", "Frauds caught per month"), ("saved", "Amount protected per month ($)"),
+            "outputs": [("caught", "Frauds caught per month"), ("saved", "Estimated value of flagged fraud per month ($)"),
                         ("false", "False alerts per month"), ("prec", "Precision in your scenario"),
-                        ("net", "Net: amount protected minus the cost of reviewing every alert ($)")],
-            "note": "Detection rate (76%) and false-alarm rate measured on the test period of 56,962 real card "
-            "transactions. The other numbers are your assumptions. Precision changes with the fraud rate, and the numbers show it."},
+                        ("net", "Net after review if all flagged fraud is prevented ($)")],
+            "note": "The estimate uses detection and false alarm rates from 56,962 test transactions. Net value assumes every flagged fraud is prevented and every alert reviewed. False declines can carry additional costs."},
     },
     "finetune": {
-        "pt": {"title": "Máquina própria ou API, no seu volume", "inputs": [
+        "pt": {"title": "Compare o custo mensal de hospedagem e API", "inputs": [
             ("req", "Requisições por mês", 3000000, 100000)],
-            "outputs": [], "own": "Modelo ajustado, VM própria", "vm": "VM", "vms": "VMs",
-            "note": "Custo da VM (US$ 147,17/mês) e capacidade medida (4,2 milhões de requisições por mês por VM) vêm "
-            "do benchmark do projeto; preços de API são os de tabela. A precisão das APIs nesta tarefa não foi medida.",
+            "outputs": [], "own": "Hospedagem própria", "vm": "VM", "vms": "VMs",
+            "note": "A estimativa usa US$ 147,17 por mês por máquina e capacidade de 4,2 milhões de requisições mensais. Os preços das APIs são os registrados no estudo. A qualidade das respostas dessas APIs não foi avaliada.",
             "cheapest": "mais barato", "month": "por mês"},
-        "en": {"title": "Own machine or API, at your volume", "inputs": [
+        "en": {"title": "Compare monthly hosting and API costs", "inputs": [
             ("req", "Requests per month", 3000000, 100000)],
-            "outputs": [], "own": "Fine-tuned model, own VM", "vm": "VM", "vms": "VMs",
-            "note": "VM cost ($147.17/month) and measured capacity (4.2 million requests a month per VM) come from the "
-            "project's benchmark; API prices are list prices. The APIs' accuracy on this task was not measured.",
+            "outputs": [], "own": "Self-hosted model", "vm": "VM", "vms": "VMs",
+            "note": "The estimate uses $147.17 per machine per month and capacity of 4.2 million requests per machine. API prices come from the study. The comparison doesn’t measure API accuracy.",
             "cheapest": "cheapest", "month": "per month"},
     },
     "supply": {
-        "pt": {"title": "Agir nos 10% de pedidos mais arriscados", "inputs": [
+        "pt": {"title": "Simule a revisão de 10% dos pedidos", "inputs": [
             ("orders", "Pedidos por mês", 10000, 500), ("late_cost", "Custo de um atraso (R$)", 40, 5),
-            ("act_cost", "Custo de agir num pedido (R$)", 5, 1), ("fix", "Atrasos evitados quando a equipe age (%)", 30, 5)],
-            "outputs": [("model", "Atrasos alcançados com o modelo"), ("random", "Atrasos alcançados escolhendo ao acaso"),
-                        ("net", "Saldo com o modelo por mês (R$)"), ("net_random", "Saldo escolhendo ao acaso (R$)")],
-            "note": "94,4% dos pedidos no topo de risco atrasaram no teste, contra 54,8% de atraso na base inteira. "
-            "Custos e eficácia da ação são premissas suas."},
-        "en": {"title": "Acting on the riskiest 10% of orders", "inputs": [
+            ("act_cost", "Custo de intervenção por pedido (R$)", 5, 1), ("fix", "Atrasos evitados quando a equipe age (%)", 30, 5)],
+            "outputs": [("model", "Pedidos que atrasariam na seleção por risco"), ("random", "Pedidos que atrasariam na seleção aleatória"),
+                        ("net", "Saldo com o modelo por mês (R$)"), ("net_random", "Saldo mensal na seleção aleatória (R$)")],
+            "note": "No teste, 94,4% dos pedidos de maior risco atrasaram. Na seleção aleatória, a referência é a taxa geral de 54,8%. O saldo desconta o custo de intervir em todos os pedidos selecionados."},
+        "en": {"title": "Simulate reviewing 10% of orders", "inputs": [
             ("orders", "Orders per month", 10000, 500), ("late_cost", "Cost of one late order ($)", 10, 1),
             ("act_cost", "Cost to act on one order ($)", 1, 0.5), ("fix", "Delays prevented when the team acts (%)", 30, 5)],
-            "outputs": [("model", "Late orders reached with the model"), ("random", "Late orders reached picking at random"),
-                        ("net", "Net with the model per month ($)"), ("net_random", "Net picking at random ($)")],
-            "note": "94.4% of the orders at the top of the risk ranking were late in the test, against 54.8% late across "
-            "the whole dataset. Costs and how well the action works are your assumptions."},
+            "outputs": [("model", "Expected late orders in the risk-based sample"), ("random", "Expected late orders in a random sample"),
+                        ("net", "Monthly net with risk scoring ($)"), ("net_random", "Monthly net with random selection ($)")],
+            "note": "In the test, 94.4% of the highest-risk orders were late. The random selection uses the overall rate of 54.8%. Net value deducts the cost of acting on every selected order."},
     },
 }
 
@@ -588,9 +586,10 @@ def calculator(kind: str, lang: str) -> str:
     t = CALC_TEXT[kind][lang]
     data = {"fraud": FRAUD_TEST, "finetune": FT_COST, "supply": SUPPLY}[kind]
     inputs = "".join(
-        f'<label><span>{e(label)}</span><input type="number" name="{name}" value="{value}" min="0" step="{step}" '
+        f'<label><span>{e(label)}</span><input type="number" name="{name}" value="{value}" min="0" step="{step}" {max_attr}'
         f'inputmode="decimal"></label>'
         for name, label, value, step in t["inputs"]
+        for max_attr in ['max="100" ' if name in ("rate", "fix") else ""]
     )  # fmt: skip
     if kind == "finetune":
         outs = '<table class="calc-table"><tbody data-out="table"></tbody></table>'
@@ -601,7 +600,7 @@ def calculator(kind: str, lang: str) -> str:
     extra = {k: t[k] for k in ("own", "vm", "vms", "cheapest", "month") if k in t}
     payload = e(json.dumps({"kind": kind, "lang": lang, "data": data, "text": extra}, ensure_ascii=False))
     return f"""<form class="calc" data-calc="{payload}" onsubmit="return false">
-  <h3>{LABELS[lang]["calc"]}: {e(t["title"])}</h3>
+  <h3>{e(t["title"])}</h3>
   <div class="calc-in">{inputs}</div>
   <div aria-live="polite">{outs}</div>
   <p class="calc-note">{e(t["note"])}</p>
@@ -636,8 +635,8 @@ def og_page() -> str:
 <body><div class="og"><img src="{AVATAR}" alt=""><div>
 <p class="name">{PERSON["name"]}</p>
 <p class="role">{e(PERSON["role"]["pt"])} | {e(PERSON["role"]["en"])}</p>
-<p class="head">{e(PERSON["headline"]["pt"])}</p>
-<p class="nums"><span>97,6M</span> linhas no pipeline <span>83%</span> menos bytes numa consulta <span>{sum(p["group"] == TEAM for p in PROJECTS)}</span> sistemas usados por equipes reais</p>
+<p class="head">{e(PERSON["intro"]["pt"])}</p>
+<p class="nums"><span>{len(PROJECTS)}</span> projetos <span>{sum(bool(p.get("demo")) for p in PROJECTS)}</span> demonstrações <span>{len(BOOKS)}</span> {UI["pt"]["stat_books"]}</p>
 <p class="url">diegoalves.vercel.app</p></div></div></body></html>
 """
 
@@ -653,7 +652,7 @@ def check() -> list[str]:
             problems.append(f"{s}: unknown group")
         if not p.get("headline") or not p.get("results"):
             problems.append(f"{s}: no measured results")
-        for key in ("problem", "solution", "line", "how", "stack"):
+        for key in ("problem", "solution", "line", "lead", "section", "card_label", "how", "stack"):
             if not p.get(key):
                 problems.append(f"{s}: missing {key}")
         if s not in META:
@@ -662,7 +661,7 @@ def check() -> list[str]:
             problems.append(f"{s}: no Portuguese text")
         else:
             pt = PT[s]
-            for key in ("name", "line", "headline", "problem", "solution", "how", "results"):
+            for key in ("name", "line", "lead", "section", "card_label", "headline", "problem", "solution", "how", "results"):
                 if key not in pt:
                     problems.append(f"{s}: Portuguese text missing {key}")
             if len(pt.get("results", [])) != len(p["results"]) or len(pt.get("how", [])) != len(p["how"]):
@@ -686,7 +685,7 @@ def check() -> list[str]:
             problems.append(f"{p['slug']}: no manager view in business.py")
             continue
         for lang in LANGS:
-            for key in ("decision", "users", "error", "value", "risk"):
+            for key in ("decision", "value", "risk"):
                 if not b.get(lang, {}).get(key):
                     problems.append(f"{p['slug']}: manager view missing {lang}.{key}")
         if b.get("calc") and b["calc"] not in CALC_TEXT:
@@ -699,6 +698,17 @@ def check() -> list[str]:
     for m in METHOD:
         if m["slug"] not in {p["slug"] for p in PROJECTS}:
             problems.append(f"method step {m['en']}: unknown project {m['slug']}")
+    for lang in LANGS:
+        for paragraph in PERSON["about"][lang]:
+            for key in ("teaser", "lead"):
+                if paragraph == UI_BOOKS[lang][key]:
+                    problems.append(f"{lang}: the profile repeats the books introduction")
+        if UI_BOOKS[lang]["teaser"] == UI_BOOKS[lang]["lead"]:
+            problems.append(f"{lang}: repeated books introduction")
+        for project in PROJECTS:
+            entry = local(project, lang)
+            if entry.get("line") == entry.get("lead") or entry.get("card_label") == entry["headline"][1]:
+                problems.append(f"{lang}: repeated card copy in {project['slug']}")
     for key in UI["pt"]:
         if key not in UI["en"]:
             problems.append(f"UI key {key} missing in English")
